@@ -84,3 +84,58 @@ export const partnerNotSelectedEmailMock: PartnerNotSelectedEmailData = {
   openPartnerCallCount: 4,
   openGrantCount: 12,
 };
+
+/**
+ * Deadline notices X1 / X2 (TP-2458 state #11): sent once per partnership,
+ * 3 days before the NOFO deadline, for any partnership not yet Final
+ * Approved. Skipped if Declined, Final Approved or Deadline Passed. No email
+ * is sent when the deadline is reached or passed. Sender: Great Grants
+ * (system). Recipients: every member of the receiving organization.
+ *
+ * `currentStep` is the #current_step token. It has two copy variants: the
+ * recipient owns the step ("Sign and return the MOU"), or the other
+ * organization does ("waiting on <org> to send the MOU").
+ */
+export interface PartnerDeadlineEmailData {
+  recipientFirstName: string;
+  supportOrganizationName: string;
+  subRecipientName: string;
+  /** Sub-recipient copy says the opportunity name, never "your application". */
+  opportunityName: string;
+  /** Support-organization copy refers to its own application. */
+  applicationName: string;
+  nofoDeadline: string;
+  currentStep: string;
+}
+
+const deadlineBase = {
+  supportOrganizationName: "UptownArts Coalition",
+  subRecipientName: "Eastside Literacy Project",
+  opportunityName: "ACL Assistive Technology Alternative Financing Program",
+  applicationName: "ACL Assistive Technology Alternative Financing Program",
+  nofoDeadline: "Dec 4, 2026",
+};
+
+export const partnerDeadlineSubRecipientMine: PartnerDeadlineEmailData = {
+  ...deadlineBase,
+  recipientFirstName: "Maya",
+  currentStep: "Sign and return the MOU",
+};
+
+export const partnerDeadlineSubRecipientTheirs: PartnerDeadlineEmailData = {
+  ...deadlineBase,
+  recipientFirstName: "Maya",
+  currentStep: `Waiting on ${deadlineBase.supportOrganizationName} to send the MOU`,
+};
+
+export const partnerDeadlineSupportMine: PartnerDeadlineEmailData = {
+  ...deadlineBase,
+  recipientFirstName: "Olivia",
+  currentStep: "Send the MOU",
+};
+
+export const partnerDeadlineSupportTheirs: PartnerDeadlineEmailData = {
+  ...deadlineBase,
+  recipientFirstName: "Olivia",
+  currentStep: `Waiting on ${deadlineBase.subRecipientName} to sign the MOU`,
+};

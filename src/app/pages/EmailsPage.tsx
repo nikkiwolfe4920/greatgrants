@@ -7,6 +7,13 @@ import { WeeklyAlertDigestEmail } from "../components/emails/WeeklyAlertDigestEm
 import { PartnerInvitationEmail } from "../components/emails/PartnerInvitationEmail";
 import { PartnerSelectedEmail } from "../components/emails/PartnerSelectedEmail";
 import { PartnerNotSelectedEmail } from "../components/emails/PartnerNotSelectedEmail";
+import { PartnerDeadlineEmail } from "../components/emails/PartnerDeadlineEmail";
+import {
+  partnerDeadlineSubRecipientMine,
+  partnerDeadlineSubRecipientTheirs,
+  partnerDeadlineSupportMine,
+  partnerDeadlineSupportTheirs,
+} from "@/data/partnerEmails";
 import { SubrecipientNotifications } from "../components/notifications/SubrecipientNotifications";
 import { PrimaryNotifications } from "../components/notifications/PrimaryNotifications";
 import { StartApplicationPrompt } from "../components/dashboard/ApplicationStatusList";
@@ -134,6 +141,49 @@ export function EmailsPage() {
           }
         >
           <PartnerNotSelectedEmail />
+        </EmailPreviewSection>
+
+        <h2 className="mb-1 mt-16 text-xl font-semibold text-gray-900">Deadline notices</h2>
+        <p className="mb-6 max-w-2xl text-sm leading-5 text-gray-500">
+          TP-2458 state #11, Figma &ldquo;Trasactional Emails&rdquo; node 17636-31337. Sent once per
+          partnership, 3 days before the NOFO deadline, from Great Grants (system) to every member
+          of the receiving organization. Skipped if the partnership is Declined, Final Approved or
+          Deadline Passed. No email is sent when the deadline is reached or passed; X1 and X2 are the
+          only deadline emails. The{" "}
+          <code className="rounded bg-gray-100 px-1 py-0.5 text-xs">#current_step</code> token has
+          two variants: the recipient owns the step, or the other organization does.
+        </p>
+
+        <EmailPreviewSection
+          viewport={viewport}
+          title="X1 — Sub-recipient, step is theirs"
+          description={<>Subject: <em>Your partnership expires in 3 days</em>. CTA: Continue.</>}
+        >
+          <PartnerDeadlineEmail audience="sub-recipient" data={partnerDeadlineSubRecipientMine} />
+        </EmailPreviewSection>
+
+        <EmailPreviewSection
+          viewport={viewport}
+          title="X1 — Sub-recipient, waiting on support organization"
+          description={<>Same email; #current_step reads &ldquo;Waiting on #support_organization_name to send the MOU&rdquo;.</>}
+        >
+          <PartnerDeadlineEmail audience="sub-recipient" data={partnerDeadlineSubRecipientTheirs} />
+        </EmailPreviewSection>
+
+        <EmailPreviewSection
+          viewport={viewport}
+          title="X2 — Support organization, step is theirs"
+          description={<>Subject: <em>Partnership with #sub_recipient_name expires in 3 days</em>. CTA: Review partnership.</>}
+        >
+          <PartnerDeadlineEmail audience="support" data={partnerDeadlineSupportMine} />
+        </EmailPreviewSection>
+
+        <EmailPreviewSection
+          viewport={viewport}
+          title="X2 — Support organization, waiting on sub-recipient"
+          description={<>Same email; #current_step reads &ldquo;Waiting on #sub_recipient_name to sign the MOU&rdquo;.</>}
+        >
+          <PartnerDeadlineEmail audience="support" data={partnerDeadlineSupportTheirs} />
         </EmailPreviewSection>
 
         <h2 className="mb-1 mt-16 text-xl font-semibold text-gray-900">Partnership notifications</h2>
