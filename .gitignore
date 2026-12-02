@@ -6,3 +6,4 @@ dist
 .claude/*
 !.claude/agents/
 !.claude/settings.json
+!.claude/hooks/
