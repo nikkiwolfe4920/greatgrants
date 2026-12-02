@@ -5,7 +5,13 @@ import { Button } from "../ui/button";
 import { Skeleton } from "../ui/skeleton";
 import { GrantResultCard } from "../GrantResultCard";
 import { StopWatchingDialog } from "../StopWatchingDialog";
+import { PartnerRequestCard } from "./PartnerRequestCard";
 import { getRecommendedGrants } from "@/data/dashboardData";
+import {
+  eligiblePartnerRequests,
+  mixFeed,
+  partnerRequestHref,
+} from "@/data/partnerRequestFeed";
 import { usePublishedPrograms } from "@/hooks/usePublishedPrograms";
 import { useGrantAlerts } from "@/hooks/useGrantAlerts";
 import { useDismissedGrants } from "@/hooks/useDismissedGrants";
@@ -22,6 +28,10 @@ import { useDismissedGrants } from "@/hooks/useDismissedGrants";
  * - Show 3–6 cards. "See more" → Grant Search (/search).
  * - States: Full (3–6), Partial (1–2), No results (has programs, none >= 60%),
  *   Loading (skeleton).
+ * - Partner requests (TP-2019 / TP-1983) share the feed: max 2 of the 6 cards, at slots
+ *   2 and 5 (grants keep Project Fit order; the top card is always a grant), always
+ *   labeled "Partner request". Open only, never the viewer's own org's, anonymity
+ *   decided server-side. See partnerRequestFeed.ts for the rules and mixing.
  * - Open: per-program vs. single org-level score (how the program tag is
  *   assigned); sort order (score vs. closing date).
  */
@@ -74,7 +84,10 @@ export function RecommendedGrants({
   forceEmpty?: boolean;
 }) {
   const navigate = useNavigate();
-  const recommendations = isLoading || forceEmpty ? [] : getRecommendedGrants();
+  const grantRecs = isLoading || forceEmpty ? [] : getRecommendedGrants();
+  const partnerRequests = isLoading || forceEmpty ? [] : eligiblePartnerRequests();
+  const feed = mixFeed(grantRecs, partnerRequests);
+  const recommendations = feed;
   const publishedPrograms = usePublishedPrograms();
   const { isGrantAlertEnabled, setAlertEnabled, removeAlert } = useGrantAlerts();
   const { isGrantDismissed, dismissGrant, restoreGrant } = useDismissedGrants();
@@ -137,7 +150,15 @@ export function RecommendedGrants({
 
       {!isLoading && recommendations.length > 0 && (
         <ul className="space-y-3 p-5 sm:p-6">
-          {recommendations.map(({ grant, program, projectFit }, index) => {
+          {recommendations.map((entry, index) => {
+            if (entry.kind === "partner-request") {
+              return (
+                <li key={`pr-${entry.request.id}`}>
+                  <PartnerRequestCard item={entry.request} onOpen={() => navigate(partnerRequestHref(entry.request))} />
+                </li>
+              );
+            }
+            const { grant, program, projectFit } = entry.grant;
             const programName = forProgram(program, index);
             const dismissed = isGrantDismissed(grant.id);
             return (

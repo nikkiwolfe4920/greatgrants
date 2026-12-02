@@ -1,6 +1,7 @@
 import { createBrowserRouter, Navigate } from "react-router";
 import { AppLayout } from "./components/AppLayout";
 import { DashboardPage } from "./pages/DashboardPage";
+import { DashboardPartnerRequestsDesignPage } from "./pages/DashboardPartnerRequestsDesignPage";
 import { ApplicationsPage } from "./pages/ApplicationsPage";
 import { ApplicationsPartnershipPage } from "./pages/ApplicationsPartnershipPage";
 import { PartnershipApplicationsPage } from "./pages/PartnershipApplicationsPage";
@@ -201,6 +202,11 @@ const routes = [
       {
         index: true,
         element: <DashboardPage />,
+      },
+      {
+        // Design review: partner requests in Recommended for you (TP-2019).
+        path: "dashboard-partner-requests",
+        element: <DashboardPartnerRequestsDesignPage />,
       },
       {
         path: "applications",
