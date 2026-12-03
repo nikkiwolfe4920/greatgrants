@@ -931,33 +931,36 @@ export function OnboardingFlowPage() {
 
         {/* Pagination */}
         <nav aria-label="Setup progress" className="mx-auto mb-8 max-w-[640px]">
-          <ol className="flex items-center gap-3">
+          <ol className="grid grid-cols-2 gap-3">
             {([
               { n: 1, label: "Auto-fill your profile" },
               { n: 2, label: "Create your account" },
-            ] as const).map(({ n, label }, i) => {
+            ] as const).map(({ n, label }) => {
               const active = step === n;
               const done = step > n;
               return (
-                <li key={n} className="flex flex-1 items-center gap-3" aria-current={active ? "step" : undefined}>
+                <li key={n} aria-current={active ? "step" : undefined}>
                   <button
                     type="button"
                     onClick={() => goToStep(n)}
-                    className="flex items-center gap-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                    className="group block w-full rounded text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500 focus-visible:ring-offset-2"
                   >
                     <span
-                      className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${
-                        active || done ? "bg-teal-600 text-white" : "bg-gray-200 text-gray-600"
+                      className={`block h-1.5 rounded-full transition-colors ${
+                        active || done ? "bg-teal-600" : "bg-gray-200 group-hover:bg-gray-300"
+                      }`}
+                      aria-hidden="true"
+                    />
+                    <span
+                      className={`mt-2 flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider ${
+                        active || done ? "text-teal-700" : "text-gray-400"
                       }`}
                     >
-                      {done ? <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> : n}
+                      {done && <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />}
+                      Step {n} of 2
                     </span>
-                    <span className={`text-sm font-medium ${active ? "text-gray-900" : "text-gray-500"}`}>
-                      <span className="sr-only">Step {n}: </span>
-                      {label}
-                    </span>
+                    <span className={`block text-sm font-medium ${active ? "text-gray-900" : "text-gray-500"}`}>{label}</span>
                   </button>
-                  {i === 0 && <div className={`h-px flex-1 ${step > 1 ? "bg-teal-600" : "bg-gray-200"}`} aria-hidden="true" />}
                 </li>
               );
             })}
@@ -969,12 +972,9 @@ export function OnboardingFlowPage() {
           {step === 1 && (
           <section aria-labelledby="step1-title" className="min-w-0">
             <div className="mb-4 flex items-center gap-3">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal-600 text-xs font-bold text-white" aria-hidden="true">
-                {Object.values(complete).some(Boolean) ? <CheckCircle2 className="h-4 w-4" /> : 1}
-              </span>
               <div>
                 <h2 id="step1-title" className="text-lg font-semibold text-gray-900">
-                  Step 1 · Auto-fill your profile
+                  Auto-fill your profile
                 </h2>
                 <p className="text-sm text-gray-600">
                   <span className="font-medium text-gray-700">Optional.</span> Choose the option that best describes what you have right now.
@@ -1134,12 +1134,9 @@ export function OnboardingFlowPage() {
               Back to Step 1
             </button>
             <div className="mb-5 flex items-center gap-3">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal-600 text-xs font-bold text-white" aria-hidden="true">
-                2
-              </span>
               <div>
                 <h2 id="step2-title" className="text-lg font-semibold text-gray-900">
-                  Step 2 · Create your account
+                  Create your account
                 </h2>
                 <p className="text-sm text-gray-600">Confirm your details to finish.</p>
               </div>
