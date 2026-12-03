@@ -711,7 +711,7 @@ export function OnboardingFlowPage() {
   const [docs, setDocs] = useState<Record<"grant" | "form990", DocFile[]>>({ grant: [], form990: [] });
   const [docError, setDocError] = useState<Record<"grant" | "form990", string | null>>({ grant: null, form990: null });
   const ueiTimer = useRef<number | null>(null);
-  const step2Ref = useRef<HTMLDivElement>(null);
+  const [step, setStep] = useState<1 | 2>(1);
 
   useEffect(() => () => {
     if (ueiTimer.current) window.clearTimeout(ueiTimer.current);
@@ -822,11 +822,13 @@ export function OnboardingFlowPage() {
   const removeDoc = (kind: "grant" | "form990", id: string) =>
     setDocs((p) => ({ ...p, [kind]: p[kind].filter((f) => f.id !== id) }));
 
-  const goManual = () => {
+  const goToStep = (next: 1 | 2) => {
     setOpenMethod(null);
-    step2Ref.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-    window.setTimeout(() => document.getElementById("firstName")?.focus({ preventScroll: true }), 350);
+    setStep(next);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (next === 2) window.setTimeout(() => document.getElementById("firstName")?.focus({ preventScroll: true }), 100);
   };
+  const goManual = () => goToStep(2);
 
   /* ---- step 2 handlers ---- */
   const setField = <K extends keyof FormState>(key: K, value: FormState[K]) => {
@@ -927,8 +929,44 @@ export function OnboardingFlowPage() {
           </p>
         </div>
 
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,440px)] lg:gap-8">
+        {/* Pagination */}
+        <nav aria-label="Setup progress" className="mx-auto mb-8 max-w-[640px]">
+          <ol className="flex items-center gap-3">
+            {([
+              { n: 1, label: "Auto-fill your profile" },
+              { n: 2, label: "Create your account" },
+            ] as const).map(({ n, label }, i) => {
+              const active = step === n;
+              const done = step > n;
+              return (
+                <li key={n} className="flex flex-1 items-center gap-3" aria-current={active ? "step" : undefined}>
+                  <button
+                    type="button"
+                    onClick={() => goToStep(n)}
+                    className="flex items-center gap-2 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+                  >
+                    <span
+                      className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${
+                        active || done ? "bg-teal-600 text-white" : "bg-gray-200 text-gray-600"
+                      }`}
+                    >
+                      {done ? <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> : n}
+                    </span>
+                    <span className={`text-sm font-medium ${active ? "text-gray-900" : "text-gray-500"}`}>
+                      <span className="sr-only">Step {n}: </span>
+                      {label}
+                    </span>
+                  </button>
+                  {i === 0 && <div className={`h-px flex-1 ${step > 1 ? "bg-teal-600" : "bg-gray-200"}`} aria-hidden="true" />}
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
+
+        <div className="mx-auto max-w-[640px]">
           {/* ===================== STEP 1 ===================== */}
+          {step === 1 && (
           <section aria-labelledby="step1-title" className="min-w-0">
             <div className="mb-4 flex items-center gap-3">
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal-600 text-xs font-bold text-white" aria-hidden="true">
@@ -1043,9 +1081,9 @@ export function OnboardingFlowPage() {
                               <Button
                                 type="button"
                                 onClick={goManual}
-                                className="mt-4 w-full gap-2 bg-teal-600 text-white hover:bg-teal-700 lg:hidden"
+                                className="mt-4 w-full gap-2 bg-teal-600 text-white hover:bg-teal-700"
                               >
-                                Review details in Step 2
+                                Continue to Step 2
                                 <ArrowRight className="h-4 w-4" />
                               </Button>
                             )}
@@ -1059,6 +1097,16 @@ export function OnboardingFlowPage() {
             </div>
 
             <div className="mt-6 text-center">
+              {Object.values(complete).some(Boolean) && (
+                <Button
+                  type="button"
+                  onClick={() => goToStep(2)}
+                  className="mb-4 h-10 w-full gap-2 bg-teal-600 text-white hover:bg-teal-700"
+                >
+                  Continue
+                  <ArrowRight className="h-4 w-4" />
+                </Button>
+              )}
               <button
                 type="button"
                 onClick={goManual}
@@ -1069,13 +1117,22 @@ export function OnboardingFlowPage() {
               <p className="mt-1 text-xs text-gray-500">You'll enter your organization details yourself in Step 2.</p>
             </div>
           </section>
+          )}
 
           {/* ===================== STEP 2 ===================== */}
+          {step === 2 && (
           <section
-            ref={step2Ref}
             aria-labelledby="step2-title"
-            className="scroll-mt-6 rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6"
+            className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6"
           >
+            <button
+              type="button"
+              onClick={() => goToStep(1)}
+              className="mb-4 flex items-center gap-1.5 rounded text-sm font-semibold text-gray-600 hover:text-gray-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-500"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              Back to Step 1
+            </button>
             <div className="mb-5 flex items-center gap-3">
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-teal-600 text-xs font-bold text-white" aria-hidden="true">
                 2
@@ -1325,6 +1382,7 @@ export function OnboardingFlowPage() {
               </p>
             </form>
           </section>
+          )}
         </div>
       </main>
     </div>
