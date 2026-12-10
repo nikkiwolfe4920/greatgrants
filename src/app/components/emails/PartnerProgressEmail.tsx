@@ -68,21 +68,21 @@ export function PartnerProgressEmail({
 
   const rows = {
     E6: [
+      { label: "Support organization", value: data.supportOrganizationName },
       { label: "Sub-recipient", value: data.subRecipientName },
       { label: "Application", value: data.applicationName },
-      { label: "What happened", value: "Information submitted" },
       { label: "Act by (NOFO deadline)", value: data.nofoDeadline },
     ],
     E7: [
       { label: "Support organization", value: data.supportOrganizationName },
+      { label: "Sub-recipient", value: data.subRecipientName },
       { label: "Opportunity", value: data.opportunityName },
-      { label: "What happened", value: "Changes requested" },
       { label: "Act by (NOFO deadline)", value: data.nofoDeadline },
     ],
     E8: [
       { label: "Support organization", value: data.supportOrganizationName },
+      { label: "Sub-recipient", value: data.subRecipientName },
       { label: "Opportunity", value: data.opportunityName },
-      { label: "What happened", value: "Signed MOU sent for final approval" },
       { label: "NOFO deadline", value: data.nofoDeadline },
     ],
   }[id];
