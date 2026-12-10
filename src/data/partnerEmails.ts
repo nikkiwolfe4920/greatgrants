@@ -139,3 +139,67 @@ export const partnerDeadlineSupportTheirs: PartnerDeadlineEmailData = {
   recipientFirstName: "Olivia",
   currentStep: `Waiting on ${deadlineBase.subRecipientName} to sign the MOU`,
 };
+
+/**
+ * Partnership progress emails E6 / E7 / E8 (Support Organization &
+ * Sub-recipient Experience v1.4, Feature M): they carry the partnership from
+ * information request up through MOU acceptance.
+ *
+ *  E6 — Information submitted     → support organization (Info requested → Info submitted, first time only)
+ *  E7 — Changes requested         → sub-recipient (Info submitted/Resubmitted → Changes requested)
+ *  E8 — Signed MOU sent (confirm) → sub-recipient (MOU sent → Signed MOU submitted)
+ *
+ * Recipients: every member of the receiving organization. Each names the
+ * support organization, the sub-recipient and the opportunity/application,
+ * and gives the NOFO deadline as the date to act by. No documents are ever
+ * attached; files (including the MOU) are reached only through a signed link
+ * to the platform. E7 never quotes the support organization's notes.
+ *
+ * Placeholders follow TP-2348: #firstname, #sub_recipient_name,
+ * #support_organization_name, #application_name (sub-recipient copy uses
+ * #opportunity_name, not "your application").
+ */
+export type PartnerProgressEmailId = "E6" | "E7" | "E8";
+
+export interface PartnerProgressEmailData {
+  recipientFirstName: string;
+  supportOrganizationName: string;
+  subRecipientName: string;
+  /** #application_name — used in support-organization copy (E6). */
+  applicationName: string;
+  /** #opportunity_name — used in sub-recipient copy (E7, E8). */
+  opportunityName: string;
+  nofoDeadline: string;
+}
+
+export const PARTNER_PROGRESS_PLACEHOLDERS = {
+  firstname: "#firstname",
+  subRecipientName: "#sub_recipient_name",
+  supportOrganizationName: "#support_organization_name",
+  applicationName: "#application_name",
+  opportunityName: "#opportunity_name",
+  nofoDeadline: "#nofo_deadline",
+} as const;
+
+const progressBase = {
+  supportOrganizationName: "UptownArts Coalition",
+  subRecipientName: "Eastside Literacy Project",
+  applicationName: "ACL Assistive Technology Alternative Financing Program",
+  opportunityName: "ACL Assistive Technology Alternative Financing Program",
+  nofoDeadline: "Dec 4, 2026",
+};
+
+export const partnerInfoSubmittedMock: PartnerProgressEmailData = {
+  ...progressBase,
+  recipientFirstName: "Olivia",
+};
+
+export const partnerChangesRequestedMock: PartnerProgressEmailData = {
+  ...progressBase,
+  recipientFirstName: "Maya",
+};
+
+export const partnerSignedMouSentMock: PartnerProgressEmailData = {
+  ...progressBase,
+  recipientFirstName: "Maya",
+};

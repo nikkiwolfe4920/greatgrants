@@ -8,7 +8,11 @@ import { PartnerInvitationEmail } from "../components/emails/PartnerInvitationEm
 import { PartnerSelectedEmail } from "../components/emails/PartnerSelectedEmail";
 import { PartnerNotSelectedEmail } from "../components/emails/PartnerNotSelectedEmail";
 import { PartnerDeadlineEmail } from "../components/emails/PartnerDeadlineEmail";
+import { PartnerProgressEmail, PROGRESS_SUBJECT } from "../components/emails/PartnerProgressEmail";
 import {
+  partnerInfoSubmittedMock,
+  partnerChangesRequestedMock,
+  partnerSignedMouSentMock,
   partnerDeadlineSubRecipientMine,
   partnerDeadlineSubRecipientTheirs,
   partnerDeadlineSupportMine,
@@ -141,6 +145,56 @@ export function EmailsPage() {
           }
         >
           <PartnerNotSelectedEmail />
+        </EmailPreviewSection>
+
+        <h2 className="mb-1 mt-16 text-xl font-semibold text-gray-900">Partnership progress</h2>
+        <p className="mb-6 max-w-2xl text-sm leading-5 text-gray-500">
+          Support Organization &amp; Sub-recipient Experience v1.4, Feature M. E6&ndash;E8 carry a
+          partnership from information request through MOU acceptance. Each goes to every member of
+          the receiving organization, names the support organization, sub-recipient and
+          opportunity, and gives the NOFO deadline as the date to act by. No documents are
+          attached: files, including the MOU, are reached only through a signed link to the
+          platform.
+        </p>
+
+        <EmailPreviewSection
+          viewport={viewport}
+          title="E6 — Information submitted (to support organization)"
+          description={
+            <>
+              Trigger: sub-recipient sends the information request for the first time (Info
+              requested &rarr; Info submitted). Subject: <em>{PROGRESS_SUBJECT.E6(partnerInfoSubmittedMock)}</em>. CTA: Review information.
+            </>
+          }
+        >
+          <PartnerProgressEmail id="E6" data={partnerInfoSubmittedMock} />
+        </EmailPreviewSection>
+
+        <EmailPreviewSection
+          viewport={viewport}
+          title="E7 — Changes requested (to sub-recipient)"
+          description={
+            <>
+              Trigger: support organization requests changes (Info submitted or Resubmitted &rarr;
+              Changes requested). Links to the notes on the platform; the notes are not pasted into
+              the email. Subject: <em>{PROGRESS_SUBJECT.E7(partnerChangesRequestedMock)}</em>. CTA: View requested changes.
+            </>
+          }
+        >
+          <PartnerProgressEmail id="E7" data={partnerChangesRequestedMock} />
+        </EmailPreviewSection>
+
+        <EmailPreviewSection
+          viewport={viewport}
+          title="E8 — Signed MOU sent for final approval (to sub-recipient)"
+          description={
+            <>
+              Trigger: sub-recipient sends the signed MOU (MOU sent &rarr; Signed MOU submitted).
+              Confirmation only. Subject: <em>{PROGRESS_SUBJECT.E8(partnerSignedMouSentMock)}</em>. CTA: View partnership.
+            </>
+          }
+        >
+          <PartnerProgressEmail id="E8" data={partnerSignedMouSentMock} />
         </EmailPreviewSection>
 
         <h2 className="mb-1 mt-16 text-xl font-semibold text-gray-900">Deadline notices</h2>
