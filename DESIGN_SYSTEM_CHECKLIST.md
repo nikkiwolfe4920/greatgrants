@@ -1,0 +1,108 @@
+# Great Grants Design System: Implementation Checklist
+
+Persistent progress tracker for the StoryBook design system work, so it can resume across sessions.
+Update this file whenever a Figma change is verified. Only record what was verified in the Figma file.
+
+Last updated: 2026-12-14
+
+## Files
+
+| Role | Figma file key | Rules |
+|---|---|---|
+| Authoritative working file (StoryBook) | `7ZcRAAQw4LAJcO5G2eTmdX` | All design system work goes here. Additive and non-destructive: no deletions without approval. |
+| Production MVP | `AJQoDJAJZL2ItawgAfLYh3` | Read-only. Only the pilot branch `iG5Kwint1BUpltI657ieSP` (token rebinds, 149 library text styles) is edited; the user merges it manually. |
+| Library source | `VUkBDrHGxM1G5YdXfqcS2J` | Publishing cannot be done from the Figma MCP. The MVP only sees published library assets, so this path is unresolved. |
+
+Running log: governance frame `23495:6015` on the "GOVERNANCE" page (Addenda 1-38) and the Claude Doc
+"Great Grants design system: final QA report (draft)".
+
+## Progress against the 15 execution steps
+
+Status: Done / In progress / Partial / Not started. "Done" means verified in Figma.
+
+| # | Step | Status | Notes |
+|---|---|---|---|
+| 1 | Inspect and audit the StoryBook | Done | Earlier phase; recorded in the governance frame. |
+| 2 | Map foundations, variables, tokens | Done | 7 collections: `_Primitives`, `1. Color modes` (Light, Dark), `2. Radius`, `3. Spacing`, `4. Widths`, `5. Containers`, `6. Typography`. 47 text, 858 paint, 24 effect, 8 grid styles. |
+| 3 | Canonical token architecture | Partial | Primitive to semantic aliasing in place. Component-level token tier not confirmed. |
+| 4 | Consolidate colors and semantic references | In progress | See "Token decisions" below. |
+| 5 | Typography, spacing, sizing, radius, elevation | Partial | Radius and Typography primitive tier not started. Duplicate primitive merges not started. |
+| 6 | Foundational action and form components | Mostly done | Form field, Input, Textarea, Select, Badge, Button (Intent) consolidated. Old Button (8) and Badge (109) instances remain. |
+| 7 | Navigation and data display | Not started | Audit-first pass is the recommended next step. |
+| 8 | Feedback and overlays | Not started | |
+| 9 | Layout components | Not started | |
+| 10 | Great Grants domain components | Barely started | Domain components page exists. Decision pending on Domain components, Governance and ramp items missing from the original library file. |
+| 11 | Align with frontend | Not started | See "Frontend alignment" below. |
+| 12 | Naming and organization | Partial | Deprecations and "[replaced]" renames cover migrated sets only. Suggested page structure not applied. |
+| 13 | Component documentation | Partial | Addenda and set descriptions only. No per-family usage, accessibility, do/don't docs. |
+| 14 | Validation and QA | In progress | Draft QA report, contrast audit and re-test done. |
+| 15 | Final implementation report | Draft | |
+
+## Component consolidation (verified 10 December 2026)
+
+| Family | New set | Old set (deprecated or superseded) | Migration state |
+|---|---|---|---|
+| Form field | `Form/Form field` `23655:1648` with Input control `23657:3367`, Textarea control `23658:2328`, Select control `23663:3823` | Input field `1090:57817`, Textarea input field `1238:278`, Select `3281:377673` | Input 516/516, Textarea 33/33, Select 102/102 replaced. 0 live old instances. Old instances are hidden and renamed `[replaced] <name>`. |
+| Badge | Badge (consolidated) `23623:3901` | Badge `1046:3819` | 439 new instances. 109 old remain (Badges page 80, Getting started 7, Variables 8, Colors 6, Typography 3, Design annotations 2, Header sections 1, Careers 2). |
+| Button | Buttons/Button (Intent) `23638:3029` | Buttons/Button `3287:427074`, Buttons/Button destructive `6218:85578` | 2,270 new instances. 8 old remain (Getting started 2, Header navigation 2, Header sections 2 nested, Domain components 2). |
+
+Known differences: Textarea wrapper is +32px taller than the original (accepted). Message action `Type=Advanced`
+resized 160 to 168px; two nested copies not resized. Click-to-focus reactions ported to the new controls;
+Present-mode behaviour not verified.
+
+## Token decisions
+
+Applied (rollback values in Addenda 34, 36, 38):
+- [x] `bg-success-solid`: Success/600 to Success/700, both modes.
+- [x] `bg-warning-solid`: Warning/600 to Warning/700, both modes.
+- [x] `focus-ring`: Light mode Brand/500 to Brand/600. Dark unchanged.
+- [x] `text-placeholder_subtle`: Gray/300 to Gray/500 (light), Gray dark/700 to Gray dark/500 (dark). 4.56 light, 5.44 dark.
+- [x] Renamed to match light-mode shade (values unchanged): `text-brand-tertiary (700)`, `text-warning-primary (700)`, `text-success-primary (700)`, `fg-quaternary (500)`, `fg-brand-secondary (600)`.
+- [x] Usage rule recorded: `text-placeholder` and `text-quaternary` on `bg-primary` only.
+
+Contrast re-test (Addendum 37, 56 pairs per mode): text, foreground, focus ring and white-on-solid all pass.
+
+Open:
+- [ ] Border tokens fail 3:1 against `bg-primary` (9 pairs, 6 tokens: `border-primary`, `border-secondary`, `border-tertiary`, `border-secondary_alt`, `border-brand_alt`, `border-error_subtle`). Needs accessibility sign-off on whether they are decorative. Controls use `border-control` and pass.
+- [ ] Dark-mode values do not match the numbers for `text-brand-tertiary` (Gray dark/400) and `fg-quaternary` (Gray dark/600). Left unchanged; may be intentional.
+- [ ] Code or published-library consumers of the five old token names not checked.
+- [ ] Rendering of `text-placeholder_subtle` on its 7 bound nodes not checked.
+
+## Outstanding work
+
+- [ ] Migrate the remaining 8 old Button and 109 old Badge instances.
+- [ ] Audit navigation and data display (step 7), read-only first: duplicates, gaps, hardcoded values.
+- [ ] Slide out menu Type.
+- [ ] Radius and Typography primitive tier; duplicate primitive merges.
+- [ ] Scan MVP Research and archived pages.
+- [ ] Investigate Badge/sm/False/Rosé/False.
+- [ ] Compact Credits widget.
+- [ ] Decide what to do with Domain components, Governance and ramp items missing from the original library file.
+- [ ] Solve the library publish path so the MVP can consume consolidated components (manual action; not possible via MCP).
+- [ ] Finalise the QA report.
+
+## Frontend alignment (step 11)
+
+Not started. The repo already holds documents that should be the starting inputs; they have not been
+checked against Figma in this work:
+- `COMPONENT_AUDIT.md`: inventory of the prototype's UI components.
+- `FIGMA_DESIGN_SYSTEM_GUIDE.md`: token mapping and publishing checklist.
+- `DESIGN.md`, `ARCHITECTURE.md`, `guidelines/`, `default_shadcn_theme.css`.
+
+Planned approach: map each Figma component family to its code component, record gaps and intentional
+differences, and do not rewrite application architecture.
+
+## Not verified
+
+Present-mode click-to-focus; Select Open transitions; Select Error and Disabled; dark-mode rendering;
+hover states (originals have none); how darker success and warning solids render beyond the 6 of 59
+bound nodes screenshotted (light mode only); library publishing.
+
+## Figma MCP limits learned
+
+- `use_figma` runs about 60 seconds; an error rolls back the whole call, so split large scans by page.
+- No `setPluginData`, no library publishing, no `loadAllPagesAsync`. Change pages with `setCurrentPageAsync`.
+- Hidden instances do not expose children; measure sizes before hiding.
+- Instances cannot override `minHeight`, and resizing a fixed inner node snaps back to the control height.
+- Instance-swap properties take a component id. Property keys carry suffixes, and the Select icon-swap key starts with an emoji.
+- Fonts must be loaded before setting characters.
