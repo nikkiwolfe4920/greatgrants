@@ -13,7 +13,7 @@ Last updated: 2026-12-14 (Addendum 43)
 | Production MVP | `AJQoDJAJZL2ItawgAfLYh3` | Read-only. Only the pilot branch `iG5Kwint1BUpltI657ieSP` (token rebinds, 149 library text styles) is edited; the user merges it manually. |
 | Library source | `VUkBDrHGxM1G5YdXfqcS2J` | Publishing cannot be done from the Figma MCP. The MVP only sees published library assets, so this path is unresolved. |
 
-Running log: governance frame `23495:6015` on the "GOVERNANCE" page (Addenda 1-45) and the Claude Doc
+Running log: governance frame `23495:6015` on the "GOVERNANCE" page (Addenda 1-46) and the Claude Doc
 "Great Grants design system: final QA report (draft)".
 
 ## Progress against the 15 execution steps
@@ -29,7 +29,7 @@ Status: Done / In progress / Partial / Not started. "Done" means verified in Fig
 | 5 | Typography, spacing, sizing, radius, elevation | Partial | Radius and Typography primitive tier not started. Duplicate primitive merges not started. |
 | 6 | Foundational action and form components | Mostly done | Form field, Input, Textarea, Select, Badge, Button (Intent) consolidated. Old Button (8) and Badge (109) instances remain. |
 | 7 | Navigation and data display | In progress | Read-only audit done (Addendum 40): 100 sets across 21 pages, nothing changed yet. Consolidation and documentation not started. |
-| 8 | Feedback and overlays | Not started | |
+| 8 | Feedback and overlays | In progress | Audit done read-only (Addendum 46): 10 pages, 27 sets, 481 variants. Consolidated sets are token-bound; unbound paints are decorative mock content. Open: possible gaps (toast, confirmation dialog, drawer, inline validation), duplicates, states, accessibility. No consolidation done. |
 | 9 | Layout components | Not started | |
 | 10 | Great Grants domain components | Barely started | Domain components page exists. Decision pending on Domain components, Governance and ramp items missing from the original library file. |
 | 11 | Align with frontend | Not started | See "Frontend alignment" below. |
@@ -75,6 +75,7 @@ Nothing below has been changed in Figma. Each item lists the current state and w
 - [ ] **Border tokens (Addendum 37).** 9 pairs fail 3:1 across 6 tokens: `border-primary` (light 1.44, dark 1.70), `border-secondary` (1.21 / 1.28), `border-tertiary` (1.09 / 1.28), `border-secondary_alt` (dark 1.28), `border-brand_alt` (dark 1.70), `border-error_subtle` (light 1.95). Decide whether these are decorative (accessibility sign-off, no change) or need darker values. Form-control borders are the likeliest to need 3:1.
 - [ ] **Avatar inner borders (Addendum 40).** 27 hardcoded 8%-opacity black strokes on Avatars. Decide whether to bind them to a token or leave them.
 - [ ] **Dark values for renamed tokens (Addendum 38).** `text-brand-tertiary (700)` is Gray(dark)/400 and `fg-quaternary (500)` is Gray(dark)/600 in dark mode. Decide whether these are intentional or should be re-pointed.
+- [ ] **Step 8 follow-ups (Addendum 46).** Confirm whether toast or snackbar, confirmation dialog, drawer and inline validation exist inside Notification, Modal and Slide out menu; trace the Empty state black vectors; decide whether the Card number, Cardholder and Expiry labels in Slideout menus need a text style.
 - [ ] **Naming follow-ups (Addendum 45).** Rename `Header navigation` (Application navigation, 0 instances) to `Application header navigation`, and mark old `Buttons/Button` (67 instances) and `Buttons/Button destructive` (6) as deprecated once the legacy `OLD _Modal actions` decision is made.
 
 ## Outstanding work
