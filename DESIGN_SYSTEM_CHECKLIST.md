@@ -13,7 +13,7 @@ Last updated: 2026-12-14 (Addendum 43)
 | Production MVP | `AJQoDJAJZL2ItawgAfLYh3` | Read-only. Only the pilot branch `iG5Kwint1BUpltI657ieSP` (token rebinds, 149 library text styles) is edited; the user merges it manually. |
 | Library source | `VUkBDrHGxM1G5YdXfqcS2J` | Publishing cannot be done from the Figma MCP. The MVP only sees published library assets, so this path is unresolved. |
 
-Running log: governance frame `23495:6015` on the "GOVERNANCE" page (Addenda 1-44) and the Claude Doc
+Running log: governance frame `23495:6015` on the "GOVERNANCE" page (Addenda 1-45) and the Claude Doc
 "Great Grants design system: final QA report (draft)".
 
 ## Progress against the 15 execution steps
@@ -33,7 +33,7 @@ Status: Done / In progress / Partial / Not started. "Done" means verified in Fig
 | 9 | Layout components | Not started | |
 | 10 | Great Grants domain components | Barely started | Domain components page exists. Decision pending on Domain components, Governance and ramp items missing from the original library file. |
 | 11 | Align with frontend | Not started | See "Frontend alignment" below. |
-| 12 | Naming and organization | Partial | Deprecations and "[replaced]" renames cover migrated sets only. Suggested page structure not applied. |
+| 12 | Naming and organization | Partial | Convention agreed and six renames applied (Addendum 45: _Testimonial typo, five Progress steps sets; 71 instances). Open: Header navigation (Application navigation, 0 instances) rename; old Buttons/Button sets await legacy OLD _Modal actions decision. Deprecations and "[replaced]" renames cover migrated sets only. Suggested page structure not applied. |
 | 13 | Component documentation | Partial | Addenda and set descriptions only. No per-family usage, accessibility, do/don't docs. |
 | 14 | Validation and QA | In progress | Draft QA report, contrast audit and re-test done. |
 | 15 | Final implementation report | Draft | |
@@ -72,7 +72,7 @@ Open:
 
 - [x] Large variant sets reviewed read-only (Addendum 44). Duplicates found in Dropdown header navigation (34), Full-width header navigation (33), _Tab button base (35) and Progress bar (11). Recommendation: keep; deleting a variant resets instances that point at it. Nested instance contents and per-set instance counts not checked.
 
-- [ ] Step 7 audit follow-ups still open (Addenda 39-40): decide whether to bind the 27 hardcoded 8%-black avatar inner borders to a token (left unchanged); trace the other 32 black Charts vectors (one sampled variant is hidden behind a boolean operation); decide a naming convention (underscore-prefixed bases, plain names, slash names); confirm whether navigation groups, contextual navigation, generic Card, data lists and sortable table header exist; instance counts, duplicate-name search, auto layout and accessibility-state checks.
+- [ ] Step 7 audit follow-ups still open (Addenda 39-40): decide whether to bind the 27 hardcoded 8%-black avatar inner borders to a token (left unchanged); trace the other 32 black Charts vectors (one sampled variant is hidden behind a boolean operation); confirm whether navigation groups, contextual navigation, generic Card, data lists and sortable table header exist; instance counts, duplicate-name search, auto layout and accessibility-state checks.
 - [x] Stray test frame `__badge_test2` deleted after approval (Addendum 40).
 
 - [x] Old Button instances migrated (47 of 49; 2 left on purpose inside `OLD _Modal actions`). Screenshots of swapped nodes not taken.
