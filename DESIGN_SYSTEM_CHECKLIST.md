@@ -76,7 +76,7 @@ Open:
 - [x] Old Button instances migrated (47 of 49; 2 left on purpose inside `OLD _Modal actions`). Screenshots of swapped nodes not taken.
 - [x] Old Badge Pill color instances migrated (351; Addendum 42).
 - [x] Badge modern type added and its 214 instances migrated (Addendum 43). Screenshots of migrated badges in context not taken.
-- [ ] Delete temporary frame `__badge_modern_test` (23785:52741) on the Badges page once approved.
+- [x] Temporary frame `__badge_modern_test` deleted after approval; Badge (consolidated) intact with 216 variants.
 - [ ] Audit navigation and data display (step 7), read-only first: duplicates, gaps, hardcoded values.
 - [ ] Slide out menu Type.
 - [ ] Radius and Typography primitive tier; duplicate primitive merges.
