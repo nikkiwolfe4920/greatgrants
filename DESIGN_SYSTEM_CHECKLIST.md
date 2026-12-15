@@ -3,7 +3,7 @@
 Persistent progress tracker for the StoryBook design system work, so it can resume across sessions.
 Update this file whenever a Figma change is verified. Only record what was verified in the Figma file.
 
-Last updated: 2026-12-14 (Addendum 39)
+Last updated: 2026-12-14 (Addendum 40)
 
 ## Files
 
@@ -13,7 +13,7 @@ Last updated: 2026-12-14 (Addendum 39)
 | Production MVP | `AJQoDJAJZL2ItawgAfLYh3` | Read-only. Only the pilot branch `iG5Kwint1BUpltI657ieSP` (token rebinds, 149 library text styles) is edited; the user merges it manually. |
 | Library source | `VUkBDrHGxM1G5YdXfqcS2J` | Publishing cannot be done from the Figma MCP. The MVP only sees published library assets, so this path is unresolved. |
 
-Running log: governance frame `23495:6015` on the "GOVERNANCE" page (Addenda 1-39) and the Claude Doc
+Running log: governance frame `23495:6015` on the "GOVERNANCE" page (Addenda 1-40) and the Claude Doc
 "Great Grants design system: final QA report (draft)".
 
 ## Progress against the 15 execution steps
@@ -28,7 +28,7 @@ Status: Done / In progress / Partial / Not started. "Done" means verified in Fig
 | 4 | Consolidate colors and semantic references | In progress | See "Token decisions" below. |
 | 5 | Typography, spacing, sizing, radius, elevation | Partial | Radius and Typography primitive tier not started. Duplicate primitive merges not started. |
 | 6 | Foundational action and form components | Mostly done | Form field, Input, Textarea, Select, Badge, Button (Intent) consolidated. Old Button (8) and Badge (109) instances remain. |
-| 7 | Navigation and data display | In progress | Read-only audit done (Addendum 39): 100 sets across 21 pages, nothing changed yet. Consolidation and documentation not started. |
+| 7 | Navigation and data display | In progress | Read-only audit done (Addendum 40): 100 sets across 21 pages, nothing changed yet. Consolidation and documentation not started. |
 | 8 | Feedback and overlays | Not started | |
 | 9 | Layout components | Not started | |
 | 10 | Great Grants domain components | Barely started | Domain components page exists. Decision pending on Domain components, Governance and ramp items missing from the original library file. |
@@ -70,7 +70,8 @@ Open:
 
 ## Outstanding work
 
-- [ ] Step 7 audit follow-ups (Addendum 39): check whether the unbound black vectors on Charts (15 fills, 30 strokes) and Avatars (27 strokes) render; decide on stray frame `__badge_test2` on the Badges page (needs approval to delete); decide a naming convention (underscore-prefixed bases, plain names, slash names); review 7 sets with 55-72 variants; confirm whether navigation groups, contextual navigation, generic Card, data lists and sortable table header exist; instance counts, duplicate-name search, auto layout and accessibility-state checks.
+- [ ] Step 7 audit follow-ups still open (Addenda 39-40): decide whether to bind the 27 hardcoded 8%-black avatar inner borders to a token (left unchanged); trace the other 32 black Charts vectors (one sampled variant is hidden behind a boolean operation); decide a naming convention (underscore-prefixed bases, plain names, slash names); review 7 sets with 55-72 variants; confirm whether navigation groups, contextual navigation, generic Card, data lists and sortable table header exist; instance counts, duplicate-name search, auto layout and accessibility-state checks.
+- [x] Stray test frame `__badge_test2` deleted after approval (Addendum 40).
 
 - [ ] Migrate the remaining 8 old Button and 109 old Badge instances.
 - [ ] Audit navigation and data display (step 7), read-only first: duplicates, gaps, hardcoded values.
