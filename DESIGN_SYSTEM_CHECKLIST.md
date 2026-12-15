@@ -3,7 +3,7 @@
 Persistent progress tracker for the StoryBook design system work, so it can resume across sessions.
 Update this file whenever a Figma change is verified. Only record what was verified in the Figma file.
 
-Last updated: 2026-12-14 (Addendum 40)
+Last updated: 2026-12-14 (Addendum 41)
 
 ## Files
 
@@ -13,7 +13,7 @@ Last updated: 2026-12-14 (Addendum 40)
 | Production MVP | `AJQoDJAJZL2ItawgAfLYh3` | Read-only. Only the pilot branch `iG5Kwint1BUpltI657ieSP` (token rebinds, 149 library text styles) is edited; the user merges it manually. |
 | Library source | `VUkBDrHGxM1G5YdXfqcS2J` | Publishing cannot be done from the Figma MCP. The MVP only sees published library assets, so this path is unresolved. |
 
-Running log: governance frame `23495:6015` on the "GOVERNANCE" page (Addenda 1-40) and the Claude Doc
+Running log: governance frame `23495:6015` on the "GOVERNANCE" page (Addenda 1-41) and the Claude Doc
 "Great Grants design system: final QA report (draft)".
 
 ## Progress against the 15 execution steps
@@ -44,7 +44,7 @@ Status: Done / In progress / Partial / Not started. "Done" means verified in Fig
 |---|---|---|---|
 | Form field | `Form/Form field` `23655:1648` with Input control `23657:3367`, Textarea control `23658:2328`, Select control `23663:3823` | Input field `1090:57817`, Textarea input field `1238:278`, Select `3281:377673` | Input 516/516, Textarea 33/33, Select 102/102 replaced. 0 live old instances. Old instances are hidden and renamed `[replaced] <name>`. |
 | Badge | Badge (consolidated) `23623:3901` | Badge `1046:3819` | 439 new instances. 109 old remain (Badges page 80, Getting started 7, Variables 8, Colors 6, Typography 3, Design annotations 2, Header sections 1, Careers 2). |
-| Button | Buttons/Button (Intent) `23638:3029` | Buttons/Button `3287:427074`, Buttons/Button destructive `6218:85578` | 2,270 new instances. 8 old remain (Getting started 2, Header navigation 2, Header sections 2 nested, Domain components 2). |
+| Button | Buttons/Button (Intent) `23638:3029` | Buttons/Button `3287:427074`, Buttons/Button destructive `6218:85578` | Old instances migrated in place (Addendum 41): the earlier count of 8 was wrong (missed nested overrides); 49 were found and 47 swapped. 2 remain inside the legacy `OLD _Modal actions` component on Getting started, left on purpose. Old Button destructive has 0 live instances. |
 
 Known differences: Textarea wrapper is +32px taller than the original (accepted). Message action `Type=Advanced`
 resized 160 to 168px; two nested copies not resized. Click-to-focus reactions ported to the new controls;
@@ -73,7 +73,8 @@ Open:
 - [ ] Step 7 audit follow-ups still open (Addenda 39-40): decide whether to bind the 27 hardcoded 8%-black avatar inner borders to a token (left unchanged); trace the other 32 black Charts vectors (one sampled variant is hidden behind a boolean operation); decide a naming convention (underscore-prefixed bases, plain names, slash names); review 7 sets with 55-72 variants; confirm whether navigation groups, contextual navigation, generic Card, data lists and sortable table header exist; instance counts, duplicate-name search, auto layout and accessibility-state checks.
 - [x] Stray test frame `__badge_test2` deleted after approval (Addendum 40).
 
-- [ ] Migrate the remaining 8 old Button and 109 old Badge instances.
+- [x] Old Button instances migrated (47 of 49; 2 left on purpose inside `OLD _Modal actions`). Screenshots of swapped nodes not taken.
+- [ ] Migrate the 109 old Badge instances. Re-count first: the Badge count may also have missed nested overrides.
 - [ ] Audit navigation and data display (step 7), read-only first: duplicates, gaps, hardcoded values.
 - [ ] Slide out menu Type.
 - [ ] Radius and Typography primitive tier; duplicate primitive merges.
