@@ -68,6 +68,15 @@ Open:
 - [ ] Code or published-library consumers of the five old token names not checked.
 - [ ] Rendering of `text-placeholder_subtle` on its 7 bound nodes not checked.
 
+## Decisions awaiting the user
+
+Nothing below has been changed in Figma. Each item lists the current state and what is needed.
+
+- [ ] **Border tokens (Addendum 37).** 9 pairs fail 3:1 across 6 tokens: `border-primary` (light 1.44, dark 1.70), `border-secondary` (1.21 / 1.28), `border-tertiary` (1.09 / 1.28), `border-secondary_alt` (dark 1.28), `border-brand_alt` (dark 1.70), `border-error_subtle` (light 1.95). Decide whether these are decorative (accessibility sign-off, no change) or need darker values. Form-control borders are the likeliest to need 3:1.
+- [ ] **Avatar inner borders (Addendum 40).** 27 hardcoded 8%-opacity black strokes on Avatars. Decide whether to bind them to a token or leave them.
+- [ ] **Dark values for renamed tokens (Addendum 38).** `text-brand-tertiary (700)` is Gray(dark)/400 and `fg-quaternary (500)` is Gray(dark)/600 in dark mode. Decide whether these are intentional or should be re-pointed.
+- [ ] **Naming follow-ups (Addendum 45).** Rename `Header navigation` (Application navigation, 0 instances) to `Application header navigation`, and mark old `Buttons/Button` (67 instances) and `Buttons/Button destructive` (6) as deprecated once the legacy `OLD _Modal actions` decision is made.
+
 ## Outstanding work
 
 - [x] Large variant sets reviewed read-only (Addendum 44). Duplicates found in Dropdown header navigation (34), Full-width header navigation (33), _Tab button base (35) and Progress bar (11). Recommendation: keep; deleting a variant resets instances that point at it. Nested instance contents and per-set instance counts not checked.
