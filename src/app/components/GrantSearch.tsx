@@ -1390,7 +1390,7 @@ export function GrantSearch({ demoLocked = false, pinnedPrivate = false }: Grant
                   Hiding:
                 </span>
                 {dismissedCategories.map(category => (
-                  <Badge key={category} className="gap-1.5 pr-1 py-1.5 text-sm bg-red-50 text-red-700 border-red-200">
+                  <Badge color="error" key={category} className="gap-1.5 pr-1 py-1.5 text-sm">
                     <span className="font-medium">{category}</span>
                     <button
                       onClick={() => unhideCategory(category)}

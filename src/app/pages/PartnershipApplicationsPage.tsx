@@ -98,11 +98,11 @@ export function PartnershipApplicationsPage() {
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-3 mb-2 flex-wrap">
                         <h3 className="text-lg font-semibold text-gray-900">{app.programName}</h3>
-                        <Badge className="bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-50">{app.roleBadge}</Badge>
+                        <Badge color="blue">{app.roleBadge}</Badge>
                         <StatusBadge app={app} />
                         {app.decision?.outcome === "accepted" &&
                           (infoRequests[app.id]?.sentOn ? (
-                            <Badge className="bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-50">Sent for approval</Badge>
+                            <Badge color="warning">Sent for approval</Badge>
                           ) : (
                             // Action required: stronger fill, border and weight than the informational badges.
                             <Badge className="bg-amber-100 text-amber-800 border-amber-300 font-semibold hover:bg-amber-100">
@@ -184,18 +184,18 @@ export function PartnershipApplicationsPage() {
 function StatusBadge({ app }: { app: PartnerApplication }) {
   if (app.decision) {
     return app.decision.outcome === "accepted" ? (
-      <Badge className="bg-green-50 text-green-700 border-green-200 hover:bg-green-50">Under Condition</Badge>
+      <Badge color="success">Under Condition</Badge>
     ) : (
-      <Badge className="bg-red-50 text-red-700 border-red-200 hover:bg-red-50">Not accepted</Badge>
+      <Badge color="error">Not accepted</Badge>
     );
   }
   if (app.status === "in-review") {
-    return <Badge className="bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-50">In review</Badge>;
+    return <Badge color="warning">In review</Badge>;
   }
   const stage = app.stages.find((s) => s.id === app.currentStage);
   if (!stage) return null;
   return stage.id === "committed" ? (
-    <Badge className="bg-green-50 text-green-700 border-green-200 hover:bg-green-50">{stage.label}</Badge>
+    <Badge color="success">{stage.label}</Badge>
   ) : (
     <Badge className="bg-gray-100 text-gray-700 border-gray-200 hover:bg-gray-100">{stage.label}</Badge>
   );
@@ -298,10 +298,10 @@ function PartnerDetails({
 
 function SectionBadge({ status }: { status: "assigned" | "in-progress" | "complete" }) {
   if (status === "complete") {
-    return <Badge className="bg-green-50 text-green-700 border-green-200 hover:bg-green-50">Complete</Badge>;
+    return <Badge color="success">Complete</Badge>;
   }
   if (status === "in-progress") {
-    return <Badge className="bg-teal-50 text-teal-700 border-teal-200 hover:bg-teal-50">In Progress</Badge>;
+    return <Badge color="brand">In Progress</Badge>;
   }
-  return <Badge className="bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-50">Assigned</Badge>;
+  return <Badge color="blue">Assigned</Badge>;
 }

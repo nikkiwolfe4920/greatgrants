@@ -161,10 +161,9 @@ export function InviteMemberModal({ open, onOpenChange, organizationName, onMemb
               </Label>
               <div className="flex flex-wrap gap-2">
                 {addedMembers.map((member, index) => (
-                  <Badge
-                    key={index}
+                  <Badge color="blue" key={index}
                     variant="outline"
-                    className="bg-blue-50 border-blue-200 text-blue-700 hover:bg-blue-50 px-3 py-1.5 text-sm font-medium flex items-center gap-2"
+                    className="px-3 py-1.5 text-sm font-medium flex items-center gap-2"
                     style={{ fontFamily: 'Cabin, sans-serif' }}
                   >
                     {member.email}

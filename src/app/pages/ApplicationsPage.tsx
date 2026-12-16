@@ -350,19 +350,19 @@ export function ApplicationsPage({
     switch (status) {
       case "complete":
         return (
-          <Badge className="bg-teal-50 text-teal-700 border-teal-200 hover:bg-teal-50">
+          <Badge color="brand">
             In Progress
           </Badge>
         );
       case "in-progress":
         return (
-          <Badge className="bg-teal-50 text-teal-700 border-teal-200 hover:bg-teal-50">
+          <Badge color="brand">
             In Progress
           </Badge>
         );
       case "not-started":
         return (
-          <Badge className="bg-orange-50 text-orange-700 border-orange-200 hover:bg-orange-50">
+          <Badge color="orange">
             Not Started
           </Badge>
         );
@@ -517,12 +517,12 @@ export function ApplicationsPage({
                       Faith-Based Community Development Grants
                     </h2>
                     {pendingAppReady ? (
-                      <Badge className="bg-green-50 text-green-700 border-green-200 hover:bg-green-50 animate-pulse">
+                      <Badge color="success" className="animate-pulse">
                         <Zap className="w-3 h-3 mr-1" />
                         Ready!
                       </Badge>
                     ) : (
-                      <Badge className="bg-purple-50 text-purple-700 border-purple-200 hover:bg-purple-50">
+                      <Badge color="purple">
                         <Loader2 className="w-3 h-3 mr-1 animate-spin" />
                         Generating
                       </Badge>
@@ -738,7 +738,7 @@ export function ApplicationsPage({
                           {app.title}
                         </h2>
                         {app.applicationStatus === "submitted" && (
-                          <Badge className="bg-green-50 text-green-700 border-green-200 hover:bg-green-50">
+                          <Badge color="success">
                             Submitted
                           </Badge>
                         )}

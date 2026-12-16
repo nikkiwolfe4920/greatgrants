@@ -161,19 +161,19 @@ export function AllApplicationsV2({ onNavigateToSettings, onNavigate, onSignOut 
     switch (status) {
       case "complete":
         return (
-          <Badge className="bg-green-50 text-green-700 border-green-200 hover:bg-green-50">
+          <Badge color="success">
             Complete
           </Badge>
         );
       case "in-progress":
         return (
-          <Badge className="bg-teal-50 text-teal-700 border-teal-200 hover:bg-teal-50">
+          <Badge color="brand">
             In Progress
           </Badge>
         );
       case "not-started":
         return (
-          <Badge className="bg-orange-50 text-orange-700 border-orange-200 hover:bg-orange-50">
+          <Badge color="orange">
             Not Started
           </Badge>
         );

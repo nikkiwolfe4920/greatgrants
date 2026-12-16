@@ -1087,7 +1087,7 @@ export function DesignSystemPage() {
                 <div className="flex flex-wrap gap-2 items-center">
                   <Badge className="bg-teal-600 text-white border-0">Filled</Badge>
                   <Badge variant="outline" className="border-teal-400 text-teal-700">Outline</Badge>
-                  <Badge className="bg-teal-50 text-teal-700 border border-teal-200 rounded-full px-3">Pill</Badge>
+                  <Badge color="brand" className="rounded-full px-3">Pill</Badge>
                 </div>
               </div>
             </div>
@@ -1097,10 +1097,10 @@ export function DesignSystemPage() {
             code={`import { Badge } from "@/app/components/ui/badge";
 
 // Semantic badges (utility color tokens)
-<Badge className="bg-teal-50 text-teal-700 border border-teal-200">Brand</Badge>
-<Badge className="bg-green-50 text-green-700 border border-green-200">Success</Badge>
-<Badge className="bg-red-50 text-red-700 border border-red-200">Error</Badge>
-<Badge className="bg-orange-50 text-orange-700 border border-orange-200">Warning</Badge>
+<Badge color="brand">Brand</Badge>
+<Badge color="success">Success</Badge>
+<Badge color="error">Error</Badge>
+<Badge color="orange">Warning</Badge>
 <Badge className="bg-gray-100 text-gray-700 border border-gray-200">Neutral</Badge>
 
 // Filled
@@ -1273,7 +1273,7 @@ import { Textarea } from "@/app/components/ui/textarea";
                     environmental initiatives.
                   </p>
                   <div className="flex gap-2 mt-4">
-                    <Badge className="bg-green-50 text-green-700 border border-green-200 text-xs">
+                    <Badge color="success" className="text-xs">
                       92% Match
                     </Badge>
                     <Badge className="bg-gray-100 text-gray-600 border border-gray-200 text-xs">
@@ -2453,8 +2453,8 @@ import {
                 </div>
                 <div className="flex items-center justify-between">
                   <div className="flex gap-1.5">
-                    <Badge className="text-xs bg-green-50 text-green-700 border-green-200">Open</Badge>
-                    <Badge className="text-xs bg-teal-50 text-teal-700 border-teal-200">Community Development</Badge>
+                    <Badge color="success" className="text-xs">Open</Badge>
+                    <Badge color="brand" className="text-xs">Community Development</Badge>
                   </div>
                   <Button variant="outline" size="sm" className="gap-1.5 border-gray-200 hover:border-teal-200 hover:bg-teal-50">
                     <Bookmark className="w-3.5 h-3.5" />
@@ -2507,11 +2507,11 @@ import {
                 </div>
               </div>
               <div className="flex flex-wrap gap-2">
-                <Badge className="gap-1.5 pr-1 py-1.5 text-sm bg-gray-50 text-gray-700 border-gray-200">
+                <Badge color="gray" className="gap-1.5 pr-1 py-1.5 text-sm">
                   Category: Community Development
                   <X className="w-3 h-3" />
                 </Badge>
-                <Badge className="gap-1.5 pr-1 py-1.5 text-sm bg-gray-50 text-gray-700 border-gray-200">
+                <Badge color="gray" className="gap-1.5 pr-1 py-1.5 text-sm">
                   Status: Open
                   <X className="w-3 h-3" />
                 </Badge>
@@ -2556,7 +2556,7 @@ import {
 </div>
 
 // Filter pill — always flat gray, regardless of the filter's category
-<Badge className="gap-1.5 pr-1 py-1.5 text-sm bg-gray-50 text-gray-700 border-gray-200">
+<Badge color="gray" className="gap-1.5 pr-1 py-1.5 text-sm">
   Category: Community Development
   <button className="hover:bg-black/10 rounded-full p-0.5"><X className="w-3 h-3" /></button>
 </Badge>`}

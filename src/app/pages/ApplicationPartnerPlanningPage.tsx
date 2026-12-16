@@ -269,7 +269,7 @@ export function ApplicationPartnerPlanningPage() {
             <h1 className="text-3xl text-gray-900" style={{ fontFamily: "Lustria, serif", fontWeight: 600 }}>
               {app.title}
             </h1>
-            <Badge className="border-purple-200 bg-purple-50 text-purple-700">Planning</Badge>
+            <Badge color="purple">Planning</Badge>
           </div>
           <p className="mt-2 text-sm text-gray-600">
             {app.funder} · Closes {formatDate(app.closesOn)} · Program: {app.programName}

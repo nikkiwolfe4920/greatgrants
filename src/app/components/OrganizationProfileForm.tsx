@@ -1638,7 +1638,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                         <h4 className="text-sm font-semibold text-gray-700">Leader {index + 1}</h4>
                         <div className="flex items-center gap-3">
                           {leader.isPrimaryContact && (
-                            <Badge className="bg-teal-50 text-teal-700 border-teal-200 hover:bg-teal-50">
+                            <Badge color="brand">
                               Primary Contact
                             </Badge>
                           )}
@@ -1747,7 +1747,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                         <h4 className="text-sm font-semibold text-gray-700">Board Member {index + 1}</h4>
                         <div className="flex items-center gap-3">
                           {member.isPrimaryContact && (
-                            <Badge className="bg-teal-50 text-teal-700 border-teal-200 hover:bg-teal-50">
+                            <Badge color="brand">
                               Primary Contact
                             </Badge>
                           )}

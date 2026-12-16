@@ -366,7 +366,7 @@ export function ApplicationRightRail({
                           <span className="text-gray-600">
                             {app.sections.filter(s => s.status === 'complete').length}/{app.sections.length} sections
                           </span>
-                          <Badge className="bg-amber-50 text-amber-700 border-amber-200 text-xs">
+                          <Badge color="warning" className="text-xs">
                             {app.status}
                           </Badge>
                         </div>
@@ -621,7 +621,7 @@ export function ApplicationRightRail({
                               {gap.title}
                             </h4>
                             {gap.importance === 'high' && !isCompleted && (
-                              <Badge className="bg-red-50 text-red-700 border-red-200 text-xs px-1.5 py-0">
+                              <Badge color="error" className="text-xs px-1.5 py-0">
                                 High
                               </Badge>
                             )}

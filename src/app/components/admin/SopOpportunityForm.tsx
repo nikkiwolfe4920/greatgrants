@@ -255,7 +255,7 @@ export function SopOpportunityForm({ mode, initial, onCancel, onPublish, onClose
             grant={toCardGrant(draft)}
             onOpen={() => {}}
             tagsExtra={
-              <Badge variant="outline" className="text-xs bg-gray-50 text-gray-700 border-gray-200">
+              <Badge color="gray" className="text-xs">
                 <BookOpen className="size-3" /> Private Opportunity
               </Badge>
             }

@@ -225,7 +225,7 @@ export function SuperAdminSopPage() {
                               <IconAction label={`Delete ${o.title}`} danger onClick={() => setPendingDelete(o)}>
                                 <Trash2 className="size-4" />
                               </IconAction>
-                              <Badge variant="outline" className="text-xs bg-gray-50 text-gray-700 border-gray-200 ml-2">
+                              <Badge color="gray" className="text-xs ml-2">
                                 <BookOpen className="size-3" />
                                 Private Opportunity
                               </Badge>
