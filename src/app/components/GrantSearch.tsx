@@ -1668,19 +1668,13 @@ export function GrantSearch({ demoLocked = false, pinnedPrivate = false }: Grant
                     {/* Tags and Actions */}
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <Badge
-                          className={`text-xs ${
-                            grant.status === "Open"
-                              ? "bg-green-50 text-green-700 border-green-200"
-                              : grant.status === "Pending"
-                              ? "bg-blue-50 text-blue-700 border-blue-200"
-                              : "bg-gray-100 text-gray-600 border-gray-200"
-                          }`}
+                        <Badge color={grant.status === "Open" ? "success" : grant.status === "Pending" ? "blue" : "gray"}
+                          className="text-xs"
                         >
                           {grant.status}
                         </Badge>
                         {dismissed && (
-                          <Badge className="text-xs bg-gray-100 text-gray-600 border-gray-200">
+                          <Badge color="gray" className="text-xs">
                             <MinusCircle className="w-3 h-3 mr-1" />
                             Excluded
                           </Badge>

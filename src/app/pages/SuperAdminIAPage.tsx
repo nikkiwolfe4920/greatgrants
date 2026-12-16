@@ -624,12 +624,8 @@ function WireframeItem({
       <div className="flex items-start justify-between gap-3 mb-1">
         <div className="flex items-center gap-2 min-w-0">
           <Badge
-            variant="outline"
-            className={
-              priority === "P0"
-                ? "text-teal-700 border-teal-300 bg-teal-50 shrink-0"
-                : "text-amber-700 border-amber-300 bg-amber-50 shrink-0"
-            }
+            color={priority === "P0" ? "brand" : "warning"}
+            className="shrink-0"
           >
             {priority}
           </Badge>
@@ -1440,7 +1436,7 @@ export function SuperAdminIAPage() {
             <Badge variant="outline" className="text-gray-500 border-gray-300">
               TP-1176
             </Badge>
-            <Badge variant="outline" className="text-amber-700 border-amber-300 bg-amber-50">
+            <Badge color="warning">
               Draft — Pending Open Questions
             </Badge>
           </div>

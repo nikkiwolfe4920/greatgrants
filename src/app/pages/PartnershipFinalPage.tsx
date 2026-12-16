@@ -31,7 +31,7 @@ export function PartnershipFinalPage() {
           onToggle={() => setExpanded((e) => !e)}
           detailsId={detailsId}
           badges={
-            <Badge className="bg-green-100 text-green-800 border-green-300 font-semibold hover:bg-green-100">
+            <Badge color="success" className="font-semibold">
               <CheckCircle2 aria-hidden="true" />
               Final Approved
             </Badge>

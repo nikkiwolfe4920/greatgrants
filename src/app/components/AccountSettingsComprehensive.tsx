@@ -486,7 +486,7 @@ export function AccountSettingsComprehensive({ onBack, onAccountDeleted }: Accou
                       />
                       <Mail className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                       {profile.emailVerified && (
-                        <Badge className="absolute -top-2 -right-2 bg-green-100 text-green-700 border-green-200">
+                        <Badge color="success" className="absolute -top-2 -right-2">
                           <CheckCircle2 className="w-3 h-3 mr-1" />
                           Verified
                         </Badge>

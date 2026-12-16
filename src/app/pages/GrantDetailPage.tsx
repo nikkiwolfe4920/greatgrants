@@ -201,11 +201,7 @@ export function GrantDetailPage() {
                       {grant.title}
                     </h2>
                     <div className="flex items-center gap-3 mt-0.5">
-                      <Badge className={`text-[10px] px-1.5 py-0 h-4 ${
-                        grant.status === "Open" ? "bg-green-50 text-green-700 border-green-200"
-                          : grant.status === "Pending" ? "bg-blue-50 text-blue-700 border-blue-200"
-                          : "bg-gray-100 text-gray-600 border-gray-200"
-                      }`}>
+                      <Badge color={grant.status === "Open" ? "success" : grant.status === "Pending" ? "blue" : "gray"} className="text-[10px] px-1.5 py-0 h-4">
                         {grant.status}
                       </Badge>
                       {grant.closeDate && (
@@ -328,11 +324,7 @@ export function GrantDetailPage() {
             )}
 
             <div className="flex items-center gap-4 flex-wrap">
-              <Badge className={`text-xs px-2.5 py-1 ${
-                grant.status === "Open" ? "bg-green-50 text-green-700 border-green-200"
-                  : grant.status === "Pending" ? "bg-blue-50 text-blue-700 border-blue-200"
-                  : "bg-gray-100 text-gray-600 border-gray-200"
-              }`}>
+              <Badge color={grant.status === "Open" ? "success" : grant.status === "Pending" ? "blue" : "gray"} className="text-xs px-2.5 py-1">
                 {grant.status}
               </Badge>
               {grant.closeDate && (
@@ -414,11 +406,7 @@ export function GrantDetailPage() {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-gray-500" style={{ fontFamily: 'Cabin, sans-serif' }}>Status</span>
-                    <Badge className={`text-xs px-2 py-0.5 ${
-                      grant.status === "Open" ? "bg-green-50 text-green-700 border-green-200"
-                        : grant.status === "Pending" ? "bg-blue-50 text-blue-700 border-blue-200"
-                        : "bg-gray-100 text-gray-600 border-gray-200"
-                    }`}>
+                    <Badge color={grant.status === "Open" ? "success" : grant.status === "Pending" ? "blue" : "gray"} className="text-xs px-2 py-0.5">
                       {grant.status}
                     </Badge>
                   </div>

@@ -43,7 +43,7 @@ export function PartnershipMouAcceptedWithChangesPage() {
             resubmitted ? (
               <Badge color="warning">Sent for approval</Badge>
             ) : (
-              <Badge className="bg-red-50 text-red-700 border-red-300 font-semibold hover:bg-red-50">
+              <Badge color="error" className="font-semibold">
                 <AlertCircle aria-hidden="true" />
                 Changes Requested
               </Badge>

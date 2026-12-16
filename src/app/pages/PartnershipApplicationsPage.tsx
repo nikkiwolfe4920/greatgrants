@@ -105,7 +105,7 @@ export function PartnershipApplicationsPage() {
                             <Badge color="warning">Sent for approval</Badge>
                           ) : (
                             // Action required: stronger fill, border and weight than the informational badges.
-                            <Badge className="bg-amber-100 text-amber-800 border-amber-300 font-semibold hover:bg-amber-100">
+                            <Badge color="warning" className="font-semibold">
                               <AlertCircle aria-hidden="true" />
                               Request Needed
                             </Badge>
@@ -197,7 +197,7 @@ function StatusBadge({ app }: { app: PartnerApplication }) {
   return stage.id === "committed" ? (
     <Badge color="success">{stage.label}</Badge>
   ) : (
-    <Badge className="bg-gray-100 text-gray-700 border-gray-200 hover:bg-gray-100">{stage.label}</Badge>
+    <Badge color="gray">{stage.label}</Badge>
   );
 }
 

@@ -489,7 +489,7 @@ export function ApplicationRightRail({
                   </h3>
                 </div>
                 {comments.length > 0 && (
-                  <Badge className="bg-teal-100 text-teal-700 text-xs">
+                  <Badge color="brand" className="text-xs">
                     {comments.length}
                   </Badge>
                 )}

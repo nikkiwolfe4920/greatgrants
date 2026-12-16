@@ -45,7 +45,7 @@ export function PartnershipMouNotAcceptedPage() {
           onToggle={() => setExpanded((e) => !e)}
           detailsId={detailsId}
           decisionBadge={
-            <Badge className="bg-red-50 text-red-700 border-red-300 hover:bg-red-50">Not Accepted</Badge>
+            <Badge color="error">Not Accepted</Badge>
           }
         />
 

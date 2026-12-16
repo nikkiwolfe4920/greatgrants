@@ -182,13 +182,13 @@ export function AllApplications() {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case "not-started":
-        return <Badge variant="outline" className="border-gray-300 text-gray-700 bg-gray-50">Not Started</Badge>;
+        return <Badge color="gray">Not Started</Badge>;
       case "in-progress":
-        return <Badge variant="outline" className="border-blue-300 text-blue-700 bg-blue-50">In Progress</Badge>;
+        return <Badge color="blue">In Progress</Badge>;
       case "submitted":
-        return <Badge variant="outline" className="border-purple-300 text-purple-700 bg-purple-50">Submitted</Badge>;
+        return <Badge color="purple">Submitted</Badge>;
       case "approved":
-        return <Badge variant="outline" className="border-green-300 text-green-700 bg-green-50">Approved</Badge>;
+        return <Badge color="success">Approved</Badge>;
       default:
         return null;
     }
@@ -521,12 +521,12 @@ export function AllApplications() {
                                   <div className="flex items-center gap-3 mb-1">
                                     <h4 className="font-medium text-gray-900">{section.name}</h4>
                                     {section.status === "in-progress" && (
-                                      <Badge variant="outline" className="border-blue-300 text-blue-700 bg-blue-50 text-xs">
+                                      <Badge color="blue" className="text-xs">
                                         In Progress
                                       </Badge>
                                     )}
                                     {section.status === "not-started" && (
-                                      <Badge variant="outline" className="border-orange-300 text-orange-700 bg-orange-50 text-xs">
+                                      <Badge color="orange" className="text-xs">
                                         Not Started
                                       </Badge>
                                     )}

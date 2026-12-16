@@ -646,7 +646,7 @@ export function ApplicationsPage({
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-1">
                           <h3 className="font-medium text-gray-900">{section.name}</h3>
-                          <Badge className="bg-gray-100 text-gray-500 border-gray-200">
+                          <Badge color="gray">
                             Pending
                           </Badge>
                         </div>
