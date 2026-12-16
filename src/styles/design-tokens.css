@@ -284,6 +284,22 @@
   --utility-gray-blue-200: #d5d9eb;
   --utility-gray-blue-700: #363f72;
 
+  /* Button (Intent) colours (values from the Figma Button set, light mode) */
+  --bg-brand-solid: #107569;
+  --bg-brand-solid-hover: #125d56;
+  --bg-error-solid: #d92d20;
+  --bg-error-solid-hover: #b42318;
+  --bg-primary-hover: #fafafa;
+  --bg-error-primary: #fef3f2;
+  --border-error-subtle: #fda29b;
+  --border-disabled-subtle: #e9eaeb;
+  --text-secondary-hover: #252b37;
+  --text-tertiary-hover: #414651;
+  --text-error-primary: #d92d20;
+  --text-error-primary-hover: #b42318;
+  --text-brand-secondary: #107569;
+  --text-brand-secondary-hover: #125d56;
+
   /* Interactive States */
   --hover-overlay: rgba(0, 0, 0, 0.04);
   --pressed-overlay: rgba(0, 0, 0, 0.08);

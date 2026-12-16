@@ -19,17 +19,48 @@ const buttonVariants = cva(
         ghost:
           "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
         link: "text-primary underline-offset-4 hover:underline",
+        // Figma "Buttons/Button (Intent)" hierarchies. Their colours come from the
+        // compoundVariants below (one set per intent). Figma "Secondary" is the
+        // existing `outline`, so it has no second name here.
+        primary: "rounded-lg shadow-xs",
+        tertiary: "rounded-lg",
+        "link-color": "rounded-lg",
+        "link-gray": "rounded-lg",
+      },
+      intent: {
+        default: "",
+        destructive: "",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",
         sm: "h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-2.5",
         lg: "h-10 rounded-md px-6 has-[>svg]:px-4",
         icon: "size-9 rounded-md",
+        // Figma sizes that do not clash with the names above: md = 40px, xl = 48px.
+        // Figma sm (36px) and lg (44px) differ from the code's sm (32px) and lg (40px);
+        // those two are not changed here (see DESIGN_SYSTEM_CHECKLIST.md).
+        md: "h-10 px-3.5 py-2.5 gap-1 has-[>svg]:px-3.5",
+        xl: "h-12 px-[18px] py-3 gap-1.5 text-base has-[>svg]:px-[18px]",
       },
     },
+    compoundVariants: [
+      // Primary
+      { variant: "primary", intent: "default", class: "bg-[var(--bg-brand-solid)] text-white hover:bg-[var(--bg-brand-solid-hover)]" },
+      { variant: "primary", intent: "destructive", class: "bg-[var(--bg-error-solid)] text-white hover:bg-[var(--bg-error-solid-hover)]" },
+      // Secondary is `outline`; these add the destructive intent to it
+      { variant: "outline", intent: "destructive", class: "border-[var(--border-error-subtle)] text-[var(--text-error-primary)] hover:bg-[var(--bg-error-primary)] hover:text-[var(--text-error-primary-hover)]" },
+      // Tertiary
+      { variant: "tertiary", intent: "default", class: "text-[var(--text-tertiary)] hover:bg-[var(--bg-primary-hover)] hover:text-[var(--text-tertiary-hover)]" },
+      { variant: "tertiary", intent: "destructive", class: "text-[var(--text-error-primary)] hover:bg-[var(--bg-error-primary)] hover:text-[var(--text-error-primary-hover)]" },
+      // Link
+      { variant: "link-color", intent: "default", class: "text-[var(--text-brand-secondary)] hover:text-[var(--text-brand-secondary-hover)]" },
+      { variant: "link-color", intent: "destructive", class: "text-[var(--text-error-primary)] hover:text-[var(--text-error-primary-hover)]" },
+      { variant: "link-gray", intent: "default", class: "text-[var(--text-tertiary)] hover:text-[var(--text-tertiary-hover)]" },
+    ],
     defaultVariants: {
       variant: "default",
       size: "default",
+      intent: "default",
     },
   },
 );
