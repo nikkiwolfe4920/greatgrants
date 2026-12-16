@@ -36,9 +36,12 @@ const buttonVariants = cva(
         sm: "h-8 rounded-md gap-1.5 px-3 has-[>svg]:px-2.5",
         lg: "h-10 rounded-md px-6 has-[>svg]:px-4",
         icon: "size-9 rounded-md",
-        // Figma sizes that do not clash with the names above: md = 40px, xl = 48px.
-        // Figma sm (36px) and lg (44px) differ from the code's sm (32px) and lg (40px);
-        // those two are not changed here (see DESIGN_SYSTEM_CHECKLIST.md).
+        // Size mapping to Figma (Buttons/Button (Intent)); see DESIGN_SYSTEM_CHECKLIST.md:
+        //   Figma sm 36px = code `default` (36px; horizontal padding differs: 16 vs 12)
+        //   Figma md 40px = code `md` (same height as the older `lg`)
+        //   Figma xl 48px = code `xl`
+        //   Figma lg 44px = no code size yet (add one when a screen needs it)
+        //   code `sm` (32px) and `lg` (40px) are kept as is and have no Figma equivalent.
         md: "h-10 px-3.5 py-2.5 gap-1 has-[>svg]:px-3.5",
         xl: "h-12 px-[18px] py-3 gap-1.5 text-base has-[>svg]:px-[18px]",
       },
