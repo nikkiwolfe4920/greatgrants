@@ -1057,27 +1057,32 @@ export function DesignSystemPage() {
                   Semantic Status
                 </p>
                 <div className="flex flex-wrap gap-2 items-center">
-                  <Badge className="bg-teal-50 text-teal-700 border border-teal-200 hover:bg-teal-100">
-                    Brand
-                  </Badge>
-                  <Badge className="bg-green-50 text-green-700 border border-green-200 hover:bg-green-100">
-                    Success
-                  </Badge>
-                  <Badge className="bg-red-50 text-red-700 border border-red-200 hover:bg-red-100">
-                    Error
-                  </Badge>
-                  <Badge className="bg-orange-50 text-orange-700 border border-orange-200 hover:bg-orange-100">
-                    Warning
-                  </Badge>
-                  <Badge className="bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100">
-                    Info
-                  </Badge>
-                  <Badge className="bg-gray-100 text-gray-700 border border-gray-200 hover:bg-gray-200">
-                    Neutral
-                  </Badge>
-                  <Badge className="bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100">
-                    Purple
-                  </Badge>
+                  <Badge color="brand">Brand</Badge>
+                  <Badge color="success">Success</Badge>
+                  <Badge color="error">Error</Badge>
+                  <Badge color="warning">Warning</Badge>
+                  <Badge color="blue">Info</Badge>
+                  <Badge color="gray">Neutral</Badge>
+                  <Badge color="purple">Purple</Badge>
+                </div>
+              </div>
+              <div>
+                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3">
+                  All colors (color prop, from the Figma Badge set)
+                </p>
+                <div className="flex flex-wrap gap-2 items-center">
+                  <Badge color="gray">Gray</Badge>
+                  <Badge color="brand">Brand</Badge>
+                  <Badge color="error">Error</Badge>
+                  <Badge color="warning">Warning</Badge>
+                  <Badge color="success">Success</Badge>
+                  <Badge color="blue-light">Blue light</Badge>
+                  <Badge color="blue">Blue</Badge>
+                  <Badge color="indigo">Indigo</Badge>
+                  <Badge color="purple">Purple</Badge>
+                  <Badge color="pink">Pink</Badge>
+                  <Badge color="orange">Orange</Badge>
+                  <Badge color="gray-blue">Gray blue</Badge>
                 </div>
               </div>
               <div>
@@ -1096,14 +1101,18 @@ export function DesignSystemPage() {
           <CodeSnippet
             code={`import { Badge } from "@/app/components/ui/badge";
 
-// Semantic badges (utility color tokens)
+// color prop: light fill, 700 text, 200 border from the --utility-* tokens
 <Badge color="brand">Brand</Badge>
 <Badge color="success">Success</Badge>
 <Badge color="error">Error</Badge>
-<Badge color="orange">Warning</Badge>
-<Badge className="bg-gray-100 text-gray-700 border border-gray-200">Neutral</Badge>
+<Badge color="warning">Warning</Badge>
+<Badge color="gray">Neutral</Badge>
 
-// Filled
+// All colors: gray, brand, error, warning, success, blue-light, blue,
+// indigo, purple, pink, orange, gray-blue
+<Badge color="indigo">Indigo</Badge>
+
+// Filled (not in the Figma Badge set yet)
 <Badge className="bg-teal-600 text-white border-0">Active</Badge>
 
 // Outline
@@ -1276,7 +1285,7 @@ import { Textarea } from "@/app/components/ui/textarea";
                     <Badge color="success" className="text-xs">
                       92% Match
                     </Badge>
-                    <Badge className="bg-gray-100 text-gray-600 border border-gray-200 text-xs">
+                    <Badge color="gray" className="text-xs">
                       Due Jun 30
                     </Badge>
                   </div>
