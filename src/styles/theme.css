@@ -16,7 +16,7 @@
   --secondary: var(--gray-100);
   --secondary-foreground: var(--gray-900);
   --muted: var(--gray-100);
-  --muted-foreground: var(--text-secondary);
+  --muted-foreground: var(--text-tertiary);
   --accent: var(--gray-100);
   --accent-foreground: var(--gray-900);
   --destructive: var(--error-600);
