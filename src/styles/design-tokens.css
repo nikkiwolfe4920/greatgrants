@@ -262,6 +262,28 @@
   --utility-gray-800: #252b37;
   --utility-gray-900: #181d27;
 
+  /* Badge colour utilities (values from the Figma Badge (consolidated) set, light mode) */
+  --utility-gray-50: #fafafa;
+  --utility-gray-700: #414651;
+  --utility-warning-50: #fffaeb;
+  --utility-warning-200: #fedf89;
+  --utility-warning-700: #b54708;
+  --utility-blue-light-50: #f0f9ff;
+  --utility-blue-light-200: #b9e6fe;
+  --utility-blue-light-700: #026aa2;
+  --utility-indigo-50: #eef4ff;
+  --utility-indigo-200: #c7d7fe;
+  --utility-indigo-700: #3538cd;
+  --utility-pink-50: #fdf2fa;
+  --utility-pink-200: #fcceee;
+  --utility-pink-700: #c11574;
+  --utility-orange-50: #fef6ee;
+  --utility-orange-200: #f9dbaf;
+  --utility-orange-700: #b93815;
+  --utility-gray-blue-50: #f8f9fc;
+  --utility-gray-blue-200: #d5d9eb;
+  --utility-gray-blue-700: #363f72;
+
   /* Interactive States */
   --hover-overlay: rgba(0, 0, 0, 0.04);
   --pressed-overlay: rgba(0, 0, 0, 0.08);
