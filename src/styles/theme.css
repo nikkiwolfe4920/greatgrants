@@ -11,7 +11,7 @@
   --card-foreground: var(--text-primary);
   --popover: var(--bg-primary);
   --popover-foreground: var(--text-primary);
-  --primary: var(--gray-900);
+  --primary: var(--bg-brand-solid);
   --primary-foreground: var(--text-white);
   --secondary: var(--gray-100);
   --secondary-foreground: var(--gray-900);
