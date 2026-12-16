@@ -1,5 +1,11 @@
 # Frontend Architecture Documentation
 
+> **Update (16 December 2026):** `src/theme/` (`tokens.ts`, `ThemeProvider.tsx`), `src/components/ui-system/`
+> and `src/components/features/GrantCard/` were retired. Nothing in the app imported them. The live UI uses the
+> shadcn components in `src/app/components/ui/` and the CSS variables in `src/styles/design-tokens.css`.
+> Figma is the source of truth for colour primitives (see `DESIGN_SYSTEM_CHECKLIST.md`). Sections below that
+> refer to the retired files, their code examples included, describe the old structure and are kept for history.
+
 ## Overview
 
 This document outlines the scalable React frontend architecture aligned with the Untitled UI design system. The application follows modern best practices with a component-driven approach, TypeScript for type safety, and a token-based design system.
@@ -12,25 +18,7 @@ src/
 │   ├── components/           # Legacy page-specific components (to be refactored)
 │   └── App.tsx              # Main application entry
 │
-├── components/              # Reusable components
-│   ├── ui-system/          # Design system primitives
-│   │   ├── Button/         # Button component with variants
-│   │   ├── Input/          # Input component with states
-│   │   ├── Card/           # Card component with sub-components
-│   │   ├── Badge/          # Badge component with variants
-│   │   └── index.ts        # Component library exports
-│   │
-│   └── features/           # Feature-specific components
-│       └── GrantCard/      # Grant display card
-│
-├── theme/                   # Design system foundation
-│   ├── tokens.ts           # Design token definitions
-│   └── ThemeProvider.tsx   # Theme context provider
-│
-├── hooks/                   # Custom React hooks
-│   ├── useGrants.ts        # Grant data management
-│   ├── useApplications.ts  # Application data management
-│   └── index.ts            # Hook exports
+├── hooks/                   # Custom React hooks (useGrants.ts, useApplications.ts and others)
 │
 ├── data/                    # Data layer
 │   ├── types.ts            # TypeScript type definitions
@@ -47,7 +35,7 @@ src/
 
 ### 1. Token System
 
-**Location:** `/src/theme/tokens.ts`
+**Location (retired):** `/src/theme/tokens.ts` (removed; tokens live in `/src/styles/design-tokens.css`)
 
 The design system is built on a foundation of design tokens that define all visual properties:
 
@@ -99,13 +87,13 @@ const Component = forwardRef<HTMLElement, ComponentProps>(
 
 ### 3. Component Library
 
-**Base Components** (`/src/components/ui-system/`)
+**Base Components** (`/src/components/ui-system/`, retired; use `/src/app/components/ui/`)
 - **Button:** Multiple variants (primary, secondary, tertiary, ghost, destructive)
 - **Input:** With label, helper text, error states, icons
 - **Card:** With sub-components (Header, Title, Description, Content, Footer)
 - **Badge:** Status indicators with variants
 
-**Feature Components** (`/src/components/features/`)
+**Feature Components** (`/src/components/features/`, retired)
 - **GrantCard:** Complex card component demonstrating composition
 - Future: ApplicationCard, OrganizationCard, etc.
 
@@ -201,7 +189,7 @@ const grants = await api.getGrants();
 
 ### Theme Provider
 
-**Location:** `/src/theme/ThemeProvider.tsx`
+**Location (retired):** `/src/theme/ThemeProvider.tsx` (removed; `next-themes` is used by `ui/sonner.tsx`)
 
 Manages application theme state:
 
@@ -603,8 +591,8 @@ To migrate existing components to the new system:
 
 ## Resources
 
-- **Design System Tokens:** `/src/theme/tokens.ts`
-- **Component Library:** `/src/components/ui-system/`
+- **Design System Tokens:** `/src/styles/design-tokens.css`
+- **Component Library:** `/src/app/components/ui/`
 - **Type Definitions:** `/src/data/types.ts`
 - **Mock Data:** `/src/data/mockData.ts`
 - **Token Documentation:** `/DESIGN_SYSTEM_MAPPING.md`

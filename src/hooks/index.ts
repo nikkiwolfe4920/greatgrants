@@ -5,4 +5,3 @@
 
 export { useGrants } from './useGrants';
 export { useApplications } from './useApplications';
-export { useTheme } from '@/theme/ThemeProvider';
