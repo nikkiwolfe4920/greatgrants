@@ -326,7 +326,7 @@ In a world older and more complete than ours they move finished and complete, gi
                     Mission &amp; Vision
                   </h3>
                   {showAIBadge && (
-                    <Badge className="bg-gradient-to-r from-purple-50 to-indigo-50 text-purple-700 border-purple-300 hover:bg-purple-50">
+                    <Badge color="purple">
                       <Sparkles className="w-3.5 h-3.5 mr-1" />
                       AI Enhanced
                     </Badge>

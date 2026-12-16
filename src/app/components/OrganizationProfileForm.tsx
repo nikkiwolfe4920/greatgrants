@@ -1287,7 +1287,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                         </div>
                       )}
                       {ueiVerificationStatus === 'verified' && (
-                        <Badge className="ml-auto bg-teal-600 text-white text-xs flex items-center gap-1">
+                        <Badge color="success" className="ml-auto text-xs flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" />
                           Verified
                         </Badge>

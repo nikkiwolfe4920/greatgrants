@@ -1411,7 +1411,7 @@ export function GrantSearch({ demoLocked = false, pinnedPrivate = false }: Grant
                   {filteredGrants.length} <span className="text-gray-500 font-normal">grants</span>
                 </h2>
                 {searchQuery && (
-                  <Badge className="bg-teal-600 text-white gap-1.5 py-1">
+                  <Badge color="brand" className="gap-1.5 py-1">
                     <Target className="w-3 h-3" />
                     "{searchQuery}"
                   </Badge>

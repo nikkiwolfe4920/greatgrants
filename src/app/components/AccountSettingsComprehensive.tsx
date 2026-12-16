@@ -753,7 +753,7 @@ export function AccountSettingsComprehensive({ onBack, onAccountDeleted }: Accou
                       <div>
                         <div className="flex items-center gap-2 mb-1">
                           <span className="text-sm font-semibold text-gray-900">Security & Account Alerts</span>
-                          <Badge className="bg-teal-600 text-white border-teal-600 text-xs font-medium">
+                          <Badge color="brand" className="text-xs font-medium">
                             Required
                           </Badge>
                         </div>

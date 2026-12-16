@@ -83,7 +83,7 @@ function RoleBadge({ role }: { role: Role }) {
   if (role === "both") {
     return (
       <div className="flex gap-1.5 flex-wrap">
-        <Badge className="bg-teal-600 hover:bg-teal-600 text-white gap-1">
+        <Badge color="brand" className="gap-1">
           <ShieldCheck className="size-3" /> Super Admin
         </Badge>
         <Badge variant="outline" className="text-gray-600 border-gray-300 gap-1">
@@ -94,7 +94,7 @@ function RoleBadge({ role }: { role: Role }) {
   }
   if (role === "super") {
     return (
-      <Badge className="bg-teal-600 hover:bg-teal-600 text-white gap-1">
+      <Badge color="brand" className="gap-1">
         <ShieldCheck className="size-3" /> Super Admin only
       </Badge>
     );
@@ -1452,7 +1452,7 @@ export function SuperAdminIAPage() {
 
           <div className="flex flex-wrap gap-x-6 gap-y-2 mt-5 text-[12.5px]">
             <div className="flex items-center gap-1.5">
-              <Badge className="bg-teal-600 hover:bg-teal-600 text-white gap-1">
+              <Badge color="brand" className="gap-1">
                 <ShieldCheck className="size-3" /> Super Admin
               </Badge>
               <span className="text-gray-500">full access, incl. destructive actions</span>
@@ -2680,7 +2680,7 @@ export function SuperAdminIAPage() {
         {/* ── Newest Updates ── */}
         <section id="newest-updates" className="scroll-mt-8 mb-20">
           <div className="flex items-center gap-2 mb-1">
-            <Badge className="bg-teal-600 hover:bg-teal-600 text-white">Aug 26, 2026</Badge>
+            <Badge color="gray">Aug 26, 2026</Badge>
             <Badge variant="outline" className="text-gray-500 border-gray-300">
               Figma node 11994:11265
             </Badge>

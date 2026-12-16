@@ -528,7 +528,7 @@ export function ApplicationsPartnershipPage() {
                                         <div className="flex items-center gap-3 mb-1 flex-wrap">
                                           <h4 className="font-medium text-gray-900">{section.name}</h4>
                                           {section.aiEnhanced && (
-                                            <Badge className="bg-gradient-to-r from-purple-50 to-indigo-50 text-purple-700 border-purple-300 hover:bg-purple-50">
+                                            <Badge color="purple">
                                               <Sparkles className="w-3.5 h-3.5 mr-1" />
                                               AI Enhanced
                                             </Badge>

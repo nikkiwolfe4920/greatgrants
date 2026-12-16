@@ -111,7 +111,7 @@ export function PartnershipApplicationsPage() {
                             </Badge>
                           ))}
                         {isUnread && (
-                          <Badge className="bg-green-600 text-white hover:bg-green-600">New</Badge>
+                          <Badge color="success">New</Badge>
                         )}
                       </div>
                     </div>
