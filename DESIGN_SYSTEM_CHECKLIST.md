@@ -13,7 +13,7 @@ Last updated: 2026-12-14 (Addendum 43)
 | Production MVP | `AJQoDJAJZL2ItawgAfLYh3` | Read-only. Only the pilot branch `iG5Kwint1BUpltI657ieSP` (token rebinds, 149 library text styles) is edited; the user merges it manually. |
 | Library source | `VUkBDrHGxM1G5YdXfqcS2J` | Publishing cannot be done from the Figma MCP. The MVP only sees published library assets, so this path is unresolved. |
 
-Running log: governance frame `23495:6015` on the "GOVERNANCE" page (Addenda 1-48) and the Claude Doc
+Running log: governance frame `23495:6015` on the "GOVERNANCE" page (Addenda 1-49) and the Claude Doc
 "Great Grants design system: final QA report (draft)".
 
 ## Progress against the 15 execution steps
@@ -32,7 +32,7 @@ Status: Done / In progress / Partial / Not started. "Done" means verified in Fig
 | 8 | Feedback and overlays | In progress | Audit done read-only (Addendum 46): 10 pages, 27 sets, 481 variants. Consolidated sets are token-bound; unbound paints are decorative mock content. Open: possible gaps (toast, confirmation dialog, drawer, inline validation), duplicates, states, accessibility. No consolidation done. |
 | 9 | Layout components | In progress | Audit done read-only (Addendum 47): 6 pages, 8 sets, 94 variants. All auto layout, no duplicates. Minor: faint black 8% border on Page header; invisible white fills on Breadcrumb Focused variants. Nothing consolidated. |
 | 10 | Great Grants domain components | In progress | Audit done read-only (Addendum 48): 12 sets (49 variants) + 3 standalone, all described and Domain/Name named; consolidated Badge and Button (Intent) used except Document row (Button utility). 6 have no instances outside the page. Open: unstyled text on Document row and Credit usage card, 3 unbound strokes on Opportunity card, the decision on Governance and ramp items missing from the original file. |
-| 11 | Align with frontend | Not started | See "Frontend alignment" below. |
+| 11 | Align with the frontend (React, Tailwind, shadcn/ui) | In progress | Read-only comparison done (Addendum 49). Fonts and semantic names align; 8 colour primitives differ from Figma; src/theme/tokens.ts disagrees with the CSS; 9,805 hardcoded hex values in 74 files; Button and Badge variants do not map to the Figma sets. Full mapping not done; nothing changed in the repo. |
 | 12 | Naming and organization | Partial | Convention agreed and six renames applied (Addendum 45: _Testimonial typo, five Progress steps sets; 71 instances). Open: Header navigation (Application navigation, 0 instances) rename; old Buttons/Button sets await legacy OLD _Modal actions decision. Deprecations and "[replaced]" renames cover migrated sets only. Suggested page structure not applied. |
 | 13 | Component documentation | Partial | Addenda and set descriptions only. No per-family usage, accessibility, do/don't docs. |
 | 14 | Validation and QA | In progress | Draft QA report, contrast audit and re-test done. |
@@ -101,7 +101,7 @@ Nothing below has been changed in Figma. Each item lists the current state and w
 
 ## Frontend alignment (step 11)
 
-Not started. The repo already holds documents that should be the starting inputs; they have not been
+Comparison started (Addendum 49); full mapping still to do. The repo already holds documents that should be the starting inputs; they have not been
 checked against Figma in this work:
 - `COMPONENT_AUDIT.md`: inventory of the prototype's UI components.
 - `FIGMA_DESIGN_SYSTEM_GUIDE.md`: token mapping and publishing checklist.
