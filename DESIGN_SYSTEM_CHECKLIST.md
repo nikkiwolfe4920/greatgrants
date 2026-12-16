@@ -78,6 +78,12 @@ Nothing below has been changed in Figma. Each item lists the current state and w
 - [ ] **Step 8 follow-ups (Addendum 46).** Confirm whether toast or snackbar, confirmation dialog, drawer and inline validation exist inside Notification, Modal and Slide out menu; trace the Empty state black vectors; decide whether the Card number, Cardholder and Expiry labels in Slideout menus need a text style.
 - [ ] **Naming follow-ups (Addendum 45).** Rename `Header navigation` (Application navigation, 0 instances) to `Application header navigation`, and mark old `Buttons/Button` (67 instances) and `Buttons/Button destructive` (6) as deprecated once the legacy `OLD _Modal actions` decision is made.
 
+- [ ] **Colour primitives: code vs Figma (Addendum 49).** 8 primitives differ: Gray 25 `#fafafa` vs `#fdfdfd`, Gray 50 `#f9fafb` vs `#fafafa`, Gray 100 `#f2f4f7` vs `#f5f5f5`, Gray 300 `#d0d5dd` vs `#d5d7da`, Brand 25 `#f0fdfa` vs `#f6fefc`, Brand 100 `#99f6e4` vs `#ccfbef`, Brand 300 `#2dd4bf` vs `#5fe9d0`, Brand 900 `#10403d` vs `#134e48` (code vs Figma). Decide which side is the source of truth. Changing the code values shifts the look of the live app.
+- [ ] **`src/theme/tokens.ts` (Addendum 49).** Disagrees with `design-tokens.css` and Figma (Brand 500 `#0d9488`, Brand 600 `#0f766e`, Gray 800 `#293056`). Only the barely used `ui-system/` imports it. Decide whether to align it, generate it from one source, or retire it.
+- [ ] **Dark mode in code (Addendum 49).** The `.dark` block in `theme.css` maps background and foreground to the light gray values, not Figma's dark mode. Decide whether code should follow Figma's dark mode.
+- [ ] **Hardcoded colours (Addendum 49).** 9,805 hex values across 74 `.tsx` files bypass the tokens, and the disabled button colours are hardcoded in `ui/button.tsx`. Decide the scope of any migration (not started; high effort and visual risk).
+- [ ] **Button and Badge mapping (Addendum 49).** Code Button (default, destructive, outline, secondary, ghost, link) and Badge (4 variants, no success, warning or brand colours) do not map to `Buttons/Button (Intent)` and `Badge (consolidated)`. Decide whether code adopts the Figma variants or Figma documents the code variants.
+
 ## Outstanding work
 
 - [x] Large variant sets reviewed read-only (Addendum 44). Duplicates found in Dropdown header navigation (34), Full-width header navigation (33), _Tab button base (35) and Progress bar (11). Recommendation: keep; deleting a variant resets instances that point at it. Nested instance contents and per-set instance counts not checked.
