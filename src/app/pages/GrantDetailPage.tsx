@@ -1,4 +1,4 @@
-import { useParams, Link } from "react-router";
+import { useParams, Link, useSearchParams } from "react-router";
 import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import {
@@ -40,6 +40,8 @@ import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { ApplicationLoadingModal } from "../components/ApplicationLoadingModal";
 import { ShareGrantModal } from "../components/ShareGrantModal";
 import { StopWatchingDialog } from "../components/StopWatchingDialog";
+import { FaithBasedApplicantsBlock } from "../components/fbo/FaithBasedApplicantsBlock";
+import { sampleFboStates } from "../components/fbo/sampleData";
 import { useGrantAlerts } from "@/hooks/useGrantAlerts";
 import { grantDetails as mockGrants, type GrantDetail as Grant } from "@/data/grantDetails";
 
@@ -68,6 +70,13 @@ const renderOverview = (text: string) => {
 export function GrantDetailPage() {
   const { id } = useParams();
   const grant = mockGrants.find(g => g.id === id);
+  // PROTOTYPE GATE: the real block shows only for faith-based orgs on federal
+  // opportunities. Until the profile field exists, preview with ?fbo=<state>
+  // (restrictions | equal-footing | no-language | loading | unavailable).
+  const [searchParams] = useSearchParams();
+  const fboState = grant?.locationType === "Federal"
+    ? sampleFboStates[searchParams.get("fbo") ?? ""]
+    : undefined;
   const [isSticky, setIsSticky] = useState(false);
   const [showLoadingModal, setShowLoadingModal] = useState(false);
   const [showShareModal, setShowShareModal] = useState(false);
@@ -131,7 +140,7 @@ export function GrantDetailPage() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = ['overview', 'who-can-apply', 'eligible-activities', 'assessment-criteria', 'grant-details'];
+    const sectionIds = [...(fboState ? ['faith-based-applicants'] : []), 'overview', 'who-can-apply', 'eligible-activities', 'assessment-criteria', 'grant-details'];
     const observers: IntersectionObserver[] = [];
     sectionIds.forEach((sectionId) => {
       const el = document.getElementById(sectionId);
@@ -144,7 +153,7 @@ export function GrantDetailPage() {
       observers.push(observer);
     });
     return () => observers.forEach(o => o.disconnect());
-  }, [grant]);
+  }, [grant, fboState]);
 
   const scrollToSection = (sectionId: string) => {
     const el = document.getElementById(sectionId);
@@ -375,6 +384,7 @@ export function GrantDetailPage() {
                 </h3>
                 <nav className="space-y-0.5">
                   {[
+                    ...(fboState ? [{ id: 'faith-based-applicants', label: 'Faith-based applicants' }] : []),
                     { id: 'overview', label: 'Overview' },
                     ...(grant.whoCanApply && grant.whoCanApply.length > 0 ? [{ id: 'who-can-apply', label: 'Who Can Apply?' }] : []),
                     ...(grant.eligibleActivities && grant.eligibleActivities.length > 0 ? [{ id: 'eligible-activities', label: 'Eligible Activities' }] : []),
@@ -499,6 +509,9 @@ export function GrantDetailPage() {
 
           {/* RIGHT Main Content */}
           <div className="lg:col-span-3 space-y-6">
+
+            {/* Faith-based applicants — placed first: the rules decide whether to pursue the grant */}
+            {fboState && <FaithBasedApplicantsBlock state={fboState} />}
 
             {/* Overview */}
             <section id="overview" className="scroll-mt-8">

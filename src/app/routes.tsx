@@ -40,6 +40,7 @@ import { EligibilityAssessmentPage } from "./pages/EligibilityAssessmentPage";
 import { EligibilityAssessmentSubPage } from "./pages/EligibilityAssessmentSubPage";
 import { OrgDetailDemoPage } from "./pages/OrgDetailDemoPage";
 import { EligibilityDemoPage } from "./pages/EligibilityDemoPage";
+import { FboBlockStatesPage } from "./pages/FboBlockStatesPage";
 import { DesignSystemPage } from "./pages/DesignSystemPage";
 import { FeatureFactoryPage } from "./pages/FeatureFactoryPage";
 import { CopyPage } from "./pages/CopyPage";
@@ -137,6 +138,11 @@ const routes = [
   {
     path: "/design-system",
     element: <DesignSystemPage />,
+  },
+  {
+    // Design review: every state of the Opportunity Details FBO block.
+    path: "/design/fbo-block",
+    element: <FboBlockStatesPage />,
   },
   {
     // Public, standalone release timeline (two-week cadence). The optional
