@@ -154,7 +154,7 @@ export function TierModuleConceptRows({
         </div>
         {!isUnlimited && (
           <div className="w-full h-1.5 rounded-full bg-[var(--warning-100)] mb-1">
-            <div className="h-1.5 rounded-full bg-[#ca8504] transition-all" style={{ width: `${pct}%` }} />
+            <div className="h-1.5 rounded-full bg-[var(--warning-600)] transition-all" style={{ width: `${pct}%` }} />
           </div>
         )}
         <p className="text-[11.5px] text-[color:var(--gray-600)] leading-[15px]" style={CABIN}>

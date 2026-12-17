@@ -638,7 +638,7 @@ export function SharedSidebar() {
               </span>
             </div>
             <div className="w-full h-1.5 rounded-full bg-[var(--warning-100)] mb-2">
-              <div className="h-1.5 rounded-full bg-[#ca8504] transition-all duration-500" style={{ width: `${applicationCredits.percentUsed}%` }} />
+              <div className="h-1.5 rounded-full bg-[var(--warning-600)] transition-all duration-500" style={{ width: `${applicationCredits.percentUsed}%` }} />
             </div>
             <p className="text-[12px] font-semibold text-[color:var(--gray-900)] leading-4 mb-2" style={{ fontFamily: 'Cabin, sans-serif' }}>
               {applicationCredits.isUnlimited

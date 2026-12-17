@@ -54,7 +54,7 @@ function MeterRow({ label, icon: Icon, meter, noun, plural }: MeterRowProps) {
       </div>
       <div className="w-full h-1.5 rounded-full bg-[var(--warning-100)] overflow-hidden">
         <motion.div
-          className={`h-full rounded-full ${meter.isUnlimited ? "bg-[var(--brand-700)]" : "bg-[#ca8504]"}`}
+          className={`h-full rounded-full ${meter.isUnlimited ? "bg-[var(--brand-700)]" : "bg-[var(--warning-600)]"}`}
           initial={{ width: 0 }}
           animate={{ width: `${meter.percentUsed}%` }}
           transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
@@ -116,7 +116,7 @@ export function PlanCreditsCard() {
           <div className="rounded-lg bg-white border border-[color:var(--warning-200)] px-3 py-2.5">
             <span
               className={`block text-2xl font-semibold tabular-nums leading-none ${
-                outOfApplications ? "text-[#ca8504]" : "text-[color:var(--gray-900)]"
+                outOfApplications ? "text-[color:var(--warning-700)]" : "text-[color:var(--gray-900)]"
               }`}
               style={CABIN}
             >
@@ -169,7 +169,7 @@ export function PlanCreditsCard() {
               <Button
                 size="sm"
                 onClick={() => navigate("/settings")}
-                className="bg-[#ca8504] hover:bg-[#a86e03] text-white font-semibold shrink-0"
+                className="bg-[var(--warning-700)] hover:bg-[var(--warning-800)] text-white font-semibold shrink-0"
                 style={CABIN}
               >
                 Upgrade plan
