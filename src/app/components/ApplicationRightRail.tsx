@@ -319,7 +319,7 @@ export function ApplicationRightRail({
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.borderColor = '#e5e7eb';
-              e.currentTarget.style.backgroundColor = '#ffffff';
+              e.currentTarget.style.backgroundColor = 'var(--bg-primary)';
             }}
             title="Hide application progress"
           >
@@ -415,7 +415,7 @@ export function ApplicationRightRail({
           }}
           onMouseLeave={(e) => {
             e.currentTarget.style.borderColor = '#e5e7eb';
-            e.currentTarget.style.backgroundColor = '#ffffff';
+            e.currentTarget.style.backgroundColor = 'var(--bg-primary)';
           }}
           title="Hide application progress"
         >

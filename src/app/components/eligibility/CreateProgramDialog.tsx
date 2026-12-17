@@ -5,8 +5,8 @@ import { Button } from "@/app/components/ui/button";
 function NibIcon() {
   return (
     <svg width="28" height="32" viewBox="0 0 112 128" fill="none" xmlns="http://www.w3.org/2000/svg" className="shrink-0">
-      <path d={svgPaths.p3ca100} fill="#0e9384" />
-      <path d={svgPaths.p3f0115f0} fill="#0e9384" />
+      <path d={svgPaths.p3ca100} fill="var(--brand-600)" />
+      <path d={svgPaths.p3f0115f0} fill="var(--brand-600)" />
     </svg>
   );
 }
