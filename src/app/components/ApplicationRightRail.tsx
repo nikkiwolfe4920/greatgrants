@@ -252,7 +252,7 @@ export function ApplicationRightRail({
     label = 'PROGRESS';
   } else {
     // Complete: Green gradient
-    bgGradient = 'linear-gradient(to left, #3ccb7f, #087443)';
+    bgGradient = 'linear-gradient(to left, var(--green-400), var(--green-700))';
     icon = (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 20 20">
         <path d="M17.6667 8.57144V9.3381C17.6656 11.1351 17.0838 12.8837 16.0078 14.323C14.9318 15.7623 13.4194 16.8152 11.6961 17.3247C9.97286 17.8342 8.13105 17.773 6.44539 17.1503C4.75974 16.5275 3.32055 15.3765 2.34247 13.869C1.36439 12.3615 0.899827 10.5782 1.01806 8.78503C1.1363 6.99191 1.83101 5.28504 2.99857 3.919C4.16613 2.55295 5.74399 1.60092 7.49683 1.20489C9.24966 0.808862 11.0836 0.990051 12.725 1.72144M17.6667 2.66667L9.33333 11.0083L6.83333 8.50833" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -314,7 +314,7 @@ export function ApplicationRightRail({
               borderColor: 'var(--gray-200)'
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = '#717BBC';
+              e.currentTarget.style.borderColor = 'var(--gray-blue-400)';
               e.currentTarget.style.backgroundColor = 'var(--utility-purple-50)';
             }}
             onMouseLeave={(e) => {
@@ -327,7 +327,7 @@ export function ApplicationRightRail({
               whileHover={{ x: -2 }}
               transition={{ duration: 0.2 }}
             >
-              <X className="w-4 h-4 text-gray-600 group-hover:text-[#717BBC]" />
+              <X className="w-4 h-4 text-gray-600 group-hover:text-[color:var(--gray-blue-400)]" />
             </motion.div>
           </motion.button>
 
@@ -410,7 +410,7 @@ export function ApplicationRightRail({
             borderColor: 'var(--gray-200)'
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.borderColor = '#717BBC';
+            e.currentTarget.style.borderColor = 'var(--gray-blue-400)';
             e.currentTarget.style.backgroundColor = 'var(--utility-purple-50)';
           }}
           onMouseLeave={(e) => {
@@ -423,7 +423,7 @@ export function ApplicationRightRail({
             whileHover={{ x: -2 }}
             transition={{ duration: 0.2 }}
           >
-            <X className="w-4 h-4 text-gray-600 group-hover:text-[#717BBC]" />
+            <X className="w-4 h-4 text-gray-600 group-hover:text-[color:var(--gray-blue-400)]" />
           </motion.div>
         </motion.button>
 

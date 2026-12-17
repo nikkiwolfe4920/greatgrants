@@ -2464,7 +2464,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
 
                   if (completedCount === totalCount && totalCount > 0) {
                     // All done: Brand green gradient
-                    badgeStyle = { background: 'linear-gradient(45deg, #087443 0%, #3ccb7f 100%)' };
+                    badgeStyle = { background: 'linear-gradient(45deg, var(--green-700) 0%, var(--green-400) 100%)' };
                     iconElement = (
                       <svg className="w-3 h-3" fill="none" viewBox="0 0 12 12" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M10.6667 5.52V6C10.6657 7.09 10.3253 8.15 9.6941 9.02C9.06296 9.89 8.17276 10.53 7.1528 10.84C6.1329 11.15 5.03916 11.11 4.04274 10.73C3.04631 10.35 2.20308 9.64 1.63628 8.72C1.06947 7.8 0.808496 6.72 0.893035 5.65C0.977573 4.57 1.40393 3.55 2.11291 2.73C2.82189 1.91 3.77446 1.34 4.8293 1.1C5.88414 0.86 6.98765 0.96 7.98297 1.38M10.6667 1.67L5.99997 6.34L4.49997 4.84" />
