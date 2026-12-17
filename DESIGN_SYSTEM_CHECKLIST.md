@@ -3,7 +3,9 @@
 Persistent progress tracker for the StoryBook design system work, so it can resume across sessions.
 Update this file whenever a Figma change is verified. Only record what was verified in the Figma file.
 
-Last updated: 2026-12-14 (Addendum 43)
+Last updated: 2026-12-17 (Addendum 58)
+
+Final summary: the QA report (Claude Doc, https://claude.ai/artifact/H5pShq7LFnMnLPLrpnNQ8P) opens with a "Final QA summary (17 December 2026)" section covering what was verified, decisions made, what is not verified, known gaps and the manual steps. Addenda 1 to 58 below it hold the detail.
 
 ## Files
 
