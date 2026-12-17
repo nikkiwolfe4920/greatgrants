@@ -29,7 +29,7 @@ import type { PartnerCallDocument } from "../../data/publicPartnerCall";
 function PartnerCallBadge() {
   return (
     <span
-      className="inline-flex shrink-0 items-center rounded-full border border-[#99f6e0] bg-[#f0fdf9] px-2.5 py-0.5 text-sm font-medium text-[#107569]"
+      className="inline-flex shrink-0 items-center rounded-full border border-[color:var(--brand-200)] bg-[var(--brand-50)] px-2.5 py-0.5 text-sm font-medium text-[color:var(--brand-700)]"
       style={{ fontFamily: "Cabin, sans-serif" }}
     >
       Partner Call
@@ -42,8 +42,8 @@ function StatusBadge({ open }: { open: boolean }) {
     <span
       className={`inline-flex shrink-0 items-center rounded-full border px-2.5 py-0.5 text-sm font-medium ${
         open
-          ? "border-[#abefc6] bg-[#ecfdf3] text-[#067647]"
-          : "border-[#e9eaeb] bg-[#fafafa] text-[#414651]"
+          ? "border-[color:var(--success-200)] bg-[var(--success-50)] text-[color:var(--success-700)]"
+          : "border-[color:var(--gray-200)] bg-[var(--gray-50)] text-[color:var(--gray-700)]"
       }`}
       style={{ fontFamily: "Cabin, sans-serif" }}
     >
@@ -54,9 +54,9 @@ function StatusBadge({ open }: { open: boolean }) {
 
 function InfoCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="w-full rounded-xl border border-[#e9eaeb] bg-white p-6">
+    <div className="w-full rounded-xl border border-[color:var(--gray-200)] bg-white p-6">
       <h2
-        className="text-lg font-semibold leading-7 text-[#181d27]"
+        className="text-lg font-semibold leading-7 text-[color:var(--gray-900)]"
         style={{ fontFamily: "Cabin, sans-serif" }}
       >
         {title}
@@ -72,8 +72,8 @@ function StatRow({ label, value }: { label: string; value: string }) {
       className="flex items-start justify-between gap-3 border-t border-[#f2f4f7] py-2.5 text-sm first:border-t-0 first:pt-0"
       style={{ fontFamily: "Cabin, sans-serif" }}
     >
-      <span className="text-[#535862]">{label}</span>
-      <span className="text-right font-semibold text-[#181d27]">{value}</span>
+      <span className="text-[color:var(--gray-600)]">{label}</span>
+      <span className="text-right font-semibold text-[color:var(--gray-900)]">{value}</span>
     </div>
   );
 }
@@ -91,50 +91,50 @@ function DocumentsCard({ documents }: { documents: PartnerCallDocument[] }) {
   };
 
   return (
-    <div className="w-full overflow-hidden rounded-xl border border-[#e9eaeb] bg-white">
+    <div className="w-full overflow-hidden rounded-xl border border-[color:var(--gray-200)] bg-white">
       <button
         type="button"
         onClick={() => setExpanded((v) => !v)}
-        className="flex w-full items-center justify-between gap-3 px-6 py-4 text-left transition-colors hover:bg-[#fafafa]"
+        className="flex w-full items-center justify-between gap-3 px-6 py-4 text-left transition-colors hover:bg-[var(--gray-50)]"
         aria-expanded={expanded}
       >
         <span className="flex items-center gap-3">
-          <FileText className="size-[18px] text-[#535862]" strokeWidth={1.75} />
+          <FileText className="size-[18px] text-[color:var(--gray-600)]" strokeWidth={1.75} />
           <span
-            className="text-sm font-semibold text-[#181d27]"
+            className="text-sm font-semibold text-[color:var(--gray-900)]"
             style={{ fontFamily: "Cabin, sans-serif" }}
           >
-            Documents <span className="font-normal text-[#535862]">({documents.length})</span>
+            Documents <span className="font-normal text-[color:var(--gray-600)]">({documents.length})</span>
           </span>
         </span>
         {expanded ? (
-          <ChevronUp className="size-[18px] shrink-0 text-[#717680]" />
+          <ChevronUp className="size-[18px] shrink-0 text-[color:var(--gray-500)]" />
         ) : (
-          <ChevronDown className="size-[18px] shrink-0 text-[#717680]" />
+          <ChevronDown className="size-[18px] shrink-0 text-[color:var(--gray-500)]" />
         )}
       </button>
 
       {expanded && (
-        <div className="space-y-2 border-t border-[#e9eaeb] px-3 pb-3 pt-3">
+        <div className="space-y-2 border-t border-[color:var(--gray-200)] px-3 pb-3 pt-3">
           {documents.map((doc) => (
             <button
               key={doc.name}
               type="button"
               onClick={() => handleDownload(doc)}
-              className="flex w-full items-center gap-3 rounded-lg border border-[#e9eaeb] p-3 text-left transition-colors hover:border-[#d0d5dd] hover:bg-[#fafafa]"
+              className="flex w-full items-center gap-3 rounded-lg border border-[color:var(--gray-200)] p-3 text-left transition-colors hover:border-[#d0d5dd] hover:bg-[var(--gray-50)]"
             >
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[#fef3f2]">
-                <FileText className="size-6 text-[#f04438]" strokeWidth={1.75} />
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[var(--error-50)]">
+                <FileText className="size-6 text-[color:var(--error-500)]" strokeWidth={1.75} />
               </span>
               <span className="min-w-0 flex-1">
                 <span
-                  className="block truncate text-sm font-semibold text-[#181d27]"
+                  className="block truncate text-sm font-semibold text-[color:var(--gray-900)]"
                   style={{ fontFamily: "Cabin, sans-serif" }}
                 >
                   {doc.name}
                 </span>
                 <span
-                  className="block text-xs text-[#717680]"
+                  className="block text-xs text-[color:var(--gray-500)]"
                   style={{ fontFamily: "Cabin, sans-serif" }}
                 >
                   {doc.type} · {doc.size}
@@ -159,30 +159,30 @@ const WHAT_HAPPENS_NEXT = [
 
 function ExpressInterestCard({ onExpressInterest }: { onExpressInterest: () => void }) {
   return (
-    <div className="flex w-full flex-col gap-4 rounded-xl border border-[#e9eaeb] bg-white p-6">
+    <div className="flex w-full flex-col gap-4 rounded-xl border border-[color:var(--gray-200)] bg-white p-6">
       <h2
-        className="text-lg font-semibold leading-7 text-[#181d27]"
+        className="text-lg font-semibold leading-7 text-[color:var(--gray-900)]"
         style={{ fontFamily: "Cabin, sans-serif" }}
       >
         Interested in this role?
       </h2>
-      <p className="text-sm leading-5 text-[#535862]" style={{ fontFamily: "Cabin, sans-serif" }}>
+      <p className="text-sm leading-5 text-[color:var(--gray-600)]" style={{ fontFamily: "Cabin, sans-serif" }}>
         Tell {PARTNER_CALL.orgName} about your organization and what you would deliver. No account
         needed; it takes about 10 minutes.
       </p>
 
       <Button
         onClick={onExpressInterest}
-        className="h-11 w-full bg-[#0e9384] font-semibold text-white shadow-xs hover:bg-[#107569]"
+        className="h-11 w-full bg-[var(--brand-600)] font-semibold text-white shadow-xs hover:bg-[var(--brand-700)]"
         style={{ fontFamily: "Cabin, sans-serif" }}
       >
         Express interest
       </Button>
 
-      <div className="h-px w-full bg-[#e9eaeb]" />
+      <div className="h-px w-full bg-[var(--gray-200)]" />
 
       <p
-        className="text-sm font-semibold text-[#181d27]"
+        className="text-sm font-semibold text-[color:var(--gray-900)]"
         style={{ fontFamily: "Cabin, sans-serif" }}
       >
         What happens next
@@ -190,10 +190,10 @@ function ExpressInterestCard({ onExpressInterest }: { onExpressInterest: () => v
       <div className="flex flex-col gap-4">
         {WHAT_HAPPENS_NEXT.map((step, i) => (
           <div key={step} className="flex items-start gap-2.5">
-            <span className="flex size-6 shrink-0 items-center justify-center rounded-xl bg-[#f0fdfa] text-xs font-medium text-[#107569]">
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-xl bg-[#f0fdfa] text-xs font-medium text-[color:var(--brand-700)]">
               {i + 1}
             </span>
-            <p className="text-sm leading-5 text-[#414651]" style={{ fontFamily: "Cabin, sans-serif" }}>
+            <p className="text-sm leading-5 text-[color:var(--gray-700)]" style={{ fontFamily: "Cabin, sans-serif" }}>
               {step}
             </p>
           </div>
@@ -207,27 +207,27 @@ function ExpressInterestCard({ onExpressInterest }: { onExpressInterest: () => v
 
 function ClosedStateCard() {
   return (
-    <div className="flex w-full flex-col gap-3 rounded-xl border border-[#e9eaeb] bg-white p-6">
+    <div className="flex w-full flex-col gap-3 rounded-xl border border-[color:var(--gray-200)] bg-white p-6">
       <span
-        className="inline-flex w-fit items-center rounded-full border border-[#e9eaeb] bg-[#fafafa] px-2.5 py-0.5 text-sm font-medium text-[#414651]"
+        className="inline-flex w-fit items-center rounded-full border border-[color:var(--gray-200)] bg-[var(--gray-50)] px-2.5 py-0.5 text-sm font-medium text-[color:var(--gray-700)]"
         style={{ fontFamily: "Cabin, sans-serif" }}
       >
         {`Responses closed ${PARTNER_CALL.closesOn}`}
       </span>
       <p
-        className="text-lg font-semibold leading-7 text-[#181d27]"
+        className="text-lg font-semibold leading-7 text-[color:var(--gray-900)]"
         style={{ fontFamily: "Cabin, sans-serif" }}
       >
         This Partner Call is no longer accepting responses.
       </p>
-      <p className="text-sm leading-5 text-[#535862]" style={{ fontFamily: "Cabin, sans-serif" }}>
+      <p className="text-sm leading-5 text-[color:var(--gray-600)]" style={{ fontFamily: "Cabin, sans-serif" }}>
         You can still find other partnership opportunities and funding that fits your organization
         on Great Grants.
       </p>
       <Button
         asChild
         variant="outline"
-        className="h-11 w-full border-[#d5d7da] font-semibold text-[#414651] shadow-xs hover:bg-[#fafafa]"
+        className="h-11 w-full border-[color:var(--gray-300)] font-semibold text-[color:var(--gray-700)] shadow-xs hover:bg-[var(--gray-50)]"
         style={{ fontFamily: "Cabin, sans-serif" }}
       >
         <Link to="/marketing">
@@ -247,7 +247,7 @@ function PublicPartnerCallPage({ open }: { open: boolean }) {
   return (
     <div className="min-h-screen bg-white" style={{ fontFamily: "Cabin, sans-serif" }}>
       {/* Top bar */}
-      <header className="border-b border-[#e9eaeb] bg-white">
+      <header className="border-b border-[color:var(--gray-200)] bg-white">
         <div className="mx-auto flex h-[75px] max-w-[1440px] items-center gap-4 px-6 sm:px-10 lg:px-[120px]">
           <Link to="/marketing" aria-label="Great Grants home" className="shrink-0">
             <Logo />
@@ -256,7 +256,7 @@ function PublicPartnerCallPage({ open }: { open: boolean }) {
           <button
             type="button"
             onClick={() => window.print()}
-            className="hidden items-center gap-2 rounded-md border border-[#d5d7da] bg-white px-3.5 py-2 text-sm font-semibold text-[#414651] shadow-xs transition-colors hover:bg-[#fafafa] sm:inline-flex print:hidden"
+            className="hidden items-center gap-2 rounded-md border border-[color:var(--gray-300)] bg-white px-3.5 py-2 text-sm font-semibold text-[color:var(--gray-700)] shadow-xs transition-colors hover:bg-[var(--gray-50)] sm:inline-flex print:hidden"
           >
             <Printer className="size-4" />
             Export PDF
@@ -272,16 +272,16 @@ function PublicPartnerCallPage({ open }: { open: boolean }) {
             <StatusBadge open={open} />
           </div>
           <h1
-            className="max-w-[900px] text-[28px] leading-[36px] text-[#181d27] sm:text-[40px] sm:leading-[50px]"
+            className="max-w-[900px] text-[28px] leading-[36px] text-[color:var(--gray-900)] sm:text-[40px] sm:leading-[50px]"
             style={{ fontFamily: "Lustria, serif" }}
           >
             {PARTNER_CALL.title}
           </h1>
           <div className="flex items-center gap-2.5">
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-2xl bg-[#ccfbef] text-xs font-medium text-[#107569]">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-2xl bg-[var(--brand-100)] text-xs font-medium text-[color:var(--brand-700)]">
               {PARTNER_CALL.orgInitials}
             </span>
-            <p className="text-base leading-6 text-[#414651]">
+            <p className="text-base leading-6 text-[color:var(--gray-700)]">
               Posted by {PARTNER_CALL.orgName} · {PARTNER_CALL.orgLocation} · {PARTNER_CALL.orgRole}
             </p>
           </div>
@@ -289,7 +289,7 @@ function PublicPartnerCallPage({ open }: { open: boolean }) {
           <button
             type="button"
             onClick={() => window.print()}
-            className="inline-flex w-fit items-center gap-2 rounded-md border border-[#d5d7da] bg-white px-3.5 py-2 text-sm font-semibold text-[#414651] shadow-xs sm:hidden print:hidden"
+            className="inline-flex w-fit items-center gap-2 rounded-md border border-[color:var(--gray-300)] bg-white px-3.5 py-2 text-sm font-semibold text-[color:var(--gray-700)] shadow-xs sm:hidden print:hidden"
           >
             <Printer className="size-4" />
             Export PDF
@@ -303,11 +303,11 @@ function PublicPartnerCallPage({ open }: { open: boolean }) {
           {/* Content */}
           <div className="flex min-w-0 flex-1 flex-col gap-6">
             <InfoCard title="About this partnership">
-              <p className="text-base leading-6 text-[#414651]">{PARTNER_CALL.aboutPartnership}</p>
+              <p className="text-base leading-6 text-[color:var(--gray-700)]">{PARTNER_CALL.aboutPartnership}</p>
             </InfoCard>
 
             <InfoCard title="What the partner will do">
-              <p className="text-base leading-6 text-[#414651]">{PARTNER_CALL.whatPartnerWillDo}</p>
+              <p className="text-base leading-6 text-[color:var(--gray-700)]">{PARTNER_CALL.whatPartnerWillDo}</p>
               <div className="mt-3">
                 <StatRow label="Partners needed" value={PARTNER_CALL.partnersNeeded} />
                 <StatRow label="Estimated subaward" value={PARTNER_CALL.estimatedSubaward} />
@@ -341,7 +341,7 @@ function PublicPartnerCallPage({ open }: { open: boolean }) {
       {/* Footer */}
       <footer className="border-t border-[#f2f4f7]">
         <div className="mx-auto max-w-[1440px] px-6 py-5 sm:px-10 lg:px-[120px]">
-          <p className="text-xs leading-[18px] text-[#717680]">
+          <p className="text-xs leading-[18px] text-[color:var(--gray-500)]">
             Shared through Great Grants · Report this page
           </p>
         </div>

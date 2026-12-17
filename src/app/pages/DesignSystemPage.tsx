@@ -2106,8 +2106,8 @@ import {
 
               {/* User profile */}
               <div className="px-3 pb-4 pt-3 border-t border-gray-200 flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-[#E9EAEB] flex items-center justify-center shrink-0">
-                  <span className="text-[#181D27] text-xs font-semibold">OR</span>
+                <div className="w-8 h-8 rounded-full bg-[var(--gray-200)] flex items-center justify-center shrink-0">
+                  <span className="text-[color:var(--gray-900)] text-xs font-semibold">OR</span>
                 </div>
                 <div className="flex-1 min-w-0 text-left">
                   <div className="text-sm font-medium text-gray-900 truncate">Olivia Rhye</div>
@@ -2146,7 +2146,7 @@ export function AppLayout() {
               <li><strong className="text-gray-900">Typography</strong> — Cabin, 14px; font-weight 600 when active, 400 otherwise.</li>
               <li><strong className="text-gray-900">Counts &amp; badges</strong> — pill counters use <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">bg-gray-100 text-gray-600 text-xs font-semibold rounded-full px-2 py-0.5</code>. Never color count badges by status inside the nav.</li>
               <li><strong className="text-gray-900">Collapsible groups</strong> — nested lists (e.g. All Applications → application → section) toggle with <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">ChevronRight</code> / <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">ChevronDown</code> and indent <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">ml-3</code>, then <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">ml-5</code> per depth level.</li>
-              <li><strong className="text-gray-900">Org switcher</strong> — lives behind the user profile row (avatar <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">w-8 h-8 rounded-full bg-[#E9EAEB]</code>) as a <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">DropdownMenu</code>, not a separate nav item.</li>
+              <li><strong className="text-gray-900">Org switcher</strong> — lives behind the user profile row (avatar <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">w-8 h-8 rounded-full bg-[var(--gray-200)]</code>) as a <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">DropdownMenu</code>, not a separate nav item.</li>
             </ul>
           </div>
         </section>
@@ -2223,10 +2223,10 @@ import {
             <h3 className="text-sm font-semibold text-gray-900 mb-3">Standards</h3>
             <ul className="space-y-2.5 text-sm text-gray-600 leading-relaxed">
               <li><strong className="text-gray-900">Placement</strong> — always directly above the page's H1, with <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">mb-6</code> spacing. Never nested inside a card or tab panel.</li>
-              <li><strong className="text-gray-900">First crumb</strong> — always <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">&lt;BreadcrumbHome /&gt;</code> (Home icon, <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">text-[#A4A7AE]</code>) linking to <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">/</code>. No text label on the home crumb.</li>
-              <li><strong className="text-gray-900">Separator</strong> — default <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">ChevronRight</code>, <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">text-[#A4A7AE]</code>, stroke width 1.33. Don't override unless truncating with an ellipsis.</li>
-              <li><strong className="text-gray-900">Linked crumbs</strong> — <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">text-[#717680]</code>, hover <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">text-[#414651]</code>, Cabin semibold 14px/20px.</li>
-              <li><strong className="text-gray-900">Current page</strong> — <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">BreadcrumbPage</code>, not a link: <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">text-[#107569]</code> (brand dark teal), <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">aria-current="page"</code>.</li>
+              <li><strong className="text-gray-900">First crumb</strong> — always <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">&lt;BreadcrumbHome /&gt;</code> (Home icon, <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">text-[color:var(--gray-400)]</code>) linking to <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">/</code>. No text label on the home crumb.</li>
+              <li><strong className="text-gray-900">Separator</strong> — default <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">ChevronRight</code>, <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">text-[color:var(--gray-400)]</code>, stroke width 1.33. Don't override unless truncating with an ellipsis.</li>
+              <li><strong className="text-gray-900">Linked crumbs</strong> — <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">text-[color:var(--gray-500)]</code>, hover <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">text-[color:var(--gray-700)]</code>, Cabin semibold 14px/20px.</li>
+              <li><strong className="text-gray-900">Current page</strong> — <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">BreadcrumbPage</code>, not a link: <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">text-[color:var(--brand-700)]</code> (brand dark teal), <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">aria-current="page"</code>.</li>
               <li><strong className="text-gray-900">Routing</strong> — use <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">BreadcrumbLink asChild</code> wrapping a react-router <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">Link</code> for SPA navigation, not a raw <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">&lt;a href&gt;</code>.</li>
             </ul>
           </div>

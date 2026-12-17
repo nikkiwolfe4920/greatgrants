@@ -158,7 +158,7 @@ export function LockedTourDock() {
         <motion.div
           layout
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="flex items-center gap-1.5 rounded-full border border-white/10 bg-gradient-to-r from-[#107569] to-[#0b5c53] py-1.5 pr-2 pl-1.5 shadow-[0_16px_36px_-10px_rgba(6,42,38,0.55)]"
+          className="flex items-center gap-1.5 rounded-full border border-white/10 bg-gradient-to-r from-[var(--brand-700)] to-[#0b5c53] py-1.5 pr-2 pl-1.5 shadow-[0_16px_36px_-10px_rgba(6,42,38,0.55)]"
         >
           <DockArrowButton
             direction="prev"

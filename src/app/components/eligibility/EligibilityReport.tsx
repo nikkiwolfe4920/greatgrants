@@ -120,7 +120,7 @@ export function DownloadReportModule({ onDownload, onRetake }: { onDownload?: ()
     <section
       aria-label="Download report"
       data-print-hide
-      className="rounded-xl border-2 border-[#125d56] bg-[#125d56] p-5 text-white shadow-lg"
+      className="rounded-xl border-2 border-[color:var(--brand-800)] bg-[var(--brand-800)] p-5 text-white shadow-lg"
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="min-w-0 flex-1 basis-64">
@@ -134,7 +134,7 @@ export function DownloadReportModule({ onDownload, onRetake }: { onDownload?: ()
         <Button
           data-print-hide
           onClick={onDownload}
-          className="h-11 shrink-0 gap-2 bg-white px-5 text-base font-semibold text-[#125d56] hover:bg-gray-100"
+          className="h-11 shrink-0 gap-2 bg-white px-5 text-base font-semibold text-[color:var(--brand-800)] hover:bg-gray-100"
         >
           <Download className="size-5" aria-hidden="true" />
           Download Report
@@ -142,13 +142,13 @@ export function DownloadReportModule({ onDownload, onRetake }: { onDownload?: ()
       </div>
 
       <ol className="mt-4 grid gap-2 sm:grid-cols-2" style={{ fontFamily: "Cabin, sans-serif" }}>
-        <li className="flex items-center gap-3 rounded-lg bg-[#134e48] px-3 py-2.5 text-sm">
-          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-[#125d56]">1</span>
+        <li className="flex items-center gap-3 rounded-lg bg-[var(--brand-900)] px-3 py-2.5 text-sm">
+          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-[color:var(--brand-800)]">1</span>
           <FileDown className="size-4 shrink-0" aria-hidden="true" />
           <span><span className="font-semibold">Export the PDF</span> of this report</span>
         </li>
-        <li className="flex items-center gap-3 rounded-lg bg-[#134e48] px-3 py-2.5 text-sm">
-          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-[#125d56]">2</span>
+        <li className="flex items-center gap-3 rounded-lg bg-[var(--brand-900)] px-3 py-2.5 text-sm">
+          <span className="flex size-6 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-[color:var(--brand-800)]">2</span>
           <Share2 className="size-4 shrink-0" aria-hidden="true" />
           <span><span className="font-semibold">Share it with your team</span> to review</span>
         </li>

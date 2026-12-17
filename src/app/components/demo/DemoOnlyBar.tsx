@@ -79,7 +79,7 @@ export function DemoOnlyBar() {
           </a>
           <a
             href={CREATE_ACCOUNT_URL}
-            className="flex shrink-0 items-center justify-center rounded-[8px] border border-[#0e9384] bg-[#107569] px-[18px] py-[10px] text-[16px] leading-6 tracking-[0.5px] text-white shadow-[0px_1px_0.5px_rgba(16,24,40,0.05)] transition-colors hover:bg-[#0e9384] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0e9384] focus-visible:ring-offset-1"
+            className="flex shrink-0 items-center justify-center rounded-[8px] border border-[color:var(--brand-600)] bg-[var(--brand-700)] px-[18px] py-[10px] text-[16px] leading-6 tracking-[0.5px] text-white shadow-[0px_1px_0.5px_rgba(16,24,40,0.05)] transition-colors hover:bg-[var(--brand-600)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1"
           >
             {/* Same CTA, shorter label below sm — the full sentence and
                 "← Back" no longer both fit on a phone-width screen. */}

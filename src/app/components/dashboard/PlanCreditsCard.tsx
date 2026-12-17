@@ -37,7 +37,7 @@ function MeterRow({ label, icon: Icon, meter, noun, plural }: MeterRowProps) {
       <div className="flex items-center justify-between gap-2 mb-1.5">
         <span className="inline-flex items-center gap-1.5 min-w-0">
           <Icon className="w-3.5 h-3.5 text-[#7a5b02] shrink-0" />
-          <span className="text-xs font-semibold text-[#181d27] truncate" style={CABIN}>
+          <span className="text-xs font-semibold text-[color:var(--gray-900)] truncate" style={CABIN}>
             {label}
           </span>
         </span>
@@ -90,7 +90,7 @@ export function PlanCreditsCard() {
             </h2>
             <p className="mt-0.5 text-xs text-[#4a5565]" style={CABIN}>
               You're on the{" "}
-              <span className="font-semibold text-[#181d27]">{plan.name}</span> plan.
+              <span className="font-semibold text-[color:var(--gray-900)]">{plan.name}</span> plan.
             </p>
           </div>
           <button
@@ -106,7 +106,7 @@ export function PlanCreditsCard() {
         {/* Headline: the two numbers the nav module shows, at full size */}
         <div className="grid grid-cols-2 gap-3 mb-4">
           <div className="rounded-lg bg-white border border-[#feee95] px-3 py-2.5">
-            <span className="block text-2xl font-semibold text-[#181d27] tabular-nums leading-none" style={CABIN}>
+            <span className="block text-2xl font-semibold text-[color:var(--gray-900)] tabular-nums leading-none" style={CABIN}>
               {applications.used}
             </span>
             <span className="block mt-1 text-[11px] text-[#4a5565] leading-snug" style={CABIN}>
@@ -116,7 +116,7 @@ export function PlanCreditsCard() {
           <div className="rounded-lg bg-white border border-[#feee95] px-3 py-2.5">
             <span
               className={`block text-2xl font-semibold tabular-nums leading-none ${
-                outOfApplications ? "text-[#ca8504]" : "text-[#181d27]"
+                outOfApplications ? "text-[#ca8504]" : "text-[color:var(--gray-900)]"
               }`}
               style={CABIN}
             >
@@ -158,7 +158,7 @@ export function PlanCreditsCard() {
         {outOfApplications && nextPlan ? (
           <div>
             <p className="text-xs text-[#4a5565] leading-relaxed mb-2.5" style={CABIN}>
-              <span className="font-semibold text-[#181d27]">Ready for the next one?</span>{" "}
+              <span className="font-semibold text-[color:var(--gray-900)]">Ready for the next one?</span>{" "}
               {nextPlan.tagline}
             </p>
             <div className="flex items-center justify-between gap-3">

@@ -91,14 +91,14 @@ export function DemoBanner() {
 
   return (
     <div
-      className="sticky top-0 z-40 border-b border-[#0e9384]/25 bg-gradient-to-r from-[#f0fdf9] to-white"
+      className="sticky top-0 z-40 border-b border-[color:var(--brand-600)]/25 bg-gradient-to-r from-[var(--brand-50)] to-white"
       style={CABIN}
       data-demo-banner
     >
       <div className="mx-auto flex max-w-[1400px] flex-col gap-3 px-4 py-3 sm:px-8 lg:flex-row lg:items-center lg:justify-between">
         {/* Left — what you're looking at */}
         <div className="flex min-w-0 flex-1 items-start gap-3">
-          <span className="mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#107569] px-2.5 py-1 text-[11px] leading-[16px] font-semibold uppercase tracking-[0.5px] text-white">
+          <span className="mt-0.5 inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[var(--brand-700)] px-2.5 py-1 text-[11px] leading-[16px] font-semibold uppercase tracking-[0.5px] text-white">
             <Eye size={12} strokeWidth={2.5} />
             Demo
           </span>
@@ -125,7 +125,7 @@ export function DemoBanner() {
             onClick={handleExit}
             title="Exit the demo"
             aria-label="Exit the demo"
-            className="ml-auto shrink-0 rounded-[8px] p-2 text-[#94979c] transition-colors hover:bg-white hover:text-[#475467] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0e9384] focus-visible:ring-offset-1 lg:hidden"
+            className="ml-auto shrink-0 rounded-[8px] p-2 text-[#94979c] transition-colors hover:bg-white hover:text-[#475467] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1 lg:hidden"
           >
             <X size={14} strokeWidth={2.5} />
           </button>
@@ -137,7 +137,7 @@ export function DemoBanner() {
             <button
               onClick={() => setTipsOpen((open) => !open)}
               aria-expanded={tipsOpen}
-              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#0e9384] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[#107569] transition-colors hover:bg-[#f0fdf9] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0e9384] focus-visible:ring-offset-1"
+              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[color:var(--brand-600)] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[color:var(--brand-700)] transition-colors hover:bg-[var(--brand-50)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1"
             >
               <Lightbulb size={14} strokeWidth={2} />
               What to look for
@@ -153,7 +153,7 @@ export function DemoBanner() {
             <button
               onClick={() => openStopPath(previous.path)}
               title={`Back to ${previous.title}`}
-              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#d0d5dd] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[#475467] transition-colors hover:bg-[#f9fafb] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0e9384] focus-visible:ring-offset-1"
+              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#d0d5dd] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[#475467] transition-colors hover:bg-[#f9fafb] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1"
             >
               <ArrowLeft size={14} strokeWidth={2} />
               <span className="hidden sm:inline">{previous.navLabel}</span>
@@ -166,7 +166,7 @@ export function DemoBanner() {
             <button
               onClick={() => openStopPath(rejoinStop.path)}
               title={`Rejoin at ${rejoinStop.title}`}
-              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#d0d5dd] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[#101828] transition-colors hover:bg-[#f9fafb] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0e9384] focus-visible:ring-offset-1"
+              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#d0d5dd] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[#101828] transition-colors hover:bg-[#f9fafb] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1"
             >
               Rejoin the tour
               <ArrowRight size={14} strokeWidth={2} />
@@ -174,7 +174,7 @@ export function DemoBanner() {
           ) : next ? (
             <button
               onClick={() => openStopPath(next.path)}
-              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#d0d5dd] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[#101828] transition-colors hover:bg-[#f9fafb] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0e9384] focus-visible:ring-offset-1"
+              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#d0d5dd] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[#101828] transition-colors hover:bg-[#f9fafb] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1"
             >
               Next: {next.navLabel}
               <ArrowRight size={14} strokeWidth={2} />
@@ -182,7 +182,7 @@ export function DemoBanner() {
           ) : (
             <button
               onClick={() => navigate("/marketing")}
-              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#d0d5dd] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[#101828] transition-colors hover:bg-[#f9fafb] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0e9384] focus-visible:ring-offset-1"
+              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#d0d5dd] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[#101828] transition-colors hover:bg-[#f9fafb] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1"
             >
               Back to the tour
               <ArrowRight size={14} strokeWidth={2} />
@@ -191,7 +191,7 @@ export function DemoBanner() {
 
           <button
             onClick={() => navigate("/subscribe/create-account")}
-            className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#0e9384] bg-[#107569] px-3.5 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-white shadow-[0px_1px_1px_rgba(16,24,40,0.05)] transition-colors hover:bg-[#0e9384] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0e9384] focus-visible:ring-offset-1"
+            className="inline-flex items-center gap-1.5 rounded-[8px] border border-[color:var(--brand-600)] bg-[var(--brand-700)] px-3.5 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-white shadow-[0px_1px_1px_rgba(16,24,40,0.05)] transition-colors hover:bg-[var(--brand-600)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1"
           >
             Create free account
           </button>
@@ -200,7 +200,7 @@ export function DemoBanner() {
             onClick={handleExit}
             title="Exit the demo"
             aria-label="Exit the demo"
-            className="hidden rounded-[8px] p-2 text-[#94979c] transition-colors hover:bg-white hover:text-[#475467] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0e9384] focus-visible:ring-offset-1 lg:block"
+            className="hidden rounded-[8px] p-2 text-[#94979c] transition-colors hover:bg-white hover:text-[#475467] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1 lg:block"
           >
             <X size={14} strokeWidth={2.5} />
           </button>
@@ -209,9 +209,9 @@ export function DemoBanner() {
 
       {/* Progress through the tour — the visitor can see the walkthrough is
           finite, which is what makes them willing to start it. */}
-      <div className="h-0.5 w-full bg-[#f0fdf9]">
+      <div className="h-0.5 w-full bg-[var(--brand-50)]">
         <motion.div
-          className="h-full bg-[#0e9384]"
+          className="h-full bg-[var(--brand-600)]"
           initial={{ width: 0 }}
           animate={{ width: `${progressPercent}%` }}
           transition={{ duration: 0.4, ease: "easeOut" }}
@@ -226,7 +226,7 @@ export function DemoBanner() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
-            className="overflow-hidden border-t border-[#f0fdf9] bg-white"
+            className="overflow-hidden border-t border-[color:var(--brand-50)] bg-white"
           >
             <div className="mx-auto max-w-[1400px] px-4 py-4 sm:px-8">
               <p className="text-[14px] leading-[20px] text-[#475467]">{stop.promise}</p>
@@ -236,7 +236,7 @@ export function DemoBanner() {
                     key={tip}
                     className="flex items-start gap-2 rounded-[8px] border border-[#e4e7ec] bg-[#f9fafb] px-3 py-2.5"
                   >
-                    <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[#0e9384]" />
+                    <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--brand-600)]" />
                     <span className="text-[12px] leading-[18px] text-[#475467]">{tip}</span>
                   </li>
                 ))}

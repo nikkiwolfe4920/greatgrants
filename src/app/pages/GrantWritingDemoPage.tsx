@@ -709,7 +709,7 @@ export function GrantWritingDemoPage() {
             <span
               aria-disabled="true"
               title="This is a locked demo — the breadcrumb can't navigate away"
-              className="text-sm font-semibold text-[#717680] cursor-not-allowed whitespace-nowrap"
+              className="text-sm font-semibold text-[color:var(--gray-500)] cursor-not-allowed whitespace-nowrap"
               style={CABIN}
             >
               Applications

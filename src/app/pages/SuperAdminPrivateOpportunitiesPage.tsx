@@ -274,7 +274,7 @@ export function SuperAdminPrivateOpportunitiesPage() {
                     onClick={addLocation}
                     disabled={!country || !state}
                     aria-label="Add location"
-                    className="size-9 shrink-0 flex items-center justify-center rounded-md border border-[#e9eaeb] bg-[#f5f5f5] text-gray-400 shadow-xs transition-colors enabled:bg-teal-600 enabled:border-teal-600 enabled:text-white enabled:hover:bg-teal-700 disabled:cursor-not-allowed"
+                    className="size-9 shrink-0 flex items-center justify-center rounded-md border border-[color:var(--gray-200)] bg-[var(--gray-100)] text-gray-400 shadow-xs transition-colors enabled:bg-teal-600 enabled:border-teal-600 enabled:text-white enabled:hover:bg-teal-700 disabled:cursor-not-allowed"
                   >
                     <Check className="size-4" />
                   </button>
@@ -394,7 +394,7 @@ export function SuperAdminPrivateOpportunitiesPage() {
               <Button
                 onClick={runSearch}
                 disabled={!hasInput}
-                className="gap-1.5 bg-teal-600 text-white hover:bg-teal-700 disabled:bg-[#f5f5f5] disabled:text-[#a4a7ae] disabled:border disabled:border-[#e9eaeb]"
+                className="gap-1.5 bg-teal-600 text-white hover:bg-teal-700 disabled:bg-[var(--gray-100)] disabled:text-[color:var(--gray-400)] disabled:border disabled:border-[color:var(--gray-200)]"
               >
                 <Search className="size-4" />
                 Search

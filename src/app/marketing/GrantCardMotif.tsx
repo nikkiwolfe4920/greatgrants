@@ -123,7 +123,7 @@ export function GrantCardMotif() {
       {/* Centre mark. The homepage puts a portrait here; a monogram keeps the
           composition without shipping a stock photo of a person who has
           nothing to do with this product. */}
-      <div className="absolute inset-[38%] flex items-center justify-center rounded-full bg-[#125d56] shadow-[0px_12px_16px_-4px_rgba(16,24,40,0.12)]">
+      <div className="absolute inset-[38%] flex items-center justify-center rounded-full bg-[var(--brand-800)] shadow-[0px_12px_16px_-4px_rgba(16,24,40,0.12)]">
         <span className="text-[clamp(20px,4.2vw,34px)] leading-none text-white" style={DISPLAY}>
           GG
         </span>

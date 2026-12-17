@@ -109,19 +109,19 @@ export function PartnerSearchModal({ open, onOpenChange, defaultNeedId = partner
         {/* Header */}
         <div className="flex flex-col gap-1">
           <div className="flex items-center justify-between gap-4">
-            <DialogTitle className="text-lg font-semibold text-[#181d27]" style={CABIN}>
+            <DialogTitle className="text-lg font-semibold text-[color:var(--gray-900)]" style={CABIN}>
               Add a partner
             </DialogTitle>
             <button
               type="button"
               onClick={() => onOpenChange(false)}
               aria-label="Close"
-              className="-m-1.5 rounded-md p-1.5 text-[#717680] transition-colors hover:bg-gray-100 hover:text-[#414651] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0e9384]"
+              className="-m-1.5 rounded-md p-1.5 text-[color:var(--gray-500)] transition-colors hover:bg-gray-100 hover:text-[color:var(--gray-700)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)]"
             >
               <X className="size-5" />
             </button>
           </div>
-          <DialogDescription className="text-sm text-[#535862]" style={CABIN}>
+          <DialogDescription className="text-sm text-[color:var(--gray-600)]" style={CABIN}>
             Search organizations already on Great Grants and invite them to a need on this application.
           </DialogDescription>
         </div>
@@ -131,11 +131,11 @@ export function PartnerSearchModal({ open, onOpenChange, defaultNeedId = partner
           {/* Need + search */}
           <div className="flex flex-col sm:flex-row gap-3 sm:items-end">
             <div className="flex flex-col gap-1.5 sm:w-[240px] shrink-0">
-              <label htmlFor="partner-need" className="text-sm font-medium text-[#414651]">
+              <label htmlFor="partner-need" className="text-sm font-medium text-[color:var(--gray-700)]">
                 Inviting to
               </label>
               <Select value={needId} onValueChange={setNeedId}>
-                <SelectTrigger id="partner-need" className="h-[46px] w-full rounded-lg border-[#d5d7da] bg-white text-base text-[#181d27]">
+                <SelectTrigger id="partner-need" className="h-[46px] w-full rounded-lg border-[color:var(--gray-300)] bg-white text-base text-[color:var(--gray-900)]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -148,11 +148,11 @@ export function PartnerSearchModal({ open, onOpenChange, defaultNeedId = partner
               </Select>
             </div>
             <div className="flex flex-1 flex-col gap-1.5 min-w-0">
-              <label htmlFor="partner-search" className="text-sm font-medium text-[#414651]">
+              <label htmlFor="partner-search" className="text-sm font-medium text-[color:var(--gray-700)]">
                 Search
               </label>
-              <div className="flex h-[46px] items-center gap-2 rounded-lg border border-[#d5d7da] bg-white px-3 focus-within:border-[#0e9384] focus-within:ring-[3px] focus-within:ring-[#0e9384]/20">
-                <Search className="size-4 shrink-0 text-[#717680]" aria-hidden />
+              <div className="flex h-[46px] items-center gap-2 rounded-lg border border-[color:var(--gray-300)] bg-white px-3 focus-within:border-[color:var(--brand-600)] focus-within:ring-[3px] focus-within:ring-[color:var(--brand-600)]/20">
+                <Search className="size-4 shrink-0 text-[color:var(--gray-500)]" aria-hidden />
                 <input
                   id="partner-search"
                   type="search"
@@ -160,14 +160,14 @@ export function PartnerSearchModal({ open, onOpenChange, defaultNeedId = partner
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search by name, location or focus area"
-                  className="min-w-0 flex-1 bg-transparent text-base text-[#181d27] outline-none placeholder:text-[#717680] [&::-webkit-search-cancel-button]:hidden"
+                  className="min-w-0 flex-1 bg-transparent text-base text-[color:var(--gray-900)] outline-none placeholder:text-[color:var(--gray-500)] [&::-webkit-search-cancel-button]:hidden"
                 />
                 {query && (
                   <button
                     type="button"
                     onClick={() => setQuery("")}
                     aria-label="Clear search"
-                    className="rounded p-0.5 text-[#717680] hover:text-[#414651]"
+                    className="rounded p-0.5 text-[color:var(--gray-500)] hover:text-[color:var(--gray-700)]"
                   >
                     <X className="size-4" />
                   </button>
@@ -188,15 +188,15 @@ export function PartnerSearchModal({ open, onOpenChange, defaultNeedId = partner
                   <Plus className="size-4" />
                   Add Filters
                   {activeFilterCount > 0 && (
-                    <span className="rounded-full bg-[#0e9384] px-1.5 text-xs font-medium text-white">{activeFilterCount}</span>
+                    <span className="rounded-full bg-[var(--brand-600)] px-1.5 text-xs font-medium text-white">{activeFilterCount}</span>
                   )}
                   <ChevronDown className="size-4" />
                 </Button>
               </PopoverTrigger>
               <PopoverContent align="start" className="w-[280px] p-3">
                 <fieldset className="flex flex-col gap-3">
-                  <legend className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#181d27]">
-                    <SlidersHorizontal className="size-4 text-[#717680]" /> Filter organizations
+                  <legend className="mb-2 flex items-center gap-2 text-sm font-semibold text-[color:var(--gray-900)]">
+                    <SlidersHorizontal className="size-4 text-[color:var(--gray-500)]" /> Filter organizations
                   </legend>
                   {(
                     [
@@ -205,7 +205,7 @@ export function PartnerSearchModal({ open, onOpenChange, defaultNeedId = partner
                       ["hideUnavailable", "Hide invited & selected"],
                     ] as const
                   ).map(([key, label]) => (
-                    <label key={key} className="flex cursor-pointer items-center gap-2 text-sm text-[#414651]">
+                    <label key={key} className="flex cursor-pointer items-center gap-2 text-sm text-[color:var(--gray-700)]">
                       <Checkbox
                         checked={filters[key]}
                         onCheckedChange={(v) => setFilters((f) => ({ ...f, [key]: v === true }))}
@@ -218,7 +218,7 @@ export function PartnerSearchModal({ open, onOpenChange, defaultNeedId = partner
                   <button
                     type="button"
                     onClick={() => setFilters(NO_FILTERS)}
-                    className="mt-3 text-sm font-semibold text-[#107569] hover:underline"
+                    className="mt-3 text-sm font-semibold text-[color:var(--brand-700)] hover:underline"
                   >
                     Clear filters
                   </button>
@@ -229,14 +229,14 @@ export function PartnerSearchModal({ open, onOpenChange, defaultNeedId = partner
 
           {/* Results */}
           <section aria-label="Search results" className="flex flex-col gap-2">
-            <p className="text-sm font-medium text-[#535862]" role="status" aria-live="polite">
+            <p className="text-sm font-medium text-[color:var(--gray-600)]" role="status" aria-live="polite">
               {results.length} {results.length === 1 ? "organization" : "organizations"} · sorted by fit to this need
             </p>
 
             {results.length === 0 ? (
-              <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-[#d5d7da] px-4 py-8 text-center">
-                <p className="text-sm font-semibold text-[#181d27]">No organizations match your search</p>
-                <p className="text-sm text-[#535862]">Try a different keyword or clear your filters, or invite them by email below.</p>
+              <div className="flex flex-col items-center gap-2 rounded-lg border border-dashed border-[color:var(--gray-300)] px-4 py-8 text-center">
+                <p className="text-sm font-semibold text-[color:var(--gray-900)]">No organizations match your search</p>
+                <p className="text-sm text-[color:var(--gray-600)]">Try a different keyword or clear your filters, or invite them by email below.</p>
                 {(query || activeFilterCount > 0) && (
                   <button
                     type="button"
@@ -244,7 +244,7 @@ export function PartnerSearchModal({ open, onOpenChange, defaultNeedId = partner
                       setQuery("");
                       setFilters(NO_FILTERS);
                     }}
-                    className="text-sm font-semibold text-[#107569] hover:underline"
+                    className="text-sm font-semibold text-[color:var(--brand-700)] hover:underline"
                   >
                     Reset search and filters
                   </button>
@@ -261,7 +261,7 @@ export function PartnerSearchModal({ open, onOpenChange, defaultNeedId = partner
 
           {/* Invite by email */}
           <section className="flex flex-col gap-2.5 rounded-lg bg-[#f9fafb] px-4 py-3.5" aria-labelledby="partner-email-heading">
-            <h3 id="partner-email-heading" className="text-sm font-semibold text-[#181d27]">
+            <h3 id="partner-email-heading" className="text-sm font-semibold text-[color:var(--gray-900)]">
               Not on Great Grants yet?
             </h3>
             <form
@@ -277,7 +277,7 @@ export function PartnerSearchModal({ open, onOpenChange, defaultNeedId = partner
                 value={orgName}
                 onChange={(e) => setOrgName(e.target.value)}
                 placeholder="Organization name"
-                className="h-10 min-w-0 rounded-lg border border-[#d5d7da] bg-white px-3 text-sm text-[#181d27] outline-none placeholder:text-[#717680] focus:border-[#0e9384] focus:ring-[3px] focus:ring-[#0e9384]/20 sm:flex-1"
+                className="h-10 min-w-0 rounded-lg border border-[color:var(--gray-300)] bg-white px-3 text-sm text-[color:var(--gray-900)] outline-none placeholder:text-[color:var(--gray-500)] focus:border-[color:var(--brand-600)] focus:ring-[3px] focus:ring-[color:var(--brand-600)]/20 sm:flex-1"
               />
               <div className="flex flex-col gap-1 sm:flex-1">
                 <input
@@ -289,7 +289,7 @@ export function PartnerSearchModal({ open, onOpenChange, defaultNeedId = partner
                   onChange={(e) => setEmail(e.target.value)}
                   onBlur={() => setEmailTouched(true)}
                   placeholder="Contact email"
-                  className="h-10 min-w-0 rounded-lg border border-[#d5d7da] bg-white px-3 text-sm text-[#181d27] outline-none placeholder:text-[#717680] focus:border-[#0e9384] focus:ring-[3px] focus:ring-[#0e9384]/20 aria-[invalid]:border-red-500"
+                  className="h-10 min-w-0 rounded-lg border border-[color:var(--gray-300)] bg-white px-3 text-sm text-[color:var(--gray-900)] outline-none placeholder:text-[color:var(--gray-500)] focus:border-[color:var(--brand-600)] focus:ring-[3px] focus:ring-[color:var(--brand-600)]/20 aria-[invalid]:border-red-500"
                 />
                 {emailTouched && emailInvalid && (
                   <p id="partner-email-error" className="text-xs text-red-600">
@@ -297,11 +297,11 @@ export function PartnerSearchModal({ open, onOpenChange, defaultNeedId = partner
                   </p>
                 )}
               </div>
-              <Button type="submit" variant="outline" disabled={!canSendEmail} className="h-10 rounded-lg border-[#d5d7da] px-3 font-semibold text-[#414651]">
+              <Button type="submit" variant="outline" disabled={!canSendEmail} className="h-10 rounded-lg border-[color:var(--gray-300)] px-3 font-semibold text-[color:var(--gray-700)]">
                 Send invite
               </Button>
             </form>
-            <p className="text-xs text-[#535862]">
+            <p className="text-xs text-[color:var(--gray-600)]">
               They get an email and a landing page for this need. Accepting creates their account and a Partnership in Interested.
             </p>
           </section>
@@ -311,7 +311,7 @@ export function PartnerSearchModal({ open, onOpenChange, defaultNeedId = partner
           <Button
             type="button"
             onClick={() => onOpenChange(false)}
-            className="h-10 rounded-lg bg-[#0e9384] px-3.5 font-semibold text-white hover:bg-[#107569]"
+            className="h-10 rounded-lg bg-[var(--brand-600)] px-3.5 font-semibold text-white hover:bg-[var(--brand-700)]"
           >
             Done
           </Button>
@@ -344,16 +344,16 @@ function PartnerRow({
     .join(" · ");
 
   return (
-    <li className="flex min-h-16 flex-wrap items-center gap-3 rounded-lg border border-[#e9eaeb] bg-white px-4 py-3">
+    <li className="flex min-h-16 flex-wrap items-center gap-3 rounded-lg border border-[color:var(--gray-200)] bg-white px-4 py-3">
       <div
-        className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[#e9eaeb] text-xs font-medium text-[#535862]"
+        className="flex size-9 shrink-0 items-center justify-center rounded-full bg-[var(--gray-200)] text-xs font-medium text-[color:var(--gray-600)]"
         aria-hidden
       >
         {initials(org.name)}
       </div>
       <div className="min-w-0 flex-1 basis-[200px]">
-        <p className="truncate text-sm font-semibold text-[#181d27]">{org.name}</p>
-        <p className="line-clamp-2 text-xs text-[#535862]" title={meta}>
+        <p className="truncate text-sm font-semibold text-[color:var(--gray-900)]">{org.name}</p>
+        <p className="line-clamp-2 text-xs text-[color:var(--gray-600)]" title={meta}>
           {meta}
         </p>
       </div>
@@ -362,8 +362,8 @@ function PartnerRow({
           className={
             "rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap " +
             (org.member
-              ? "border-[#99f6e0] bg-[#f0fdf9] text-[#107569]"
-              : "border-[#e9eaeb] bg-[#fafafa] text-[#414651]")
+              ? "border-[color:var(--brand-200)] bg-[var(--brand-50)] text-[color:var(--brand-700)]"
+              : "border-[color:var(--gray-200)] bg-[var(--gray-50)] text-[color:var(--gray-700)]")
           }
         >
           {org.member ? "Member" : "Non-member"}
@@ -372,8 +372,8 @@ function PartnerRow({
           className={
             "rounded-full border px-2 py-0.5 text-xs font-medium whitespace-nowrap " +
             (match >= 85
-              ? "border-[#99f6e0] bg-[#f0fdf9] text-[#107569]"
-              : "border-[#e9eaeb] bg-[#fafafa] text-[#414651]")
+              ? "border-[color:var(--brand-200)] bg-[var(--brand-50)] text-[color:var(--brand-700)]"
+              : "border-[color:var(--gray-200)] bg-[var(--gray-50)] text-[color:var(--gray-700)]")
           }
           title="Fit to this need"
         >
@@ -403,7 +403,7 @@ function RowAction({ status, orgName, onInvite }: { status: PartnerInviteStatus;
       <Button
         type="button"
         variant="outline"
-        className={`${base} border-[#d5d7da] text-[#414651]`}
+        className={`${base} border-[color:var(--gray-300)] text-[color:var(--gray-700)]`}
         onClick={() => toast.info(`${orgName} responded to your Partner Call`)}
       >
         View response
@@ -415,7 +415,7 @@ function RowAction({ status, orgName, onInvite }: { status: PartnerInviteStatus;
       type="button"
       variant="outline"
       aria-label={`Invite ${orgName}`}
-      className={`${base} border-[#d5d7da] text-[#414651] shadow-xs`}
+      className={`${base} border-[color:var(--gray-300)] text-[color:var(--gray-700)] shadow-xs`}
       onClick={onInvite}
     >
       Invite

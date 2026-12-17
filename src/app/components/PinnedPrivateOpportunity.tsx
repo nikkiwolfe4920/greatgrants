@@ -57,7 +57,7 @@ function Meta({ icon: Icon, children, strong }: { icon: typeof Globe; children: 
 
 function Badge({ children, icon: Icon, tone = "gray" }: { children: React.ReactNode; icon?: typeof BookOpen; tone?: "gray" | "open" }) {
   // "open" matches the Open status badge used by GrantResultCard.
-  const colors = tone === "open" ? "border-green-200 bg-green-50 text-green-700" : "border-[#e9eaeb] bg-[#fafafa] text-[#414651]";
+  const colors = tone === "open" ? "border-green-200 bg-green-50 text-green-700" : "border-[color:var(--gray-200)] bg-[var(--gray-50)] text-[color:var(--gray-700)]";
   return (
     <span className={`inline-flex items-center gap-0.5 rounded-md border pl-1.5 pr-2 py-0.5 text-xs font-medium leading-[18px] whitespace-nowrap ${colors}`}>
       {Icon && <Icon className="w-3 h-3 mr-0.5" aria-hidden="true" />}

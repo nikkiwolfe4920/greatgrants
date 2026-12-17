@@ -117,12 +117,12 @@ function GuestInterestHeader({ step, onBackToStep1 }: { step: Step; onBackToStep
   return (
     <header className="flex w-full flex-col bg-white">
       {step === "proposal" && (
-        <div className="flex w-full justify-end border-b border-[#f2f4f7] bg-[#fafafa] px-6 py-2 sm:px-10">
-          <p className="text-xs text-[#535862]" style={{ fontFamily: "Cabin, sans-serif" }}>
+        <div className="flex w-full justify-end border-b border-[#f2f4f7] bg-[var(--gray-50)] px-6 py-2 sm:px-10">
+          <p className="text-xs text-[color:var(--gray-600)]" style={{ fontFamily: "Cabin, sans-serif" }}>
             Already have a Great Grants account?{" "}
             <Link
               to="/signin"
-              className="font-semibold text-[#0e9384] hover:text-[#107569] hover:underline"
+              className="font-semibold text-[color:var(--brand-600)] hover:text-[color:var(--brand-700)] hover:underline"
             >
               Sign in
             </Link>{" "}
@@ -130,7 +130,7 @@ function GuestInterestHeader({ step, onBackToStep1 }: { step: Step; onBackToStep
           </p>
         </div>
       )}
-      <div className="flex w-full items-center gap-4 border-b border-[#e9eaeb] px-6 py-4 sm:px-10">
+      <div className="flex w-full items-center gap-4 border-b border-[color:var(--gray-200)] px-6 py-4 sm:px-10">
         <Link to="/publicpartner-open" aria-label="Great Grants home" className="shrink-0">
           <Logo />
         </Link>
@@ -139,7 +139,7 @@ function GuestInterestHeader({ step, onBackToStep1 }: { step: Step; onBackToStep
           <button
             type="button"
             onClick={onBackToStep1}
-            className="text-sm font-semibold text-[#535862] transition-colors hover:text-[#181d27]"
+            className="text-sm font-semibold text-[color:var(--gray-600)] transition-colors hover:text-[color:var(--gray-900)]"
             style={{ fontFamily: "Cabin, sans-serif" }}
           >
             ← Back
@@ -147,7 +147,7 @@ function GuestInterestHeader({ step, onBackToStep1 }: { step: Step; onBackToStep
         )}
         {step !== "success" && (
           <p
-            className="text-sm font-medium text-[#535862]"
+            className="text-sm font-medium text-[color:var(--gray-600)]"
             style={{ fontFamily: "Cabin, sans-serif" }}
           >
             {step === "proposal" ? "Step 1 of 2" : "Step 2 of 2"}
@@ -157,7 +157,7 @@ function GuestInterestHeader({ step, onBackToStep1 }: { step: Step; onBackToStep
       {step !== "success" && (
         <div className="h-1 w-full bg-[#f2f4f7]" aria-hidden>
           <div
-            className="h-1 bg-[#0e9384] transition-all duration-300 ease-out"
+            className="h-1 bg-[var(--brand-600)] transition-all duration-300 ease-out"
             style={{ width: step === "proposal" ? "50%" : "100%" }}
           />
         </div>
@@ -187,21 +187,21 @@ function OrganizationProposalStep({
   const isInvalid = (name: FieldName) => Boolean(touched[name] && errors[name]);
 
   return (
-    <div className="flex w-full flex-col gap-5 rounded-xl border border-[#e9eaeb] bg-white p-7">
+    <div className="flex w-full flex-col gap-5 rounded-xl border border-[color:var(--gray-200)] bg-white p-7">
       <div className="flex flex-col gap-1.5">
         <h1
-          className="text-2xl leading-[30px] text-[#181d27]"
+          className="text-2xl leading-[30px] text-[color:var(--gray-900)]"
           style={{ fontFamily: "Lustria, serif" }}
         >
           Express interest: {PARTNER_CALL.roleName}
         </h1>
-        <p className="text-sm text-[#535862]" style={{ fontFamily: "Cabin, sans-serif" }}>
+        <p className="text-sm text-[color:var(--gray-600)]" style={{ fontFamily: "Cabin, sans-serif" }}>
           For {PARTNER_CALL.orgName}’s ACL application · Responses close {PARTNER_CALL.closesOn}
         </p>
       </div>
 
       <h2
-        className="text-base font-semibold text-[#181d27]"
+        className="text-base font-semibold text-[color:var(--gray-900)]"
         style={{ fontFamily: "Cabin, sans-serif" }}
       >
         Your organization
@@ -273,7 +273,7 @@ function OrganizationProposalStep({
       </div>
 
       <h2
-        className="text-base font-semibold text-[#181d27]"
+        className="text-base font-semibold text-[color:var(--gray-900)]"
         style={{ fontFamily: "Cabin, sans-serif" }}
       >
         What you would deliver
@@ -348,14 +348,14 @@ function OrganizationProposalStep({
         <Button
           asChild
           variant="outline"
-          className="h-11 border-[#d5d7da] font-semibold text-[#414651] shadow-xs hover:bg-[#fafafa]"
+          className="h-11 border-[color:var(--gray-300)] font-semibold text-[color:var(--gray-700)] shadow-xs hover:bg-[var(--gray-50)]"
           style={{ fontFamily: "Cabin, sans-serif" }}
         >
           <Link to="/publicpartner-open">Back to Partner Call</Link>
         </Button>
         <Button
           onClick={onContinue}
-          className="h-11 bg-[#0e9384] font-semibold text-white shadow-xs hover:bg-[#107569]"
+          className="h-11 bg-[var(--brand-600)] font-semibold text-white shadow-xs hover:bg-[var(--brand-700)]"
           style={{ fontFamily: "Cabin, sans-serif" }}
         >
           Continue
@@ -376,9 +376,9 @@ function DataSharingStep({
   onChoice: (optedIn: boolean) => void;
 }) {
   return (
-    <div className="flex w-full flex-col items-center gap-6 rounded-xl border border-[#e9eaeb] bg-white px-7 py-12 text-center">
+    <div className="flex w-full flex-col items-center gap-6 rounded-xl border border-[color:var(--gray-200)] bg-white px-7 py-12 text-center">
       <h1
-        className="max-w-[520px] text-[28px] leading-9 text-[#181d27]"
+        className="max-w-[520px] text-[28px] leading-9 text-[color:var(--gray-900)]"
         style={{ fontFamily: "Lustria, serif" }}
       >
         Do you want to hear about unique funding opportunities?
@@ -386,7 +386,7 @@ function DataSharingStep({
       <Button
         onClick={() => onChoice(true)}
         disabled={submitting}
-        className="h-12 w-full max-w-[320px] bg-[#0e9384] text-base font-semibold text-white shadow-xs hover:bg-[#107569]"
+        className="h-12 w-full max-w-[320px] bg-[var(--brand-600)] text-base font-semibold text-white shadow-xs hover:bg-[var(--brand-700)]"
         style={{ fontFamily: "Cabin, sans-serif" }}
       >
         {submitting ? "Sending…" : "Yes, Opt Me In!"}
@@ -395,12 +395,12 @@ function DataSharingStep({
         onClick={() => onChoice(false)}
         disabled={submitting}
         variant="outline"
-        className="h-12 w-full max-w-[320px] border-[#d5d7da] text-base font-semibold text-[#414651] shadow-xs hover:bg-[#fafafa]"
+        className="h-12 w-full max-w-[320px] border-[color:var(--gray-300)] text-base font-semibold text-[color:var(--gray-700)] shadow-xs hover:bg-[var(--gray-50)]"
         style={{ fontFamily: "Cabin, sans-serif" }}
       >
         No, Thanks
       </Button>
-      <p className="max-w-[420px] text-sm text-[#535862]" style={{ fontFamily: "Cabin, sans-serif" }}>
+      <p className="max-w-[420px] text-sm text-[color:var(--gray-600)]" style={{ fontFamily: "Cabin, sans-serif" }}>
         Either choice sends your response to {PARTNER_CALL.orgName}.
       </p>
     </div>

@@ -640,7 +640,7 @@ export function SharedSidebar() {
             <div className="w-full h-1.5 rounded-full bg-[#fef7c3] mb-2">
               <div className="h-1.5 rounded-full bg-[#ca8504] transition-all duration-500" style={{ width: `${applicationCredits.percentUsed}%` }} />
             </div>
-            <p className="text-[12px] font-semibold text-[#181d27] leading-4 mb-2" style={{ fontFamily: 'Cabin, sans-serif' }}>
+            <p className="text-[12px] font-semibold text-[color:var(--gray-900)] leading-4 mb-2" style={{ fontFamily: 'Cabin, sans-serif' }}>
               {applicationCredits.isUnlimited
                 ? 'Unlimited credits'
                 : `${applicationCredits.remaining} remaining credit${applicationCredits.remaining === 1 ? '' : 's'}`}
@@ -670,8 +670,8 @@ export function SharedSidebar() {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button className="flex items-center gap-2.5 w-full hover:bg-gray-50 rounded-lg p-2 -m-2 transition-colors">
-              <div className="w-8 h-8 rounded-full bg-[#E9EAEB] flex items-center justify-center shrink-0">
-                <span className="text-[#181D27] text-xs font-semibold">OR</span>
+              <div className="w-8 h-8 rounded-full bg-[var(--gray-200)] flex items-center justify-center shrink-0">
+                <span className="text-[color:var(--gray-900)] text-xs font-semibold">OR</span>
               </div>
               <div className="flex-1 min-w-0 text-left">
                 <div className="text-sm font-medium text-gray-900 truncate">Olivia Rhye</div>

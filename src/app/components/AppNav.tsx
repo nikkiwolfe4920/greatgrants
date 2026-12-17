@@ -302,8 +302,8 @@ export function AppNav() {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <button className="flex items-center gap-3 w-full hover:bg-gray-50 rounded-lg p-2 -m-2 transition-colors">
-                <div className="w-8 h-8 rounded-full bg-[#E9EAEB] flex items-center justify-center relative">
-                  <span className="text-[#181D27] text-xs font-semibold">OR</span>
+                <div className="w-8 h-8 rounded-full bg-[var(--gray-200)] flex items-center justify-center relative">
+                  <span className="text-[color:var(--gray-900)] text-xs font-semibold">OR</span>
                 </div>
                 <div className="flex-1 min-w-0 text-left">
                   <div className="text-sm font-medium text-gray-900">Olivia Rhye</div>

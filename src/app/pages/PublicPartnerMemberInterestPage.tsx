@@ -113,7 +113,7 @@ function validateField(name: ValidatedFieldName, value: string): string | undefi
 
 function MemberInterestHeader() {
   return (
-    <header className="flex w-full items-center gap-3 border-b border-[#e9eaeb] bg-white px-6 py-4 sm:px-10">
+    <header className="flex w-full items-center gap-3 border-b border-[color:var(--gray-200)] bg-white px-6 py-4 sm:px-10">
       <Link to="/publicpartner-open" aria-label="Great Grants home" className="shrink-0">
         <Logo />
       </Link>
@@ -122,8 +122,8 @@ function MemberInterestHeader() {
         {MEMBER_PROFILE.initials}
       </div>
       <div className="flex flex-col" style={{ fontFamily: "Cabin, sans-serif" }}>
-        <p className="text-sm font-semibold leading-5 text-[#181d27]">{MEMBER_PROFILE.name}</p>
-        <p className="text-xs leading-[18px] text-[#535862]">{MEMBER_PROFILE.orgName}</p>
+        <p className="text-sm font-semibold leading-5 text-[color:var(--gray-900)]">{MEMBER_PROFILE.name}</p>
+        <p className="text-xs leading-[18px] text-[color:var(--gray-600)]">{MEMBER_PROFILE.orgName}</p>
       </div>
     </header>
   );
@@ -193,7 +193,7 @@ function RespondingAsBand({
             type="button"
             variant="outline"
             size="sm"
-            className="h-8 border-[#d5d7da] font-semibold text-[#414651] hover:bg-white"
+            className="h-8 border-[color:var(--gray-300)] font-semibold text-[color:var(--gray-700)] hover:bg-white"
             style={{ fontFamily: "Cabin, sans-serif" }}
             onClick={() => setEditing(false)}
           >
@@ -202,7 +202,7 @@ function RespondingAsBand({
           <Button
             type="button"
             size="sm"
-            className="h-8 bg-[#0e9384] font-semibold text-white hover:bg-[#107569]"
+            className="h-8 bg-[var(--brand-600)] font-semibold text-white hover:bg-[var(--brand-700)]"
             style={{ fontFamily: "Cabin, sans-serif" }}
             onClick={handleSave}
           >
@@ -216,17 +216,17 @@ function RespondingAsBand({
   return (
     <div className="flex w-full flex-col gap-2 rounded-lg bg-[#f9fafb] px-4 py-3 sm:flex-row sm:items-center sm:gap-3">
       <div className="flex min-w-0 flex-1 flex-col gap-0.5" style={{ fontFamily: "Cabin, sans-serif" }}>
-        <p className="truncate text-sm font-semibold text-[#181d27]">
+        <p className="truncate text-sm font-semibold text-[color:var(--gray-900)]">
           Responding as {MEMBER_PROFILE.orgName}
         </p>
-        <p className="text-xs text-[#535862]">
+        <p className="text-xs text-[color:var(--gray-600)]">
           {MEMBER_PROFILE.ueiOnFile ? "UEI on file" : "No UEI on file"} · Contact: {contactName}, {contactEmail}
         </p>
       </div>
       <button
         type="button"
         onClick={startEditing}
-        className="flex shrink-0 items-center gap-1 self-start text-sm font-semibold text-[#535862] transition-colors hover:text-[#181d27] sm:self-auto"
+        className="flex shrink-0 items-center gap-1 self-start text-sm font-semibold text-[color:var(--gray-600)] transition-colors hover:text-[color:var(--gray-900)] sm:self-auto"
         style={{ fontFamily: "Cabin, sans-serif" }}
       >
         <Pencil className="size-3.5" />
@@ -240,7 +240,7 @@ function RespondingAsBand({
 
 function ProgramMetaLine({ program }: { program: MemberProgram }) {
   return (
-    <p className="truncate text-xs text-[#535862]" style={{ fontFamily: "Cabin, sans-serif" }}>
+    <p className="truncate text-xs text-[color:var(--gray-600)]" style={{ fontFamily: "Cabin, sans-serif" }}>
       {program.focusAreas} · {formatAsCurrency(String(program.budget))} · {program.peopleServed.toLocaleString()} served
     </p>
   );
@@ -248,7 +248,7 @@ function ProgramMetaLine({ program }: { program: MemberProgram }) {
 
 function BestMatchBadge() {
   return (
-    <span className="inline-flex shrink-0 items-center rounded-full border border-[#abefc6] bg-[#ecfdf3] px-2 py-0.5 text-xs font-medium text-[#067647]">
+    <span className="inline-flex shrink-0 items-center rounded-full border border-[color:var(--success-200)] bg-[var(--success-50)] px-2 py-0.5 text-xs font-medium text-[color:var(--success-700)]">
       Best match
     </span>
   );
@@ -269,7 +269,7 @@ function ProgramSelect({
 
   return (
     <div className="flex w-full flex-col gap-1.5">
-      <p className="text-sm font-medium text-[#414651]" style={{ fontFamily: "Cabin, sans-serif" }}>
+      <p className="text-sm font-medium text-[color:var(--gray-700)]" style={{ fontFamily: "Cabin, sans-serif" }}>
         Program to propose
       </p>
       <DropdownMenu>
@@ -277,18 +277,18 @@ function ProgramSelect({
           <button
             type="button"
             className={`flex h-11 w-full items-center gap-2.5 rounded-lg border bg-white px-3 py-2.5 text-left transition-colors ${
-              isBestMatchSelected ? "border-[#00786f]" : "border-[#d5d7da] hover:border-[#98a2b3]"
+              isBestMatchSelected ? "border-[#00786f]" : "border-[color:var(--gray-300)] hover:border-[#98a2b3]"
             }`}
           >
             <span
-              className="truncate text-base text-[#181d27]"
+              className="truncate text-base text-[color:var(--gray-900)]"
               style={{ fontFamily: "Cabin, sans-serif" }}
             >
               {respondingWithoutProgram ? "Respond without a program" : selectedProgram?.name}
             </span>
             {isBestMatchSelected && <BestMatchBadge />}
             <div className="flex-1" />
-            <ChevronDown className="size-4 shrink-0 text-[#717680]" />
+            <ChevronDown className="size-4 shrink-0 text-[color:var(--gray-500)]" />
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent
@@ -307,14 +307,14 @@ function ProgramSelect({
               >
                 <div className="flex w-full items-center gap-2">
                   <span
-                    className="truncate text-sm font-semibold text-[#181d27]"
+                    className="truncate text-sm font-semibold text-[color:var(--gray-900)]"
                     style={{ fontFamily: "Cabin, sans-serif" }}
                   >
                     {program.name}
                   </span>
                   {program.isBestMatch && <BestMatchBadge />}
                   <div className="flex-1" />
-                  {selected && <Check className="size-[18px] shrink-0 text-[#0e9384]" />}
+                  {selected && <Check className="size-[18px] shrink-0 text-[color:var(--brand-600)]" />}
                 </div>
                 <ProgramMetaLine program={program} />
               </DropdownMenuItem>
@@ -342,7 +342,7 @@ function ProgramSelect({
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      <p className="text-xs text-[#535862]" style={{ fontFamily: "Cabin, sans-serif" }}>
+      <p className="text-xs text-[color:var(--gray-600)]" style={{ fontFamily: "Cabin, sans-serif" }}>
         {respondingWithoutProgram
           ? "No program selected — describe what you'd deliver below."
           : "Fields below are filled from this program. Changes here apply to this response only; your program record isn't changed."}
@@ -450,15 +450,15 @@ export function PublicPartnerMemberInterestPage() {
               cta={{ label: "Go to Dashboard", to: "/" }}
             />
           ) : (
-            <div className="flex w-full flex-col gap-5 rounded-xl border border-[#e9eaeb] bg-white p-7">
+            <div className="flex w-full flex-col gap-5 rounded-xl border border-[color:var(--gray-200)] bg-white p-7">
               <div className="flex flex-col gap-1.5">
                 <h1
-                  className="text-2xl leading-[30px] text-[#181d27]"
+                  className="text-2xl leading-[30px] text-[color:var(--gray-900)]"
                   style={{ fontFamily: "Lustria, serif" }}
                 >
                   Express interest: {PARTNER_CALL.roleName}
                 </h1>
-                <p className="text-sm text-[#535862]" style={{ fontFamily: "Cabin, sans-serif" }}>
+                <p className="text-sm text-[color:var(--gray-600)]" style={{ fontFamily: "Cabin, sans-serif" }}>
                   For {PARTNER_CALL.orgName}’s ACL application · Responses close {PARTNER_CALL.closesOn}
                 </p>
               </div>
@@ -477,7 +477,7 @@ export function PublicPartnerMemberInterestPage() {
               />
 
               <h2
-                className="text-base font-semibold text-[#181d27]"
+                className="text-base font-semibold text-[color:var(--gray-900)]"
                 style={{ fontFamily: "Cabin, sans-serif" }}
               >
                 What you would deliver
@@ -578,7 +578,7 @@ export function PublicPartnerMemberInterestPage() {
                 <Button
                   asChild
                   variant="outline"
-                  className="h-11 border-[#d5d7da] font-semibold text-[#414651] shadow-xs hover:bg-[#fafafa]"
+                  className="h-11 border-[color:var(--gray-300)] font-semibold text-[color:var(--gray-700)] shadow-xs hover:bg-[var(--gray-50)]"
                   style={{ fontFamily: "Cabin, sans-serif" }}
                 >
                   <Link to="/publicpartner-open">Back to Partner Call</Link>
@@ -586,7 +586,7 @@ export function PublicPartnerMemberInterestPage() {
                 <Button
                   onClick={handleSendInterest}
                   disabled={submitting}
-                  className="h-11 bg-[#0e9384] font-semibold text-white shadow-xs hover:bg-[#107569]"
+                  className="h-11 bg-[var(--brand-600)] font-semibold text-white shadow-xs hover:bg-[var(--brand-700)]"
                   style={{ fontFamily: "Cabin, sans-serif" }}
                 >
                   {submitting ? "Sending…" : "Send interest"}

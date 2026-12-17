@@ -58,7 +58,7 @@ export function ProgramFieldsRequiredModal({
             </ul>
           </div>
 
-          <Button onClick={onKeepEditing} className="w-full bg-[#0e9384] hover:bg-[#0c7d70] text-white mt-1">
+          <Button onClick={onKeepEditing} className="w-full bg-[var(--brand-600)] hover:bg-[#0c7d70] text-white mt-1">
             Enter Required Fields to Save
           </Button>
           <Button variant="ghost" onClick={onLeaveWithoutSaving} className="w-full text-gray-500 hover:text-gray-700">

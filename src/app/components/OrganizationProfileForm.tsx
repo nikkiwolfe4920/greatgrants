@@ -1124,7 +1124,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                   <span
                     aria-disabled="true"
                     title="This is a locked demo — the breadcrumb can't navigate away"
-                    className="text-sm font-semibold leading-5 text-[#717680] whitespace-nowrap cursor-not-allowed"
+                    className="text-sm font-semibold leading-5 text-[color:var(--gray-500)] whitespace-nowrap cursor-not-allowed"
                     style={{ fontFamily: 'Cabin, sans-serif' }}
                   >
                     Settings
