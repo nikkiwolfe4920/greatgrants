@@ -8,34 +8,83 @@
   /* ========================================
      COLORS - Gray Scale
      ======================================== */
-  --gray-25: #fafafa;
-  --gray-50: #f9fafb;
-  --gray-100: #f2f4f7;
+  --gray-25: #fdfdfd;
+  --gray-50: #fafafa;
+  --gray-100: #f5f5f5;
   --gray-200: #e9eaeb;
-  --gray-300: #d0d5dd;
-  --gray-400: #98a2b3;
+  --gray-300: #d5d7da;
+  --gray-400: #a4a7ae;
   --gray-500: #717680;
   --gray-600: #535862;
   --gray-700: #414651;
   --gray-800: #252b37;
   --gray-900: #181d27;
-  --gray-950: #0d121c;
+  --gray-950: #0a0d12;
 
   /* ========================================
      COLORS - Brand (Teal/Cyan)
      ======================================== */
-  --brand-25: #f0fdfa;
+  --brand-25: #f6fefc;
   --brand-50: #f0fdf9;
-  --brand-100: #99f6e4;
+  --brand-100: #ccfbef;
   --brand-200: #99f6e0;
-  --brand-300: #2dd4bf;
-  --brand-400: #14b8a6;
+  --brand-300: #5fe9d0;
+  --brand-400: #2ed3b7;
   --brand-500: #15b79e;
   --brand-600: #0e9384;
   --brand-700: #107569;
-  --brand-800: #134e48;
-  --brand-900: #10403d;
-  --brand-950: #042f2e;
+  --brand-800: #125d56;
+  --brand-900: #134e48;
+  --brand-950: #0a2926;
+
+  /* AI purple (Figma _Primitives: Colors/AI purple) */
+  --ai-purple-100: #ecdff4;
+  --ai-purple-200: #e4c4fb;
+  --ai-purple-300: #ce96f9;
+  --ai-purple-400: #b452fa;
+  --ai-purple-500: #9810fa;
+  --ai-purple-600: #8006d8;
+  --ai-purple-700: #6a06b4;
+  --ai-purple-800: #54088e;
+  --ai-purple-900: #440a70;
+
+  /* Green, Gray blue and Blue light (Figma _Primitives: Colors/Green, Colors/Gray blue, Colors/Blue light) */
+  --green-25: #f6fef9;
+  --green-50: #edfcf2;
+  --green-100: #d3f8df;
+  --green-200: #aaf0c4;
+  --green-300: #73e2a3;
+  --green-400: #3ccb7f;
+  --green-500: #16b364;
+  --green-600: #099250;
+  --green-700: #087443;
+  --green-800: #095c37;
+  --green-900: #084c2e;
+  --green-950: #052e1c;
+  --gray-blue-25: #fcfcfd;
+  --gray-blue-50: #f8f9fc;
+  --gray-blue-100: #eaecf5;
+  --gray-blue-200: #d5d9eb;
+  --gray-blue-300: #b3b8db;
+  --gray-blue-400: #717bbc;
+  --gray-blue-500: #4e5ba6;
+  --gray-blue-600: #3e4784;
+  --gray-blue-700: #363f72;
+  --gray-blue-800: #293056;
+  --gray-blue-900: #101323;
+  --gray-blue-950: #0d0f1c;
+  --blue-light-25: #f5fbff;
+  --blue-light-50: #f0f9ff;
+  --blue-light-100: #e0f2fe;
+  --blue-light-200: #b9e6fe;
+  --blue-light-300: #7cd4fd;
+  --blue-light-400: #36bffa;
+  --blue-light-500: #0ba5ec;
+  --blue-light-600: #0086c9;
+  --blue-light-700: #026aa2;
+  --blue-light-800: #065986;
+  --blue-light-900: #0b4a6f;
+  --blue-light-950: #062c41;
 
   /* ========================================
      COLORS - Semantic Colors
@@ -214,7 +263,7 @@
   --bg-success-light: var(--success-50);
 
   /* Border Colors */
-  --border-primary: #d5d7da;
+  --border-primary: var(--gray-500);
   --border-secondary: var(--gray-300);
   --border-tertiary: var(--gray-100);
   --border-brand: var(--brand-600);
@@ -226,6 +275,10 @@
   --fg-secondary: var(--gray-700);
   --fg-brand-primary: var(--brand-600);
   --fg-disabled: #a4a7ae;
+  --fg-ai: var(--ai-purple-500);
+  --bg-ai-solid: var(--ai-purple-500);
+  --bg-ai-solid-hover: var(--ai-purple-600);
+  --border-ai: #6938ef; /* Figma border-ai = utility-purple-600 */
 
   /* ========================================
      COMPONENT COLOR UTILITIES
@@ -261,6 +314,44 @@
   --utility-gray-200: #e9eaeb;
   --utility-gray-800: #252b37;
   --utility-gray-900: #181d27;
+
+  /* Badge colour utilities (values from the Figma Badge (consolidated) set, light mode) */
+  --utility-gray-50: #fafafa;
+  --utility-gray-700: #414651;
+  --utility-warning-50: #fffaeb;
+  --utility-warning-200: #fedf89;
+  --utility-warning-700: #b54708;
+  --utility-blue-light-50: #f0f9ff;
+  --utility-blue-light-200: #b9e6fe;
+  --utility-blue-light-700: #026aa2;
+  --utility-indigo-50: #eef4ff;
+  --utility-indigo-200: #c7d7fe;
+  --utility-indigo-700: #3538cd;
+  --utility-pink-50: #fdf2fa;
+  --utility-pink-200: #fcceee;
+  --utility-pink-700: #c11574;
+  --utility-orange-50: #fef6ee;
+  --utility-orange-200: #f9dbaf;
+  --utility-orange-700: #b93815;
+  --utility-gray-blue-50: #f8f9fc;
+  --utility-gray-blue-200: #d5d9eb;
+  --utility-gray-blue-700: #363f72;
+
+  /* Button (Intent) colours (values from the Figma Button set, light mode) */
+  --bg-brand-solid: #107569;
+  --bg-brand-solid-hover: #125d56;
+  --bg-error-solid: #d92d20;
+  --bg-error-solid-hover: #b42318;
+  --bg-primary-hover: #fafafa;
+  --bg-error-primary: #fef3f2;
+  --border-error-subtle: #fda29b;
+  --border-disabled-subtle: #e9eaeb;
+  --text-secondary-hover: #252b37;
+  --text-tertiary-hover: #414651;
+  --text-error-primary: #d92d20;
+  --text-error-primary-hover: #b42318;
+  --text-brand-secondary: #107569;
+  --text-brand-secondary-hover: #125d56;
 
   /* Interactive States */
   --hover-overlay: rgba(0, 0, 0, 0.04);

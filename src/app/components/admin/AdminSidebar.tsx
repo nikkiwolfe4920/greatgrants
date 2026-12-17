@@ -52,7 +52,7 @@ export function AdminSidebar() {
                   to={item.path}
                   aria-current={active ? "page" : undefined}
                   className={`${base} transition-colors ${
-                    active ? "bg-[#f5f5f5] text-gray-900" : "text-gray-700 hover:bg-gray-50"
+                    active ? "bg-[var(--gray-100)] text-gray-900" : "text-gray-700 hover:bg-gray-50"
                   }`}
                 >
                   <Icon className="size-4 shrink-0" />
@@ -66,7 +66,7 @@ export function AdminSidebar() {
 
       <div className="border-t border-gray-200 px-3 pt-3 pb-4">
         <div className="flex items-center gap-2.5 p-2 rounded-lg">
-          <div className="size-8 rounded-full bg-[#e9eaeb] flex items-center justify-center text-xs font-semibold text-[#181d27] shrink-0">
+          <div className="size-8 rounded-full bg-[var(--gray-200)] flex items-center justify-center text-xs font-semibold text-[color:var(--gray-900)] shrink-0">
             OR
           </div>
           <div className="flex-1 min-w-0">

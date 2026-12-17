@@ -224,7 +224,7 @@ function SmartField({
           {label} {required && <span className="text-red-600">*</span>}
         </label>
         {isDraftActive && !aiDraftBorderOnly && (
-          <Badge className="bg-gradient-to-r from-purple-50 to-indigo-50 text-purple-700 border-purple-300 hover:bg-purple-50">
+          <Badge color="purple">
             <Sparkles className="w-3.5 h-3.5 mr-1" />
             AI Draft
           </Badge>
@@ -594,7 +594,7 @@ function ApplicationResourcesPanel() {
   }
 
   return (
-    <aside className="w-full lg:w-[320px] shrink-0 relative lg:sticky lg:top-0 lg:h-[calc(100vh-var(--demo-bar-h,0px))] lg:self-start bg-[#F9FAFB] border-l border-gray-200 overflow-hidden">
+    <aside className="w-full lg:w-[320px] shrink-0 relative lg:sticky lg:top-0 lg:h-[calc(100vh-var(--demo-bar-h,0px))] lg:self-start bg-[var(--gray-50)] border-l border-gray-200 overflow-hidden">
       <button
         onClick={() => setExpanded(false)}
         className="hidden lg:flex absolute top-6 -left-4 z-10 w-8 h-8 bg-white rounded-full border-2 border-gray-200 shadow-lg items-center justify-center hover:border-gray-300 transition-colors"
@@ -709,7 +709,7 @@ export function GrantWritingDemoPage() {
             <span
               aria-disabled="true"
               title="This is a locked demo — the breadcrumb can't navigate away"
-              className="text-sm font-semibold text-[#717680] cursor-not-allowed whitespace-nowrap"
+              className="text-sm font-semibold text-[color:var(--gray-500)] cursor-not-allowed whitespace-nowrap"
               style={CABIN}
             >
               Applications

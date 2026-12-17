@@ -8,12 +8,12 @@ import { Label } from "./ui/label";
  */
 
 export function RequiredMark() {
-  return <span className="text-[#d92d20]">*</span>;
+  return <span className="text-[color:var(--error-600)]">*</span>;
 }
 
 export function ProgramBadge({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-flex shrink-0 items-center rounded-md border border-[#99f6e0] bg-[#f0fdf9] px-1.5 py-0.5 text-xs font-medium text-[#107569]">
+    <span className="inline-flex shrink-0 items-center rounded-md border border-[color:var(--brand-200)] bg-[var(--brand-50)] px-1.5 py-0.5 text-xs font-medium text-[color:var(--brand-700)]">
       {children}
     </span>
   );
@@ -41,7 +41,7 @@ export function Field({
       <div className="flex items-center gap-2">
         <Label
           htmlFor={id}
-          className="gap-0.5 text-sm font-medium text-[#414651]"
+          className="gap-0.5 text-sm font-medium text-[color:var(--gray-700)]"
           style={{ fontFamily: "Cabin, sans-serif" }}
         >
           {label}
@@ -54,7 +54,7 @@ export function Field({
       {error ? (
         <p
           id={`${id}-error`}
-          className="flex items-start gap-1 text-xs text-[#d92d20]"
+          className="flex items-start gap-1 text-xs text-[color:var(--error-600)]"
           style={{ fontFamily: "Cabin, sans-serif" }}
         >
           <AlertCircle className="size-3.5 shrink-0 translate-y-px" />
@@ -63,7 +63,7 @@ export function Field({
       ) : helperText ? (
         <p
           id={`${id}-helper`}
-          className="text-xs text-[#535862]"
+          className="text-xs text-[color:var(--gray-600)]"
           style={{ fontFamily: "Cabin, sans-serif" }}
         >
           {helperText}

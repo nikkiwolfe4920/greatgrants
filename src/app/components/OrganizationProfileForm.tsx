@@ -1124,7 +1124,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                   <span
                     aria-disabled="true"
                     title="This is a locked demo — the breadcrumb can't navigate away"
-                    className="text-sm font-semibold leading-5 text-[#717680] whitespace-nowrap cursor-not-allowed"
+                    className="text-sm font-semibold leading-5 text-[color:var(--gray-500)] whitespace-nowrap cursor-not-allowed"
                     style={{ fontFamily: 'Cabin, sans-serif' }}
                   >
                     Settings
@@ -1287,7 +1287,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                         </div>
                       )}
                       {ueiVerificationStatus === 'verified' && (
-                        <Badge className="ml-auto bg-teal-600 text-white text-xs flex items-center gap-1">
+                        <Badge color="success" className="ml-auto text-xs flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" />
                           Verified
                         </Badge>
@@ -1638,7 +1638,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                         <h4 className="text-sm font-semibold text-gray-700">Leader {index + 1}</h4>
                         <div className="flex items-center gap-3">
                           {leader.isPrimaryContact && (
-                            <Badge className="bg-teal-50 text-teal-700 border-teal-200 hover:bg-teal-50">
+                            <Badge color="brand">
                               Primary Contact
                             </Badge>
                           )}
@@ -1747,7 +1747,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                         <h4 className="text-sm font-semibold text-gray-700">Board Member {index + 1}</h4>
                         <div className="flex items-center gap-3">
                           {member.isPrimaryContact && (
-                            <Badge className="bg-teal-50 text-teal-700 border-teal-200 hover:bg-teal-50">
+                            <Badge color="brand">
                               Primary Contact
                             </Badge>
                           )}
@@ -2445,7 +2445,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
         initial={{ width: 0, opacity: 0 }}
         animate={{ width: 320, opacity: 1 }}
         transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-        className="bg-[#F9FAFB] border-l border-gray-200 overflow-hidden flex-shrink-0 relative"
+        className="bg-[var(--gray-50)] border-l border-gray-200 overflow-hidden flex-shrink-0 relative"
       >
             <div className="overflow-y-auto h-full">
               <div className="p-6">
@@ -2464,7 +2464,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
 
                   if (completedCount === totalCount && totalCount > 0) {
                     // All done: Brand green gradient
-                    badgeStyle = { background: 'linear-gradient(45deg, #087443 0%, #3ccb7f 100%)' };
+                    badgeStyle = { background: 'linear-gradient(45deg, var(--green-700) 0%, var(--green-400) 100%)' };
                     iconElement = (
                       <svg className="w-3 h-3" fill="none" viewBox="0 0 12 12" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                         <path d="M10.6667 5.52V6C10.6657 7.09 10.3253 8.15 9.6941 9.02C9.06296 9.89 8.17276 10.53 7.1528 10.84C6.1329 11.15 5.03916 11.11 4.04274 10.73C3.04631 10.35 2.20308 9.64 1.63628 8.72C1.06947 7.8 0.808496 6.72 0.893035 5.65C0.977573 4.57 1.40393 3.55 2.11291 2.73C2.82189 1.91 3.77446 1.34 4.8293 1.1C5.88414 0.86 6.98765 0.96 7.98297 1.38M10.6667 1.67L5.99997 6.34L4.49997 4.84" />
@@ -2526,7 +2526,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                   onMouseLeave={() => setActiveRequirement(null)}
                   className={`w-full text-left group p-3 border rounded-[10px] transition-colors ${
                     checklistItems.find(item => item.id === 'ein')?.completed
-                      ? 'border-[#aaf0c4] bg-[#edfcf2]'
+                      ? 'border-[color:var(--green-200)] bg-[var(--green-50)]'
                       : activeRequirement === 'ein' ? 'border-teal-600 bg-white' : 'border-gray-200 hover:border-teal-400 bg-white'
                   }`}
                 >
@@ -2557,7 +2557,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                   onMouseLeave={() => setActiveRequirement(null)}
                   className={`w-full text-left group p-3 border rounded-[10px] transition-colors ${
                     checklistItems.find(item => item.id === 'uei')?.completed
-                      ? 'border-[#aaf0c4] bg-[#edfcf2]'
+                      ? 'border-[color:var(--green-200)] bg-[var(--green-50)]'
                       : activeRequirement === 'uei' ? 'border-teal-600 bg-white' : 'border-gray-200 hover:border-teal-400 bg-white'
                   }`}
                 >
@@ -2598,7 +2598,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                   onMouseLeave={() => setActiveRequirement(null)}
                   className={`w-full text-left group p-3 border rounded-[10px] transition-colors ${
                     checklistItems.find(item => item.id === 'org-name')?.completed
-                      ? 'border-[#aaf0c4] bg-[#edfcf2]'
+                      ? 'border-[color:var(--green-200)] bg-[var(--green-50)]'
                       : activeRequirement === 'org-name' ? 'border-teal-600 bg-white' : 'border-gray-200 hover:border-teal-400 bg-white'
                   }`}
                 >
@@ -2629,7 +2629,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                   onMouseLeave={() => setActiveRequirement(null)}
                   className={`w-full text-left group p-3 border rounded-[10px] transition-colors ${
                     checklistItems.find(item => item.id === 'org-address')?.completed
-                      ? 'border-[#aaf0c4] bg-[#edfcf2]'
+                      ? 'border-[color:var(--green-200)] bg-[var(--green-50)]'
                       : activeRequirement === 'org-address' ? 'border-teal-600 bg-white' : 'border-gray-200 hover:border-teal-400 bg-white'
                   }`}
                 >
@@ -2660,7 +2660,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                   onMouseLeave={() => setActiveRequirement(null)}
                   className={`w-full text-left group p-3 border rounded-[10px] transition-colors ${
                     checklistItems.find(item => item.id === 'org-website')?.completed
-                      ? 'border-[#aaf0c4] bg-[#edfcf2]'
+                      ? 'border-[color:var(--green-200)] bg-[var(--green-50)]'
                       : activeRequirement === 'org-website' ? 'border-teal-600 bg-white' : 'border-gray-200 hover:border-teal-400 bg-white'
                   }`}
                 >
@@ -2692,7 +2692,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                   onMouseLeave={() => setActiveRequirement(null)}
                   className={`w-full text-left group p-3 border rounded-[10px] transition-colors ${
                     checklistItems.find(item => item.id === 'focus-areas')?.completed
-                      ? 'border-[#aaf0c4] bg-[#edfcf2]'
+                      ? 'border-[color:var(--green-200)] bg-[var(--green-50)]'
                       : activeRequirement === 'focus-areas' ? 'border-teal-600 bg-white' : 'border-gray-200 hover:border-teal-400 bg-white'
                   }`}
                 >
@@ -2737,7 +2737,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                   onMouseLeave={() => setActiveRequirement(null)}
                   className={`w-full text-left group p-3 border rounded-[10px] transition-colors ${
                     checklistItems.find(item => item.id === 'annual-budget')?.completed
-                      ? 'border-[#aaf0c4] bg-[#edfcf2]'
+                      ? 'border-[color:var(--green-200)] bg-[var(--green-50)]'
                       : activeRequirement === 'annual-budget' ? 'border-teal-600 bg-white' : 'border-gray-200 hover:border-teal-400 bg-white'
                   }`}
                 >
@@ -2768,7 +2768,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                   onMouseLeave={() => setActiveRequirement(null)}
                   className={`w-full text-left group p-3 border rounded-[10px] transition-colors ${
                     checklistItems.find(item => item.id === 'mission-statement')?.completed
-                      ? 'border-[#aaf0c4] bg-[#edfcf2]'
+                      ? 'border-[color:var(--green-200)] bg-[var(--green-50)]'
                       : activeRequirement === 'mission-statement' ? 'border-teal-600 bg-white' : 'border-gray-200 hover:border-teal-400 bg-white'
                   }`}
                 >
@@ -2799,7 +2799,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                   onMouseLeave={() => setActiveRequirement(null)}
                   className={`w-full text-left group p-3 border rounded-[10px] transition-colors ${
                     checklistItems.find(item => item.id === 'vision-statement')?.completed
-                      ? 'border-[#aaf0c4] bg-[#edfcf2]'
+                      ? 'border-[color:var(--green-200)] bg-[var(--green-50)]'
                       : activeRequirement === 'vision-statement' ? 'border-teal-600 bg-white' : 'border-gray-200 hover:border-teal-400 bg-white'
                   }`}
                 >
@@ -2842,7 +2842,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                   onMouseLeave={() => setActiveRequirement(null)}
                   className={`w-full text-left group p-3 border rounded-[10px] transition-colors ${
                     checklistItems.find(item => item.id === 'financial-readiness')?.completed
-                      ? 'border-[#aaf0c4] bg-[#edfcf2]'
+                      ? 'border-[color:var(--green-200)] bg-[var(--green-50)]'
                       : activeRequirement === 'financial-readiness' ? 'border-teal-600 bg-white' : 'border-gray-200 hover:border-teal-400 bg-white'
                   }`}
                 >
@@ -2895,7 +2895,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                   onMouseLeave={() => setActiveRequirement(null)}
                   className={`w-full text-left group p-3 border rounded-[10px] transition-colors ${
                     checklistItems.find(item => item.id === 'policies-compliance')?.completed
-                      ? 'border-[#aaf0c4] bg-[#edfcf2]'
+                      ? 'border-[color:var(--green-200)] bg-[var(--green-50)]'
                       : activeRequirement === 'policies-compliance' ? 'border-teal-600 bg-white' : 'border-gray-200 hover:border-teal-400 bg-white'
                   }`}
                 >

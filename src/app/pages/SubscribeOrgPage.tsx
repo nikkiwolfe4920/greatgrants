@@ -82,7 +82,7 @@ export function SubscribeOrgPage() {
             {bannerVisible && (
               <div
                 className="flex items-center justify-between px-6 py-3 shrink-0 border-b border-black/10"
-                style={{ backgroundColor: "#0ba5ec" }}
+                style={{ backgroundColor: "var(--blue-light-500)" }}
               >
                 <div className="flex items-center gap-3">
                   {/* White circle with info icon */}

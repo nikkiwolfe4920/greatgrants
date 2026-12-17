@@ -71,9 +71,9 @@ export function PartnerCardHeader({ app, badges, decisionBadge, expanded, onTogg
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-3 mb-2 flex-wrap">
             <h3 className="text-lg font-semibold text-gray-900">{app.programName}</h3>
-            <Badge className="bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-50">{app.roleBadge}</Badge>
+            <Badge color="blue">{app.roleBadge}</Badge>
             {decisionBadge ?? (
-              <Badge className="bg-green-50 text-green-700 border-green-200 hover:bg-green-50">Under Condition</Badge>
+              <Badge color="success">Under Condition</Badge>
             )}
             {badges}
           </div>

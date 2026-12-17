@@ -48,7 +48,7 @@ function BreadcrumbLink({
     <Comp
       data-slot="breadcrumb-link"
       className={cn(
-        "text-sm font-semibold leading-5 text-[#717680] hover:text-[#414651] transition-colors whitespace-nowrap",
+        "text-sm font-semibold leading-5 text-[color:var(--gray-500)] hover:text-[color:var(--gray-700)] transition-colors whitespace-nowrap",
         className,
       )}
       style={{ fontFamily: 'Cabin, sans-serif' }}
@@ -65,7 +65,7 @@ function BreadcrumbPage({ className, ...props }: React.ComponentProps<"span">) {
       aria-disabled="true"
       aria-current="page"
       className={cn(
-        "text-sm font-semibold leading-5 text-[#107569] whitespace-nowrap",
+        "text-sm font-semibold leading-5 text-[color:var(--brand-700)] whitespace-nowrap",
         className,
       )}
       style={{ fontFamily: 'Cabin, sans-serif' }}
@@ -87,7 +87,7 @@ function BreadcrumbSeparator({
       className={cn("flex items-center", className)}
       {...props}
     >
-      {children ?? <ChevronRight className="w-4 h-4 text-[#A4A7AE]" strokeWidth={1.33} />}
+      {children ?? <ChevronRight className="w-4 h-4 text-[color:var(--gray-400)]" strokeWidth={1.33} />}
     </li>
   );
 }
@@ -102,7 +102,7 @@ function BreadcrumbEllipsis({
       role="presentation"
       aria-hidden="true"
       className={cn(
-        "text-sm font-semibold leading-5 text-[#717680]",
+        "text-sm font-semibold leading-5 text-[color:var(--gray-500)]",
         className,
       )}
       style={{ fontFamily: 'Cabin, sans-serif' }}
@@ -123,7 +123,7 @@ function BreadcrumbHome({
       className={cn("flex items-center justify-center w-5 h-5", className)}
       {...props}
     >
-      <Home className="w-4 h-4 text-[#A4A7AE]" strokeWidth={1.67} />
+      <Home className="w-4 h-4 text-[color:var(--gray-400)]" strokeWidth={1.67} />
     </span>
   );
 }

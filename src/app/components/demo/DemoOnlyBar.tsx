@@ -56,8 +56,8 @@ export function DemoOnlyBar() {
             Back
           </a>
 
-          <div className="hidden min-w-0 items-center gap-2 text-[#475467] lg:flex">
-            <Eye size={16} strokeWidth={2} className="shrink-0 text-[#94979c]" />
+          <div className="hidden min-w-0 items-center gap-2 text-[color:var(--gray-600)] lg:flex">
+            <Eye size={16} strokeWidth={2} className="shrink-0 text-[color:var(--gray-400)]" />
             {/* flex-1 + min-w-0 are what let this actually truncate instead
                 of overflowing its cluster — a flex item's min-width
                 defaults to auto (content size), so without this
@@ -73,13 +73,13 @@ export function DemoOnlyBar() {
         <div className="flex shrink-0 items-center justify-end gap-2">
           <a
             href={LOGIN_URL}
-            className="hidden items-center rounded-[8px] px-4 py-[11px] text-[16px] leading-[19.2px] tracking-[0.5px] text-[#475467] transition-colors hover:bg-[#f9fafb] hover:text-[#101828] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-1 sm:flex"
+            className="hidden items-center rounded-[8px] px-4 py-[11px] text-[16px] leading-[19.2px] tracking-[0.5px] text-[color:var(--gray-600)] transition-colors hover:bg-[var(--gray-50)] hover:text-[color:var(--gray-900)] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-1 sm:flex"
           >
             Login
           </a>
           <a
             href={CREATE_ACCOUNT_URL}
-            className="flex shrink-0 items-center justify-center rounded-[8px] border border-[#0e9384] bg-[#107569] px-[18px] py-[10px] text-[16px] leading-6 tracking-[0.5px] text-white shadow-[0px_1px_0.5px_rgba(16,24,40,0.05)] transition-colors hover:bg-[#0e9384] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0e9384] focus-visible:ring-offset-1"
+            className="flex shrink-0 items-center justify-center rounded-[8px] border border-[color:var(--brand-600)] bg-[var(--brand-700)] px-[18px] py-[10px] text-[16px] leading-6 tracking-[0.5px] text-white shadow-[0px_1px_0.5px_rgba(16,24,40,0.05)] transition-colors hover:bg-[var(--brand-600)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1"
           >
             {/* Same CTA, shorter label below sm — the full sentence and
                 "← Back" no longer both fit on a phone-width screen. */}

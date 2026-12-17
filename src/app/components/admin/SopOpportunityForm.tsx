@@ -255,7 +255,7 @@ export function SopOpportunityForm({ mode, initial, onCancel, onPublish, onClose
             grant={toCardGrant(draft)}
             onOpen={() => {}}
             tagsExtra={
-              <Badge variant="outline" className="text-xs bg-gray-50 text-gray-700 border-gray-200">
+              <Badge color="gray" className="text-xs">
                 <BookOpen className="size-3" /> Private Opportunity
               </Badge>
             }
@@ -265,14 +265,7 @@ export function SopOpportunityForm({ mode, initial, onCancel, onPublish, onClose
           <article className="bg-white rounded-xl border border-gray-200 p-6 flex flex-col gap-5">
             <div>
               <div className="flex items-center gap-2 mb-2">
-                <Badge
-                  className={
-                    status === "Open"
-                      ? "bg-green-50 text-green-700 border-green-200"
-                      : status === "Pending"
-                      ? "bg-blue-50 text-blue-700 border-blue-200"
-                      : "bg-gray-100 text-gray-600 border-gray-200"
-                  }
+                <Badge color={status === "Open" ? "success" : status === "Pending" ? "blue" : "gray"}
                 >
                   {status}
                 </Badge>
@@ -308,7 +301,7 @@ export function SopOpportunityForm({ mode, initial, onCancel, onPublish, onClose
               <h4 className="text-sm font-semibold text-gray-900">Focus areas</h4>
               <div className="flex flex-wrap gap-1.5 mt-1.5">
                 {draft.focusAreas.map((f) => (
-                  <Badge key={f} variant="outline" className="bg-teal-50 text-teal-900 border-teal-200">
+                  <Badge color="brand" key={f}>
                     {f}
                   </Badge>
                 ))}

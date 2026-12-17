@@ -1032,7 +1032,7 @@ export function GrantSearch({ demoLocked = false, pinnedPrivate = false }: Grant
               <button
                 key={idx}
                 onClick={() => setSearchQuery(example)}
-                className="px-2.5 py-1 bg-white text-[#9810FA] rounded-md text-xs font-medium hover:bg-purple-50 border border-[#9810FA] transition-all hover:shadow-sm"
+                className="px-2.5 py-1 bg-white text-[color:var(--fg-ai)] rounded-md text-xs font-medium hover:bg-purple-50 border border-[color:var(--fg-ai)] transition-all hover:shadow-sm"
               >
                 {example.split(' ').slice(0, 3).join(' ')}...
               </button>
@@ -1116,7 +1116,7 @@ export function GrantSearch({ demoLocked = false, pinnedPrivate = false }: Grant
             <div className="flex-1 relative">
               <div className="absolute left-4 top-1/2 transform -translate-y-1/2 flex items-center gap-2">
                 <Search className={`w-5 h-5 transition-colors ${searchQuery ? 'text-teal-600' : 'text-gray-400'}`} />
-                <Sparkles className="w-4 h-4" style={{ color: '#9810FA' }} />
+                <Sparkles className="w-4 h-4" style={{ color: 'var(--fg-ai)' }} />
               </div>
               <input
                 type="text"
@@ -1390,7 +1390,7 @@ export function GrantSearch({ demoLocked = false, pinnedPrivate = false }: Grant
                   Hiding:
                 </span>
                 {dismissedCategories.map(category => (
-                  <Badge key={category} className="gap-1.5 pr-1 py-1.5 text-sm bg-red-50 text-red-700 border-red-200">
+                  <Badge color="error" key={category} className="gap-1.5 pr-1 py-1.5 text-sm">
                     <span className="font-medium">{category}</span>
                     <button
                       onClick={() => unhideCategory(category)}
@@ -1411,7 +1411,7 @@ export function GrantSearch({ demoLocked = false, pinnedPrivate = false }: Grant
                   {filteredGrants.length} <span className="text-gray-500 font-normal">grants</span>
                 </h2>
                 {searchQuery && (
-                  <Badge className="bg-teal-600 text-white gap-1.5 py-1">
+                  <Badge color="brand" className="gap-1.5 py-1">
                     <Target className="w-3 h-3" />
                     "{searchQuery}"
                   </Badge>
@@ -1668,19 +1668,13 @@ export function GrantSearch({ demoLocked = false, pinnedPrivate = false }: Grant
                     {/* Tags and Actions */}
                     <div className="flex items-center justify-between gap-2 flex-wrap">
                       <div className="flex items-center gap-2 flex-wrap">
-                        <Badge
-                          className={`text-xs ${
-                            grant.status === "Open"
-                              ? "bg-green-50 text-green-700 border-green-200"
-                              : grant.status === "Pending"
-                              ? "bg-blue-50 text-blue-700 border-blue-200"
-                              : "bg-gray-100 text-gray-600 border-gray-200"
-                          }`}
+                        <Badge color={grant.status === "Open" ? "success" : grant.status === "Pending" ? "blue" : "gray"}
+                          className="text-xs"
                         >
                           {grant.status}
                         </Badge>
                         {dismissed && (
-                          <Badge className="text-xs bg-gray-100 text-gray-600 border-gray-200">
+                          <Badge color="gray" className="text-xs">
                             <MinusCircle className="w-3 h-3 mr-1" />
                             Excluded
                           </Badge>

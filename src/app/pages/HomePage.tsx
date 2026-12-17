@@ -10,8 +10,8 @@ export function HomePage() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Quick Stats */}
-        <div className="bg-white rounded-xl p-6 border border-[#9810FA]">
-          <h3 className="text-lg font-semibold text-[#9810FA] mb-2">Active Applications</h3>
+        <div className="bg-white rounded-xl p-6 border border-[color:var(--fg-ai)]">
+          <h3 className="text-lg font-semibold text-[color:var(--fg-ai)] mb-2">Active Applications</h3>
           <p className="text-4xl font-bold text-gray-900">12</p>
         </div>
 

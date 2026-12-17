@@ -83,10 +83,10 @@ function RoleBadge({ role }: { role: Role }) {
   if (role === "both") {
     return (
       <div className="flex gap-1.5 flex-wrap">
-        <Badge className="bg-teal-600 hover:bg-teal-600 text-white gap-1">
+        <Badge color="brand" className="gap-1">
           <ShieldCheck className="size-3" /> Super Admin
         </Badge>
-        <Badge variant="outline" className="text-gray-600 border-gray-300 gap-1">
+        <Badge color="gray-modern" className="gap-1">
           <Eye className="size-3" /> Support Admin
         </Badge>
       </div>
@@ -94,13 +94,13 @@ function RoleBadge({ role }: { role: Role }) {
   }
   if (role === "super") {
     return (
-      <Badge className="bg-teal-600 hover:bg-teal-600 text-white gap-1">
+      <Badge color="brand" className="gap-1">
         <ShieldCheck className="size-3" /> Super Admin only
       </Badge>
     );
   }
   return (
-    <Badge variant="outline" className="text-gray-600 border-gray-300 gap-1">
+    <Badge color="gray-modern" className="gap-1">
       <Eye className="size-3" /> Support Admin (read-only)
     </Badge>
   );
@@ -317,7 +317,7 @@ function WFCompletionRing({ pct, label }: { pct: number; label: string }) {
       <div
         className="relative size-9 rounded-full shrink-0"
         style={{
-          background: `conic-gradient(#0d9488 ${pct * 3.6}deg, #e5e7eb 0deg)`,
+          background: `conic-gradient(var(--brand-600) ${pct * 3.6}deg, var(--gray-200) 0deg)`,
         }}
       >
         <div className="absolute inset-[3px] rounded-full bg-white flex items-center justify-center text-[8.5px] font-bold text-gray-700">
@@ -624,12 +624,8 @@ function WireframeItem({
       <div className="flex items-start justify-between gap-3 mb-1">
         <div className="flex items-center gap-2 min-w-0">
           <Badge
-            variant="outline"
-            className={
-              priority === "P0"
-                ? "text-teal-700 border-teal-300 bg-teal-50 shrink-0"
-                : "text-amber-700 border-amber-300 bg-amber-50 shrink-0"
-            }
+            color={priority === "P0" ? "brand" : "warning"}
+            className="shrink-0"
           >
             {priority}
           </Badge>
@@ -1437,10 +1433,10 @@ export function SuperAdminIAPage() {
         {/* Header */}
         <header id="overview" className="scroll-mt-8 mb-10">
           <div className="flex items-center gap-2 mb-3">
-            <Badge variant="outline" className="text-gray-500 border-gray-300">
+            <Badge color="gray-modern">
               TP-1176
             </Badge>
-            <Badge variant="outline" className="text-amber-700 border-amber-300 bg-amber-50">
+            <Badge color="warning">
               Draft — Pending Open Questions
             </Badge>
           </div>
@@ -1456,13 +1452,13 @@ export function SuperAdminIAPage() {
 
           <div className="flex flex-wrap gap-x-6 gap-y-2 mt-5 text-[12.5px]">
             <div className="flex items-center gap-1.5">
-              <Badge className="bg-teal-600 hover:bg-teal-600 text-white gap-1">
+              <Badge color="brand" className="gap-1">
                 <ShieldCheck className="size-3" /> Super Admin
               </Badge>
               <span className="text-gray-500">full access, incl. destructive actions</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <Badge variant="outline" className="text-gray-600 border-gray-300 gap-1">
+              <Badge color="gray-modern" className="gap-1">
                 <Eye className="size-3" /> Support Admin
               </Badge>
               <span className="text-gray-500">read-only, escalates to Super Admin</span>
@@ -2684,8 +2680,8 @@ export function SuperAdminIAPage() {
         {/* ── Newest Updates ── */}
         <section id="newest-updates" className="scroll-mt-8 mb-20">
           <div className="flex items-center gap-2 mb-1">
-            <Badge className="bg-teal-600 hover:bg-teal-600 text-white">Aug 26, 2026</Badge>
-            <Badge variant="outline" className="text-gray-500 border-gray-300">
+            <Badge color="gray">Aug 26, 2026</Badge>
+            <Badge color="gray-modern">
               Figma node 11994:11265
             </Badge>
           </div>

@@ -486,7 +486,7 @@ export function AccountSettingsComprehensive({ onBack, onAccountDeleted }: Accou
                       />
                       <Mail className="absolute left-2.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                       {profile.emailVerified && (
-                        <Badge className="absolute -top-2 -right-2 bg-green-100 text-green-700 border-green-200">
+                        <Badge color="success" className="absolute -top-2 -right-2">
                           <CheckCircle2 className="w-3 h-3 mr-1" />
                           Verified
                         </Badge>
@@ -753,7 +753,7 @@ export function AccountSettingsComprehensive({ onBack, onAccountDeleted }: Accou
                       <div>
                         <div className="flex items-center gap-2 mb-1">
                           <span className="text-sm font-semibold text-gray-900">Security & Account Alerts</span>
-                          <Badge className="bg-teal-600 text-white border-teal-600 text-xs font-medium">
+                          <Badge color="brand" className="text-xs font-medium">
                             Required
                           </Badge>
                         </div>

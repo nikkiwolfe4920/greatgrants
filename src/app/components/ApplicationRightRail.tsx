@@ -252,7 +252,7 @@ export function ApplicationRightRail({
     label = 'PROGRESS';
   } else {
     // Complete: Green gradient
-    bgGradient = 'linear-gradient(to left, #3ccb7f, #087443)';
+    bgGradient = 'linear-gradient(to left, var(--green-400), var(--green-700))';
     icon = (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 20 20">
         <path d="M17.6667 8.57144V9.3381C17.6656 11.1351 17.0838 12.8837 16.0078 14.323C14.9318 15.7623 13.4194 16.8152 11.6961 17.3247C9.97286 17.8342 8.13105 17.773 6.44539 17.1503C4.75974 16.5275 3.32055 15.3765 2.34247 13.869C1.36439 12.3615 0.899827 10.5782 1.01806 8.78503C1.1363 6.99191 1.83101 5.28504 2.99857 3.919C4.16613 2.55295 5.74399 1.60092 7.49683 1.20489C9.24966 0.808862 11.0836 0.990051 12.725 1.72144M17.6667 2.66667L9.33333 11.0083L6.83333 8.50833" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -300,7 +300,7 @@ export function ApplicationRightRail({
           animate={{ width: 320, opacity: 1 }}
           exit={{ width: 0, opacity: 0 }}
           transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-          className="bg-[#F9FAFB] border-l border-gray-200 overflow-hidden flex-shrink-0 relative sticky top-0 h-[calc(100vh-var(--demo-bar-h,0px))] self-start"
+          className="bg-[var(--gray-50)] border-l border-gray-200 overflow-hidden flex-shrink-0 relative sticky top-0 h-[calc(100vh-var(--demo-bar-h,0px))] self-start"
         >
           {/* Collapse Button */}
           <motion.button
@@ -311,15 +311,15 @@ export function ApplicationRightRail({
             onClick={() => setShowRightRail(false)}
             className="absolute top-6 -left-4 z-10 w-8 h-8 bg-white rounded-full border-2 border-gray-200 shadow-lg flex items-center justify-center transition-all group"
             style={{
-              borderColor: '#e5e7eb'
+              borderColor: 'var(--gray-200)'
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.borderColor = '#717BBC';
-              e.currentTarget.style.backgroundColor = '#f0f1f9';
+              e.currentTarget.style.borderColor = 'var(--gray-blue-400)';
+              e.currentTarget.style.backgroundColor = 'var(--utility-purple-50)';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = '#e5e7eb';
-              e.currentTarget.style.backgroundColor = '#ffffff';
+              e.currentTarget.style.borderColor = 'var(--gray-200)';
+              e.currentTarget.style.backgroundColor = 'var(--bg-primary)';
             }}
             title="Hide application progress"
           >
@@ -327,7 +327,7 @@ export function ApplicationRightRail({
               whileHover={{ x: -2 }}
               transition={{ duration: 0.2 }}
             >
-              <X className="w-4 h-4 text-gray-600 group-hover:text-[#717BBC]" />
+              <X className="w-4 h-4 text-gray-600 group-hover:text-[color:var(--gray-blue-400)]" />
             </motion.div>
           </motion.button>
 
@@ -366,7 +366,7 @@ export function ApplicationRightRail({
                           <span className="text-gray-600">
                             {app.sections.filter(s => s.status === 'complete').length}/{app.sections.length} sections
                           </span>
-                          <Badge className="bg-amber-50 text-amber-700 border-amber-200 text-xs">
+                          <Badge color="warning" className="text-xs">
                             {app.status}
                           </Badge>
                         </div>
@@ -396,7 +396,7 @@ export function ApplicationRightRail({
         animate={{ width: 320, opacity: 1 }}
         exit={{ width: 0, opacity: 0 }}
         transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-        className="bg-[#F9FAFB] border-l border-gray-200 overflow-hidden flex-shrink-0 relative sticky top-0 h-[calc(100vh-var(--demo-bar-h,0px))] self-start"
+        className="bg-[var(--gray-50)] border-l border-gray-200 overflow-hidden flex-shrink-0 relative sticky top-0 h-[calc(100vh-var(--demo-bar-h,0px))] self-start"
       >
         {/* Collapse Button */}
         <motion.button
@@ -407,15 +407,15 @@ export function ApplicationRightRail({
           onClick={() => setShowRightRail(false)}
           className="absolute top-6 -left-4 z-10 w-8 h-8 bg-white rounded-full border-2 border-gray-200 shadow-lg flex items-center justify-center transition-all group"
           style={{
-            borderColor: '#e5e7eb'
+            borderColor: 'var(--gray-200)'
           }}
           onMouseEnter={(e) => {
-            e.currentTarget.style.borderColor = '#717BBC';
-            e.currentTarget.style.backgroundColor = '#f0f1f9';
+            e.currentTarget.style.borderColor = 'var(--gray-blue-400)';
+            e.currentTarget.style.backgroundColor = 'var(--utility-purple-50)';
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.borderColor = '#e5e7eb';
-            e.currentTarget.style.backgroundColor = '#ffffff';
+            e.currentTarget.style.borderColor = 'var(--gray-200)';
+            e.currentTarget.style.backgroundColor = 'var(--bg-primary)';
           }}
           title="Hide application progress"
         >
@@ -423,7 +423,7 @@ export function ApplicationRightRail({
             whileHover={{ x: -2 }}
             transition={{ duration: 0.2 }}
           >
-            <X className="w-4 h-4 text-gray-600 group-hover:text-[#717BBC]" />
+            <X className="w-4 h-4 text-gray-600 group-hover:text-[color:var(--gray-blue-400)]" />
           </motion.div>
         </motion.button>
 
@@ -489,7 +489,7 @@ export function ApplicationRightRail({
                   </h3>
                 </div>
                 {comments.length > 0 && (
-                  <Badge className="bg-teal-100 text-teal-700 text-xs">
+                  <Badge color="brand" className="text-xs">
                     {comments.length}
                   </Badge>
                 )}
@@ -621,7 +621,7 @@ export function ApplicationRightRail({
                               {gap.title}
                             </h4>
                             {gap.importance === 'high' && !isCompleted && (
-                              <Badge className="bg-red-50 text-red-700 border-red-200 text-xs px-1.5 py-0">
+                              <Badge color="error" className="text-xs px-1.5 py-0">
                                 High
                               </Badge>
                             )}

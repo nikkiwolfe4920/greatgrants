@@ -37,13 +37,13 @@ function MeterRow({ label, icon: Icon, meter, noun, plural }: MeterRowProps) {
       <div className="flex items-center justify-between gap-2 mb-1.5">
         <span className="inline-flex items-center gap-1.5 min-w-0">
           <Icon className="w-3.5 h-3.5 text-[#7a5b02] shrink-0" />
-          <span className="text-xs font-semibold text-[#181d27] truncate" style={CABIN}>
+          <span className="text-xs font-semibold text-[color:var(--gray-900)] truncate" style={CABIN}>
             {label}
           </span>
         </span>
-        <span className="text-xs font-semibold text-[#4a5565] tabular-nums shrink-0" style={CABIN}>
+        <span className="text-xs font-semibold text-[color:var(--gray-600)] tabular-nums shrink-0" style={CABIN}>
           {meter.isUnlimited ? (
-            <span className="inline-flex items-center gap-1 text-[#00786f]">
+            <span className="inline-flex items-center gap-1 text-[color:var(--brand-700)]">
               <InfinityIcon className="w-3.5 h-3.5" />
               Unlimited
             </span>
@@ -52,15 +52,15 @@ function MeterRow({ label, icon: Icon, meter, noun, plural }: MeterRowProps) {
           )}
         </span>
       </div>
-      <div className="w-full h-1.5 rounded-full bg-[#fef7c3] overflow-hidden">
+      <div className="w-full h-1.5 rounded-full bg-[var(--warning-100)] overflow-hidden">
         <motion.div
-          className={`h-full rounded-full ${meter.isUnlimited ? "bg-[#00786f]" : "bg-[#ca8504]"}`}
+          className={`h-full rounded-full ${meter.isUnlimited ? "bg-[var(--brand-700)]" : "bg-[var(--warning-600)]"}`}
           initial={{ width: 0 }}
           animate={{ width: `${meter.percentUsed}%` }}
           transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
         />
       </div>
-      <p className="mt-1 text-[11px] text-[#4a5565]" style={CABIN}>
+      <p className="mt-1 text-[11px] text-[color:var(--gray-600)]" style={CABIN}>
         {meter.isUnlimited
           ? `Included with your plan — use as many ${plural} as you need.`
           : meter.remaining === 0
@@ -79,7 +79,7 @@ export function PlanCreditsCard() {
 
   return (
     <section
-      className="rounded-xl border border-[#feee95] bg-[#fffefa] overflow-hidden"
+      className="rounded-xl border border-[color:var(--warning-200)] bg-[var(--warning-25)] overflow-hidden"
       aria-labelledby="plan-heading"
     >
       <div className="px-5 pt-5 pb-4">
@@ -88,14 +88,14 @@ export function PlanCreditsCard() {
             <h2 id="plan-heading" className="text-base text-gray-900" style={LUSTRIA}>
               Plan &amp; credits
             </h2>
-            <p className="mt-0.5 text-xs text-[#4a5565]" style={CABIN}>
+            <p className="mt-0.5 text-xs text-[color:var(--gray-600)]" style={CABIN}>
               You're on the{" "}
-              <span className="font-semibold text-[#181d27]">{plan.name}</span> plan.
+              <span className="font-semibold text-[color:var(--gray-900)]">{plan.name}</span> plan.
             </p>
           </div>
           <button
             onClick={() => navigate("/settings")}
-            className="text-xs font-semibold text-[#00786f] hover:underline shrink-0 inline-flex items-center gap-0.5"
+            className="text-xs font-semibold text-[color:var(--brand-700)] hover:underline shrink-0 inline-flex items-center gap-0.5"
             style={CABIN}
           >
             Manage Plan
@@ -105,24 +105,24 @@ export function PlanCreditsCard() {
 
         {/* Headline: the two numbers the nav module shows, at full size */}
         <div className="grid grid-cols-2 gap-3 mb-4">
-          <div className="rounded-lg bg-white border border-[#feee95] px-3 py-2.5">
-            <span className="block text-2xl font-semibold text-[#181d27] tabular-nums leading-none" style={CABIN}>
+          <div className="rounded-lg bg-white border border-[color:var(--warning-200)] px-3 py-2.5">
+            <span className="block text-2xl font-semibold text-[color:var(--gray-900)] tabular-nums leading-none" style={CABIN}>
               {applications.used}
             </span>
-            <span className="block mt-1 text-[11px] text-[#4a5565] leading-snug" style={CABIN}>
+            <span className="block mt-1 text-[11px] text-[color:var(--gray-600)] leading-snug" style={CABIN}>
               Applications generated
             </span>
           </div>
-          <div className="rounded-lg bg-white border border-[#feee95] px-3 py-2.5">
+          <div className="rounded-lg bg-white border border-[color:var(--warning-200)] px-3 py-2.5">
             <span
               className={`block text-2xl font-semibold tabular-nums leading-none ${
-                outOfApplications ? "text-[#ca8504]" : "text-[#181d27]"
+                outOfApplications ? "text-[color:var(--warning-700)]" : "text-[color:var(--gray-900)]"
               }`}
               style={CABIN}
             >
               {applications.isUnlimited ? "∞" : applications.remaining}
             </span>
-            <span className="block mt-1 text-[11px] text-[#4a5565] leading-snug" style={CABIN}>
+            <span className="block mt-1 text-[11px] text-[color:var(--gray-600)] leading-snug" style={CABIN}>
               Credits remaining
             </span>
           </div>
@@ -154,22 +154,22 @@ export function PlanCreditsCard() {
       </div>
 
       {/* Footer — renewal, plus the upgrade path when the allowance is spent */}
-      <div className="border-t border-[#feee95] px-5 py-3">
+      <div className="border-t border-[color:var(--warning-200)] px-5 py-3">
         {outOfApplications && nextPlan ? (
           <div>
-            <p className="text-xs text-[#4a5565] leading-relaxed mb-2.5" style={CABIN}>
-              <span className="font-semibold text-[#181d27]">Ready for the next one?</span>{" "}
+            <p className="text-xs text-[color:var(--gray-600)] leading-relaxed mb-2.5" style={CABIN}>
+              <span className="font-semibold text-[color:var(--gray-900)]">Ready for the next one?</span>{" "}
               {nextPlan.tagline}
             </p>
             <div className="flex items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-1 text-[11px] text-[#4a5565]" style={CABIN}>
+              <span className="inline-flex items-center gap-1 text-[11px] text-[color:var(--gray-600)]" style={CABIN}>
                 <Clock className="w-3 h-3 shrink-0" />
                 Resets {resetDate}
               </span>
               <Button
                 size="sm"
                 onClick={() => navigate("/settings")}
-                className="bg-[#ca8504] hover:bg-[#a86e03] text-white font-semibold shrink-0"
+                className="bg-[var(--warning-700)] hover:bg-[var(--warning-800)] text-white font-semibold shrink-0"
                 style={CABIN}
               >
                 Upgrade plan
@@ -178,13 +178,13 @@ export function PlanCreditsCard() {
           </div>
         ) : (
           <div className="flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-1 text-xs text-[#4a5565]" style={CABIN}>
+            <span className="inline-flex items-center gap-1 text-xs text-[color:var(--gray-600)]" style={CABIN}>
               <Clock className="w-3 h-3 shrink-0" />
               Resets {resetDate}
             </span>
             <button
               onClick={() => navigate("/settings")}
-              className="text-xs font-semibold text-[#00786f] hover:underline shrink-0"
+              className="text-xs font-semibold text-[color:var(--brand-700)] hover:underline shrink-0"
               style={CABIN}
             >
               Manage Plan

@@ -140,24 +140,24 @@ export function TierModuleConceptRows({
     return (
       <div className="mb-2.5 last:mb-0">
         <div className="flex items-center gap-1.5 mb-1">
-          <Icon className="w-3.5 h-3.5 text-[#101828] shrink-0" />
-          <span className="text-[12px] font-semibold text-[#101828] leading-4 flex-1 truncate" style={CABIN}>
+          <Icon className="w-3.5 h-3.5 text-[color:var(--gray-900)] shrink-0" />
+          <span className="text-[12px] font-semibold text-[color:var(--gray-900)] leading-4 flex-1 truncate" style={CABIN}>
             {label}
           </span>
           {isUnlimited ? (
-            <InfinityIcon className="w-3.5 h-3.5 text-[#00786f] shrink-0" aria-label="Unlimited" />
+            <InfinityIcon className="w-3.5 h-3.5 text-[color:var(--brand-700)] shrink-0" aria-label="Unlimited" />
           ) : (
-            <span className="text-[11px] font-semibold text-[#4a5565] shrink-0" style={CABIN}>
+            <span className="text-[11px] font-semibold text-[color:var(--gray-600)] shrink-0" style={CABIN}>
               {used}/{limit}
             </span>
           )}
         </div>
         {!isUnlimited && (
-          <div className="w-full h-1.5 rounded-full bg-[#fef7c3] mb-1">
-            <div className="h-1.5 rounded-full bg-[#ca8504] transition-all" style={{ width: `${pct}%` }} />
+          <div className="w-full h-1.5 rounded-full bg-[var(--warning-100)] mb-1">
+            <div className="h-1.5 rounded-full bg-[var(--warning-600)] transition-all" style={{ width: `${pct}%` }} />
           </div>
         )}
-        <p className="text-[11.5px] text-[#4a5565] leading-[15px]" style={CABIN}>
+        <p className="text-[11.5px] text-[color:var(--gray-600)] leading-[15px]" style={CABIN}>
           {caption}
         </p>
       </div>
@@ -166,11 +166,11 @@ export function TierModuleConceptRows({
 
   return (
     <div className="w-full">
-      <div className="bg-[#fffefa] rounded-lg p-3 w-full border border-[#feee95]/60">
+      <div className="bg-[var(--warning-25)] rounded-lg p-3 w-full border border-[color:var(--warning-200)]/60">
         <div className="flex items-center justify-between mb-2.5">
           <span
             className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide ${
-              isUnlimited ? "bg-[#e6f7f5] text-[#00786f]" : "bg-gray-100 text-gray-600"
+              isUnlimited ? "bg-[var(--brand-50)] text-[color:var(--brand-700)]" : "bg-gray-100 text-gray-600"
             }`}
             style={CABIN}
           >
@@ -186,7 +186,7 @@ export function TierModuleConceptRows({
           limit={application.limit}
           caption={applicationLine(application, isUnlimited)}
         />
-        <div className="border-t border-[#feee95] my-2.5" />
+        <div className="border-t border-[color:var(--warning-200)] my-2.5" />
         <Row
           icon={ClipboardCheck}
           label="Eligibility Assessments"
@@ -194,7 +194,7 @@ export function TierModuleConceptRows({
           limit={eligibility.limit}
           caption={eligibilityLine(eligibility, isUnlimited)}
         />
-        <div className="border-t border-[#feee95] my-2.5" />
+        <div className="border-t border-[color:var(--warning-200)] my-2.5" />
         <Row
           icon={MessageSquare}
           label="Coaching Passes"
@@ -203,18 +203,18 @@ export function TierModuleConceptRows({
           caption={coachingLine(coaching, isUnlimited)}
         />
 
-        <div className="border-t border-[#feee95] mt-2.5 pt-2.5">
+        <div className="border-t border-[color:var(--warning-200)] mt-2.5 pt-2.5">
           {isUnlimited ? (
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1">
-                <Clock className="w-3 h-3 text-[#4a5565] shrink-0" />
-                <span className="text-[12px] text-[#4a5565] leading-4" style={CABIN}>
+                <Clock className="w-3 h-3 text-[color:var(--gray-600)] shrink-0" />
+                <span className="text-[12px] text-[color:var(--gray-600)] leading-4" style={CABIN}>
                   Renews {resetDate}
                 </span>
               </div>
               <button
                 onClick={onManagePlan}
-                className="text-[12px] font-semibold text-[#00786f] leading-4 hover:underline shrink-0"
+                className="text-[12px] font-semibold text-[color:var(--brand-700)] leading-4 hover:underline shrink-0"
                 style={CABIN}
               >
                 Manage Plan
@@ -224,15 +224,15 @@ export function TierModuleConceptRows({
             <>
               <button
                 onClick={onUpgrade}
-                className="w-full flex items-center justify-center gap-1.5 bg-[#00786f] hover:bg-[#00655e] text-white text-[13px] font-semibold rounded-md py-2 transition-colors"
+                className="w-full flex items-center justify-center gap-1.5 bg-[var(--brand-700)] hover:bg-[var(--brand-800)] text-white text-[13px] font-semibold rounded-md py-2 transition-colors"
                 style={CABIN}
               >
                 Upgrade to Unlimited
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </button>
               <div className="flex items-center justify-center gap-1 mt-2">
-                <Clock className="w-3 h-3 text-[#4a5565] shrink-0" />
-                <span className="text-[11px] text-[#4a5565] leading-4" style={CABIN}>
+                <Clock className="w-3 h-3 text-[color:var(--gray-600)] shrink-0" />
+                <span className="text-[11px] text-[color:var(--gray-600)] leading-4" style={CABIN}>
                   Resets {resetDate}
                 </span>
               </div>
@@ -276,12 +276,12 @@ export function TierModuleConceptHero({
     remaining: number;
   }) => (
     <div className="flex-1 bg-white/70 rounded-md px-2 py-1.5 flex items-center gap-1.5 min-w-0">
-      <Icon className="w-3.5 h-3.5 text-[#4a5565] shrink-0" />
+      <Icon className="w-3.5 h-3.5 text-[color:var(--gray-600)] shrink-0" />
       <div className="min-w-0">
-        <p className="text-[10.5px] text-[#4a5565] leading-[13px] truncate" style={CABIN}>
+        <p className="text-[10.5px] text-[color:var(--gray-600)] leading-[13px] truncate" style={CABIN}>
           {label}
         </p>
-        <p className="text-[12px] font-bold text-[#101828] leading-4" style={CABIN}>
+        <p className="text-[12px] font-bold text-[color:var(--gray-900)] leading-4" style={CABIN}>
           {isUnlimited ? <InfinityIcon className="w-3 h-3 inline" /> : `${remaining} left`}
         </p>
       </div>
@@ -290,12 +290,12 @@ export function TierModuleConceptHero({
 
   return (
     <div className="w-full">
-      <div className="bg-[#fffefa] rounded-lg overflow-hidden w-full border border-[#feee95]/60">
+      <div className="bg-[var(--warning-25)] rounded-lg overflow-hidden w-full border border-[color:var(--warning-200)]/60">
         <div className="p-3 pb-2.5">
           <div className="flex items-center justify-between mb-2">
             <span
               className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide ${
-                isUnlimited ? "bg-[#e6f7f5] text-[#00786f]" : "bg-gray-100 text-gray-600"
+                isUnlimited ? "bg-[var(--brand-50)] text-[color:var(--brand-700)]" : "bg-gray-100 text-gray-600"
               }`}
               style={CABIN}
             >
@@ -303,7 +303,7 @@ export function TierModuleConceptHero({
               {isUnlimited ? "Unlimited Plan" : "Free Plan"}
             </span>
             {application.status === "used" ? (
-              <CheckCircle2 className="w-4 h-4 text-[#00786f]" />
+              <CheckCircle2 className="w-4 h-4 text-[color:var(--brand-700)]" />
             ) : (
               <Circle className="w-4 h-4 text-gray-300" />
             )}
@@ -312,17 +312,17 @@ export function TierModuleConceptHero({
           {/* Hero metric — Applications */}
           <div className="flex items-baseline gap-1.5 mb-0.5">
             {isUnlimited ? (
-              <InfinityIcon className="w-6 h-6 text-[#101828]" />
+              <InfinityIcon className="w-6 h-6 text-[color:var(--gray-900)]" />
             ) : (
-              <span className="text-[26px] font-extrabold text-[#101828] leading-none" style={CABIN}>
+              <span className="text-[26px] font-extrabold text-[color:var(--gray-900)] leading-none" style={CABIN}>
                 {appRemaining}
               </span>
             )}
-            <span className="text-[12px] font-semibold text-[#4a5565] leading-4" style={CABIN}>
+            <span className="text-[12px] font-semibold text-[color:var(--gray-600)] leading-4" style={CABIN}>
               {isUnlimited ? "Unlimited Applications" : `of ${application.limit} Applications left`}
             </span>
           </div>
-          <p className="text-[11.5px] text-[#4a5565] leading-[15px] mb-2.5" style={CABIN}>
+          <p className="text-[11.5px] text-[color:var(--gray-600)] leading-[15px] mb-2.5" style={CABIN}>
             {applicationLine(application, isUnlimited)}
           </p>
 
@@ -331,25 +331,25 @@ export function TierModuleConceptHero({
             <Chip icon={MessageSquare} label="Coaching" remaining={coachRemaining} />
           </div>
           {!isUnlimited && (eligRemaining === 0 || coachRemaining === 0) && (
-            <p className="text-[11px] text-[#4a5565] leading-4 mt-1.5" style={CABIN}>
+            <p className="text-[11px] text-[color:var(--gray-600)] leading-4 mt-1.5" style={CABIN}>
               {eligRemaining === 0 ? eligibilityLine(eligibility) : coachingLine(coaching)}
             </p>
           )}
         </div>
 
         {isUnlimited ? (
-          <div className="px-3 py-2 bg-[#e6f7f5] border-t border-[#c7ede9] flex items-center justify-between">
-            <span className="text-[11.5px] font-medium text-[#00786f]" style={CABIN}>
+          <div className="px-3 py-2 bg-[var(--brand-50)] border-t border-[#c7ede9] flex items-center justify-between">
+            <span className="text-[11.5px] font-medium text-[color:var(--brand-700)]" style={CABIN}>
               Renews {resetDate}
             </span>
-            <button onClick={onManagePlan} className="text-[12px] font-semibold text-[#00786f] hover:underline" style={CABIN}>
+            <button onClick={onManagePlan} className="text-[12px] font-semibold text-[color:var(--brand-700)] hover:underline" style={CABIN}>
               Manage Plan
             </button>
           </div>
         ) : (
           <button
             onClick={onUpgrade}
-            className="w-full flex items-center justify-center gap-1.5 bg-gradient-to-r from-[#00786f] to-[#00a396] text-white text-[13px] font-semibold py-2.5 transition-opacity hover:opacity-95"
+            className="w-full flex items-center justify-center gap-1.5 bg-gradient-to-r from-[var(--brand-700)] to-[#00a396] text-white text-[13px] font-semibold py-2.5 transition-opacity hover:opacity-95"
             style={CABIN}
           >
             <Sparkles className="w-3.5 h-3.5" />
@@ -395,20 +395,20 @@ export function TierModuleConceptBlocks({
     const pct = isUnlimited ? 100 : Math.min((used / Math.max(limit, 1)) * 100, 100);
     return (
       <div className="flex items-center gap-2 py-1.5">
-        <Icon className="w-3.5 h-3.5 text-[#4a5565] shrink-0" />
-        <span className="text-[11.5px] font-medium text-[#101828] leading-4 w-[92px] shrink-0 truncate" style={CABIN}>
+        <Icon className="w-3.5 h-3.5 text-[color:var(--gray-600)] shrink-0" />
+        <span className="text-[11.5px] font-medium text-[color:var(--gray-900)] leading-4 w-[92px] shrink-0 truncate" style={CABIN}>
           {label}
         </span>
         {isUnlimited ? (
-          <span className="flex-1 flex items-center gap-1 text-[11px] font-semibold text-[#00786f]" style={CABIN}>
+          <span className="flex-1 flex items-center gap-1 text-[11px] font-semibold text-[color:var(--brand-700)]" style={CABIN}>
             <InfinityIcon className="w-3 h-3" /> Unlimited
           </span>
         ) : (
           <>
             <div className="flex-1 h-1.5 rounded-full bg-gray-200">
-              <div className="h-1.5 rounded-full bg-[#00786f]" style={{ width: `${pct}%` }} />
+              <div className="h-1.5 rounded-full bg-[var(--brand-700)]" style={{ width: `${pct}%` }} />
             </div>
-            <span className="text-[11px] font-semibold text-[#4a5565] w-9 text-right shrink-0" style={CABIN}>
+            <span className="text-[11px] font-semibold text-[color:var(--gray-600)] w-9 text-right shrink-0" style={CABIN}>
               {Math.max(limit - used, 0)} left
             </span>
           </>
@@ -456,7 +456,7 @@ export function TierModuleConceptBlocks({
         {!isUnlimited && (
           <button
             onClick={onManagePlan}
-            className="mt-2 text-[11px] font-semibold text-[#00786f] hover:underline"
+            className="mt-2 text-[11px] font-semibold text-[color:var(--brand-700)] hover:underline"
             style={CABIN}
           >
             Manage Plan
@@ -465,17 +465,17 @@ export function TierModuleConceptBlocks({
       </div>
 
       {isUnlimited ? (
-        <div className="flex items-center gap-1.5 bg-[#e6f7f5] border border-[#c7ede9] rounded-lg px-3 py-2">
-          <Crown className="w-3.5 h-3.5 text-[#00786f] shrink-0" />
-          <span className="text-[11.5px] font-medium text-[#00786f]" style={CABIN}>
+        <div className="flex items-center gap-1.5 bg-[var(--brand-50)] border border-[#c7ede9] rounded-lg px-3 py-2">
+          <Crown className="w-3.5 h-3.5 text-[color:var(--brand-700)] shrink-0" />
+          <span className="text-[11.5px] font-medium text-[color:var(--brand-700)]" style={CABIN}>
             You're on Unlimited — enjoy the full toolkit.
           </span>
-          <button onClick={onManagePlan} className="ml-auto text-[11px] font-semibold text-[#00786f] hover:underline shrink-0" style={CABIN}>
+          <button onClick={onManagePlan} className="ml-auto text-[11px] font-semibold text-[color:var(--brand-700)] hover:underline shrink-0" style={CABIN}>
             Manage
           </button>
         </div>
       ) : (
-        <div className="rounded-lg p-3 w-full bg-gradient-to-br from-[#00786f] to-[#00554e] text-white">
+        <div className="rounded-lg p-3 w-full bg-gradient-to-br from-[var(--brand-700)] to-[var(--brand-800)] text-white">
           <p className="text-[12.5px] font-bold mb-1.5" style={CABIN}>
             Go Unlimited
           </p>
@@ -489,7 +489,7 @@ export function TierModuleConceptBlocks({
           </ul>
           <button
             onClick={onUpgrade}
-            className="w-full bg-white text-[#00786f] text-[12.5px] font-bold rounded-md py-2 hover:bg-teal-50 transition-colors"
+            className="w-full bg-white text-[color:var(--brand-700)] text-[12.5px] font-bold rounded-md py-2 hover:bg-teal-50 transition-colors"
             style={CABIN}
           >
             Upgrade Now

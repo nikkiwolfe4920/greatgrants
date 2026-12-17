@@ -37,27 +37,27 @@ export function ExpressInterestSuccess({
 }) {
   return (
     <div className="flex w-full flex-col gap-4">
-      <div className="flex w-full flex-col items-center gap-4 rounded-xl border border-[#e9eaeb] bg-white px-7 py-12 text-center">
-        <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-[#dcfae6]">
-          <Check className="size-7 text-[#079455]" strokeWidth={2.5} />
+      <div className="flex w-full flex-col items-center gap-4 rounded-xl border border-[color:var(--gray-200)] bg-white px-7 py-12 text-center">
+        <div className="flex size-14 shrink-0 items-center justify-center rounded-full bg-[var(--success-100)]">
+          <Check className="size-7 text-[color:var(--success-600)]" strokeWidth={2.5} />
         </div>
         <h1
-          className="max-w-[520px] text-[28px] leading-9 text-[#181d27]"
+          className="max-w-[520px] text-[28px] leading-9 text-[color:var(--gray-900)]"
           style={{ fontFamily: "Lustria, serif" }}
         >
           You're on their list
         </h1>
         <p
-          className="max-w-[520px] text-base leading-6 text-[#414651]"
+          className="max-w-[520px] text-base leading-6 text-[color:var(--gray-700)]"
           style={{ fontFamily: "Cabin, sans-serif" }}
         >
           {bodyText}
         </p>
-        <div className="flex w-full flex-col gap-1 rounded-lg bg-[#f9fafb] px-4 py-3.5 text-left">
-          <p className="text-xs text-[#535862]" style={{ fontFamily: "Cabin, sans-serif" }}>
+        <div className="flex w-full flex-col gap-1 rounded-lg bg-[var(--gray-50)] px-4 py-3.5 text-left">
+          <p className="text-xs text-[color:var(--gray-600)]" style={{ fontFamily: "Cabin, sans-serif" }}>
             {summaryLabel}
           </p>
-          <p className="text-sm font-semibold text-[#181d27]" style={{ fontFamily: "Cabin, sans-serif" }}>
+          <p className="text-sm font-semibold text-[color:var(--gray-900)]" style={{ fontFamily: "Cabin, sans-serif" }}>
             {summaryLine}
           </p>
         </div>
@@ -65,7 +65,7 @@ export function ExpressInterestSuccess({
           <Button
             asChild
             variant="outline"
-            className="h-11 border-[#d5d7da] font-semibold text-[#414651] shadow-xs hover:bg-[#fafafa]"
+            className="h-11 border-[color:var(--gray-300)] font-semibold text-[color:var(--gray-700)] shadow-xs hover:bg-[var(--gray-50)]"
             style={{ fontFamily: "Cabin, sans-serif" }}
           >
             <Link to={cta.to}>{cta.label}</Link>
@@ -74,7 +74,7 @@ export function ExpressInterestSuccess({
       </div>
 
       {upsell && (
-        <div className="flex w-full flex-col items-center gap-5 rounded-xl border border-[#b2e9d6] bg-[#f0fdfa] px-7 py-8 text-center">
+        <div className="flex w-full flex-col items-center gap-5 rounded-xl border border-[#b2e9d6] bg-[var(--brand-50)] px-7 py-8 text-center">
           <div className="flex flex-col items-center gap-1.5">
             <h2
               className="max-w-[460px] text-xl leading-7 text-[#0d3a33]"
@@ -89,8 +89,8 @@ export function ExpressInterestSuccess({
           <ul className="flex w-full max-w-[420px] flex-col gap-2.5 self-center text-left">
             {upsell.benefits.map((benefit) => (
               <li key={benefit} className="flex items-start gap-2.5">
-                <Check className="mt-0.5 size-4 shrink-0 text-[#0e9384]" strokeWidth={2.5} />
-                <span className="text-sm leading-5 text-[#1a473f]" style={{ fontFamily: "Cabin, sans-serif" }}>
+                <Check className="mt-0.5 size-4 shrink-0 text-[color:var(--brand-600)]" strokeWidth={2.5} />
+                <span className="text-sm leading-5 text-[color:var(--brand-900)]" style={{ fontFamily: "Cabin, sans-serif" }}>
                   {benefit}
                 </span>
               </li>
@@ -99,7 +99,7 @@ export function ExpressInterestSuccess({
           <div className="flex w-full flex-col items-center gap-3">
             <Button
               asChild
-              className="h-11 w-full max-w-[320px] bg-[#0e9384] font-semibold text-white shadow-xs hover:bg-[#107569]"
+              className="h-11 w-full max-w-[320px] bg-[var(--brand-600)] font-semibold text-white shadow-xs hover:bg-[var(--brand-700)]"
               style={{ fontFamily: "Cabin, sans-serif" }}
             >
               <Link to={upsell.primaryCta.to}>

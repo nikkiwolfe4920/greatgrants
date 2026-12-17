@@ -341,7 +341,7 @@ export function MyGrantReadiness() {
                       cx="80"
                       cy="80"
                       r="70"
-                      stroke="#E5E7EB"
+                      stroke="var(--gray-200)"
                       strokeWidth="12"
                       fill="none"
                     />

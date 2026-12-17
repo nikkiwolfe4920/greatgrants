@@ -1,3 +1,6 @@
+> **Update (16 December 2026):** this is a historical log. `src/theme/`, `src/components/ui-system/` and
+> `src/components/features/GrantCard/` mentioned below were retired because nothing imported them.
+
 # Fixes Applied
 
 ## Issue: PostCSS Error with `@theme inline` Block

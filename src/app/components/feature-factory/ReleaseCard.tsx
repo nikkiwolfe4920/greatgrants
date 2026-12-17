@@ -48,7 +48,7 @@ function CardHeader({ cycle }: { cycle: Cycle }) {
         {badge.label}
       </span>
       {cycle.post?.isTemplate && (
-        <span className="inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium bg-[#fffaeb] text-[#b54708] border-[#fedf89]">
+        <span className="inline-flex items-center rounded-md border px-2 py-0.5 text-xs font-medium bg-[var(--warning-50)] text-[color:var(--warning-700)] border-[color:var(--warning-200)]">
           Template content
         </span>
       )}

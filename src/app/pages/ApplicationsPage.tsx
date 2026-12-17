@@ -350,19 +350,19 @@ export function ApplicationsPage({
     switch (status) {
       case "complete":
         return (
-          <Badge className="bg-teal-50 text-teal-700 border-teal-200 hover:bg-teal-50">
+          <Badge color="brand">
             In Progress
           </Badge>
         );
       case "in-progress":
         return (
-          <Badge className="bg-teal-50 text-teal-700 border-teal-200 hover:bg-teal-50">
+          <Badge color="brand">
             In Progress
           </Badge>
         );
       case "not-started":
         return (
-          <Badge className="bg-orange-50 text-orange-700 border-orange-200 hover:bg-orange-50">
+          <Badge color="orange">
             Not Started
           </Badge>
         );
@@ -438,7 +438,7 @@ export function ApplicationsPage({
             >
               Active
               {activeApplications.length > 0 && (
-                <Badge className="ml-2 bg-teal-600 text-white">
+                <Badge color="brand" className="ml-2">
                   {activeApplications.length}
                 </Badge>
               )}
@@ -453,7 +453,7 @@ export function ApplicationsPage({
             >
               Submitted
               {submittedApplications.length > 0 && (
-                <Badge className="ml-2 bg-gray-600 text-white">
+                <Badge color="gray" className="ml-2">
                   {submittedApplications.length}
                 </Badge>
               )}
@@ -469,7 +469,7 @@ export function ApplicationsPage({
               <Archive className="w-4 h-4 inline mr-1.5" />
               Archive
               {archivedApplications.length > 0 && (
-                <Badge className="ml-2 bg-gray-600 text-white">
+                <Badge color="gray" className="ml-2">
                   {archivedApplications.length}
                 </Badge>
               )}
@@ -517,12 +517,12 @@ export function ApplicationsPage({
                       Faith-Based Community Development Grants
                     </h2>
                     {pendingAppReady ? (
-                      <Badge className="bg-green-50 text-green-700 border-green-200 hover:bg-green-50 animate-pulse">
+                      <Badge color="success" className="animate-pulse">
                         <Zap className="w-3 h-3 mr-1" />
                         Ready!
                       </Badge>
                     ) : (
-                      <Badge className="bg-purple-50 text-purple-700 border-purple-200 hover:bg-purple-50">
+                      <Badge color="purple">
                         <Loader2 className="w-3 h-3 mr-1 animate-spin" />
                         Generating
                       </Badge>
@@ -646,7 +646,7 @@ export function ApplicationsPage({
                       <div className="flex-1">
                         <div className="flex items-center gap-3 mb-1">
                           <h3 className="font-medium text-gray-900">{section.name}</h3>
-                          <Badge className="bg-gray-100 text-gray-500 border-gray-200">
+                          <Badge color="gray">
                             Pending
                           </Badge>
                         </div>
@@ -738,7 +738,7 @@ export function ApplicationsPage({
                           {app.title}
                         </h2>
                         {app.applicationStatus === "submitted" && (
-                          <Badge className="bg-green-50 text-green-700 border-green-200 hover:bg-green-50">
+                          <Badge color="success">
                             Submitted
                           </Badge>
                         )}
@@ -955,7 +955,7 @@ export function ApplicationsPage({
                                 <div className="flex items-center gap-3 mb-1 flex-wrap">
                                   <h3 className="font-medium text-gray-900">{section.name}</h3>
                                   {section.aiEnhanced && (
-                                    <Badge className="bg-gradient-to-r from-purple-50 to-indigo-50 text-purple-700 border-purple-300 hover:bg-purple-50">
+                                    <Badge color="purple">
                                       <Sparkles className="w-3.5 h-3.5 mr-1" />
                                       {demoLocked ? "AI Draft" : "AI Enhanced"}
                                     </Badge>

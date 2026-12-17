@@ -171,9 +171,9 @@ export function CopyPage() {
 
         <div className="flex items-center gap-2 flex-wrap">
           {appliedFilters.map(filter => (
-            <Badge
+            <Badge color="gray"
               key={filter.id}
-              className="gap-1.5 pr-1 py-1.5 text-sm bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100"
+              className="gap-1.5 pr-1 py-1.5 text-sm"
             >
               <span className="font-medium">{filter.label}</span>
               <button

@@ -34,9 +34,9 @@ export function PartnershipMouAcceptedPage() {
           detailsId={detailsId}
           badges={
             mou.sentOn ? (
-              <Badge className="bg-amber-50 text-amber-700 border-amber-200 hover:bg-amber-50">Sent for final approval</Badge>
+              <Badge color="warning">Sent for final approval</Badge>
             ) : (
-              <Badge className="bg-amber-100 text-amber-800 border-amber-300 font-semibold hover:bg-amber-100">
+              <Badge color="warning" className="font-semibold">
                 <AlertCircle aria-hidden="true" />
                 Signature Needed
               </Badge>

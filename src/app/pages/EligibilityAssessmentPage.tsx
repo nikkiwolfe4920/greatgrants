@@ -242,7 +242,7 @@ function CheckYourEligibilityCard({
             ) : outcome === "nogo" ? (
               <XCircle className="size-6 text-red-600" />
             ) : (
-              <ShieldCheck className="size-6 text-[#9810fa]" />
+              <ShieldCheck className="size-6 text-[color:var(--fg-ai)]" />
             )}
           </div>
           <div>
@@ -294,14 +294,14 @@ function CheckYourEligibilityCard({
               className={`gap-2 ${
                 isChecked
                   ? "border-gray-300 bg-white text-gray-900 hover:bg-gray-50"
-                  : "bg-[#9810fa] text-white hover:bg-[#8710e0]"
+                  : "bg-[var(--bg-ai-solid)] text-white hover:bg-[var(--bg-ai-solid-hover)]"
               } ${startLocked ? "cursor-not-allowed" : ""}`}
             >
               <Sparkles className="size-4" />
               {assessmentCtaLabel(hasStarted, isChecked)}
             </Button>
             {outcome === "nogo" && (
-              <Button onClick={onDownloadReport} className="gap-2 bg-[#009689] text-white hover:bg-teal-700">
+              <Button onClick={onDownloadReport} className="gap-2 bg-[var(--brand-600)] text-white hover:bg-teal-700">
                 <Download className="size-4" />
                 Download Report
               </Button>
@@ -744,7 +744,7 @@ export function EligibilityAssessmentPage({
                       {GRANT_TITLE}
                     </h2>
                     <div className="flex items-center gap-3 mt-0.5">
-                      <Badge className="text-[10px] px-1.5 py-0 h-4 bg-green-50 text-green-700 border-green-200">
+                      <Badge color="success" className="text-[10px] px-1.5 py-0 h-4">
                         Applications Open
                       </Badge>
                       <span className="text-[11px] text-gray-500 flex items-center gap-1">
@@ -846,7 +846,7 @@ export function EligibilityAssessmentPage({
               </p>
 
               <div className="flex items-center gap-4 flex-wrap mt-4">
-                <Badge className="text-sm px-3 py-1 bg-green-50 text-green-700 border-green-200 font-medium">
+                <Badge color="success" className="text-sm px-3 py-1 font-medium">
                   Applications Open
                 </Badge>
                 <div className="flex items-center gap-1.5 text-sm text-gray-600">
@@ -983,7 +983,7 @@ export function EligibilityAssessmentPage({
                               demoLocked ? "cursor-not-allowed" : "hover:border-gray-300 hover:bg-gray-50 cursor-pointer"
                             }`}
                           >
-                            <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: "#fef2f2" }}>
+                            <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: "var(--error-50)" }}>
                               <FileText className="w-5 h-5 text-red-500" />
                             </div>
                             <div className="flex-1 min-w-0">
@@ -1015,7 +1015,7 @@ export function EligibilityAssessmentPage({
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-gray-500" style={{ fontFamily: "Cabin, sans-serif" }}>Status</span>
-                    <Badge className="text-xs px-2 py-0.5 bg-green-50 text-green-700 border-green-200">Open</Badge>
+                    <Badge color="success" className="text-xs px-2 py-0.5">Open</Badge>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-sm text-gray-500" style={{ fontFamily: "Cabin, sans-serif" }}>Opening Date</span>

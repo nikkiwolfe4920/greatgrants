@@ -270,7 +270,7 @@ function ScreenImage({
       type="button"
       onClick={onExpand}
       aria-label={`Enlarge screenshot: ${alt}`}
-      className={`group/frame relative block w-full cursor-zoom-in overflow-hidden bg-[#f9fafb] transition-transform duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0e9384] focus-visible:ring-offset-2 ${corners}`}
+      className={`group/frame relative block w-full cursor-zoom-in overflow-hidden bg-[#f9fafb] transition-transform duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-2 ${corners}`}
     >
       {image}
       <span
@@ -321,7 +321,7 @@ function TourStopCard({
               Stop {stop.order} of {DEMO_STOPS.length}
             </p>
             {visited && (
-              <span className="inline-flex items-center gap-1 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[#0e9384]">
+              <span className="inline-flex items-center gap-1 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[color:var(--brand-600)]">
                 <CircleCheck size={12} strokeWidth={2.5} />
                 Seen
               </span>
@@ -341,7 +341,7 @@ function TourStopCard({
         <ul className="space-y-2.5">
           {stop.whatToLookFor.map((tip) => (
             <li key={tip} className="flex items-start gap-3">
-              <Check size={16} strokeWidth={2.5} className="mt-1 shrink-0 text-[#0e9384]" />
+              <Check size={16} strokeWidth={2.5} className="mt-1 shrink-0 text-[color:var(--brand-600)]" />
               <span className={BODY_MD}>{tip}</span>
             </li>
           ))}
@@ -350,7 +350,7 @@ function TourStopCard({
 
       {/* The doubt a skeptic holds at exactly this point in the arc, answered
           here rather than deferred to an FAQ. */}
-      <div className="mt-6 border-l-2 border-[#0e9384] pl-4">
+      <div className="mt-6 border-l-2 border-[color:var(--brand-600)] pl-4">
         <p className="text-[16px] leading-[24px] font-semibold text-[#101828]">
           “{stop.objection}”
         </p>
@@ -391,10 +391,10 @@ function TourJumpStrip({
           <button
             key={stop.id}
             onClick={() => onOpen(stop)}
-            className="group inline-flex items-center gap-2 rounded-[8px] border border-[#d0d5dd] bg-white px-3 py-2 text-[14px] leading-[20px] font-normal tracking-[0.5px] text-[#475467] shadow-[0px_1px_1px_rgba(16,24,40,0.05)] transition-colors hover:border-[#0e9384] hover:text-[#101828] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0e9384] focus-visible:ring-offset-2"
+            className="group inline-flex items-center gap-2 rounded-[8px] border border-[#d0d5dd] bg-white px-3 py-2 text-[14px] leading-[20px] font-normal tracking-[0.5px] text-[#475467] shadow-[0px_1px_1px_rgba(16,24,40,0.05)] transition-colors hover:border-[color:var(--brand-600)] hover:text-[#101828] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-2"
           >
             {seen ? (
-              <CircleCheck size={14} strokeWidth={2.5} className="text-[#0e9384]" />
+              <CircleCheck size={14} strokeWidth={2.5} className="text-[color:var(--brand-600)]" />
             ) : (
               <Icon size={14} strokeWidth={2} className="text-[#94979c]" />
             )}
@@ -454,7 +454,7 @@ export function MarketingPage() {
           <button
             onClick={() => navigate("/marketing")}
             aria-label="Great Grants home"
-            className="min-w-0 shrink rounded-[8px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0e9384]"
+            className="min-w-0 shrink rounded-[8px] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)]"
           >
             <Logo />
           </button>
@@ -526,7 +526,7 @@ export function MarketingPage() {
                     key={label}
                     className="flex items-center gap-2 text-[14px] leading-[20px] font-normal tracking-[0.5px] text-[#475467]"
                   >
-                    <Icon size={15} strokeWidth={2} className="text-[#0e9384]" />
+                    <Icon size={15} strokeWidth={2} className="text-[color:var(--brand-600)]" />
                     {label}
                   </li>
                 ))}
@@ -630,7 +630,7 @@ export function MarketingPage() {
           <div className="mt-16 space-y-16 sm:space-y-20">
             {DEMO_PHASES.map((phase, phaseIndex) => (
               <div key={phase.id}>
-                <div className="mb-10 border-l-2 border-[#0e9384] pl-5">
+                <div className="mb-10 border-l-2 border-[color:var(--brand-600)] pl-5">
                   <p className={EYEBROW}>
                     Phase {phaseIndex + 1} — {phase.label}
                   </p>

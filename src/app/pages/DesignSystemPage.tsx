@@ -1057,27 +1057,33 @@ export function DesignSystemPage() {
                   Semantic Status
                 </p>
                 <div className="flex flex-wrap gap-2 items-center">
-                  <Badge className="bg-teal-50 text-teal-700 border border-teal-200 hover:bg-teal-100">
-                    Brand
-                  </Badge>
-                  <Badge className="bg-green-50 text-green-700 border border-green-200 hover:bg-green-100">
-                    Success
-                  </Badge>
-                  <Badge className="bg-red-50 text-red-700 border border-red-200 hover:bg-red-100">
-                    Error
-                  </Badge>
-                  <Badge className="bg-orange-50 text-orange-700 border border-orange-200 hover:bg-orange-100">
-                    Warning
-                  </Badge>
-                  <Badge className="bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100">
-                    Info
-                  </Badge>
-                  <Badge className="bg-gray-100 text-gray-700 border border-gray-200 hover:bg-gray-200">
-                    Neutral
-                  </Badge>
-                  <Badge className="bg-purple-50 text-purple-700 border border-purple-200 hover:bg-purple-100">
-                    Purple
-                  </Badge>
+                  <Badge color="brand">Brand</Badge>
+                  <Badge color="success">Success</Badge>
+                  <Badge color="error">Error</Badge>
+                  <Badge color="warning">Warning</Badge>
+                  <Badge color="blue">Info</Badge>
+                  <Badge color="gray">Neutral</Badge>
+                  <Badge color="purple">Purple</Badge>
+                </div>
+              </div>
+              <div>
+                <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-3">
+                  All colors (color prop, from the Figma Badge set)
+                </p>
+                <div className="flex flex-wrap gap-2 items-center">
+                  <Badge color="gray">Gray</Badge>
+                  <Badge color="brand">Brand</Badge>
+                  <Badge color="error">Error</Badge>
+                  <Badge color="warning">Warning</Badge>
+                  <Badge color="success">Success</Badge>
+                  <Badge color="blue-light">Blue light</Badge>
+                  <Badge color="blue">Blue</Badge>
+                  <Badge color="indigo">Indigo</Badge>
+                  <Badge color="purple">Purple</Badge>
+                  <Badge color="pink">Pink</Badge>
+                  <Badge color="orange">Orange</Badge>
+                  <Badge color="gray-blue">Gray blue</Badge>
+                  <Badge color="gray-modern">Gray modern</Badge>
                 </div>
               </div>
               <div>
@@ -1087,7 +1093,7 @@ export function DesignSystemPage() {
                 <div className="flex flex-wrap gap-2 items-center">
                   <Badge className="bg-teal-600 text-white border-0">Filled</Badge>
                   <Badge variant="outline" className="border-teal-400 text-teal-700">Outline</Badge>
-                  <Badge className="bg-teal-50 text-teal-700 border border-teal-200 rounded-full px-3">Pill</Badge>
+                  <Badge color="brand" className="rounded-full px-3">Pill</Badge>
                 </div>
               </div>
             </div>
@@ -1096,14 +1102,18 @@ export function DesignSystemPage() {
           <CodeSnippet
             code={`import { Badge } from "@/app/components/ui/badge";
 
-// Semantic badges (utility color tokens)
-<Badge className="bg-teal-50 text-teal-700 border border-teal-200">Brand</Badge>
-<Badge className="bg-green-50 text-green-700 border border-green-200">Success</Badge>
-<Badge className="bg-red-50 text-red-700 border border-red-200">Error</Badge>
-<Badge className="bg-orange-50 text-orange-700 border border-orange-200">Warning</Badge>
-<Badge className="bg-gray-100 text-gray-700 border border-gray-200">Neutral</Badge>
+// color prop: light fill, 700 text, 200 border from the --utility-* tokens
+<Badge color="brand">Brand</Badge>
+<Badge color="success">Success</Badge>
+<Badge color="error">Error</Badge>
+<Badge color="warning">Warning</Badge>
+<Badge color="gray">Neutral</Badge>
 
-// Filled
+// All colors: gray, brand, error, warning, success, blue-light, blue,
+// indigo, purple, pink, orange, gray-blue, gray-modern (Badge modern: white fill)
+<Badge color="indigo">Indigo</Badge>
+
+// Filled (not in the Figma Badge set yet)
 <Badge className="bg-teal-600 text-white border-0">Active</Badge>
 
 // Outline
@@ -1273,10 +1283,10 @@ import { Textarea } from "@/app/components/ui/textarea";
                     environmental initiatives.
                   </p>
                   <div className="flex gap-2 mt-4">
-                    <Badge className="bg-green-50 text-green-700 border border-green-200 text-xs">
+                    <Badge color="success" className="text-xs">
                       92% Match
                     </Badge>
-                    <Badge className="bg-gray-100 text-gray-600 border border-gray-200 text-xs">
+                    <Badge color="gray" className="text-xs">
                       Due Jun 30
                     </Badge>
                   </div>
@@ -2096,8 +2106,8 @@ import {
 
               {/* User profile */}
               <div className="px-3 pb-4 pt-3 border-t border-gray-200 flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-[#E9EAEB] flex items-center justify-center shrink-0">
-                  <span className="text-[#181D27] text-xs font-semibold">OR</span>
+                <div className="w-8 h-8 rounded-full bg-[var(--gray-200)] flex items-center justify-center shrink-0">
+                  <span className="text-[color:var(--gray-900)] text-xs font-semibold">OR</span>
                 </div>
                 <div className="flex-1 min-w-0 text-left">
                   <div className="text-sm font-medium text-gray-900 truncate">Olivia Rhye</div>
@@ -2136,7 +2146,7 @@ export function AppLayout() {
               <li><strong className="text-gray-900">Typography</strong> — Cabin, 14px; font-weight 600 when active, 400 otherwise.</li>
               <li><strong className="text-gray-900">Counts &amp; badges</strong> — pill counters use <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">bg-gray-100 text-gray-600 text-xs font-semibold rounded-full px-2 py-0.5</code>. Never color count badges by status inside the nav.</li>
               <li><strong className="text-gray-900">Collapsible groups</strong> — nested lists (e.g. All Applications → application → section) toggle with <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">ChevronRight</code> / <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">ChevronDown</code> and indent <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">ml-3</code>, then <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">ml-5</code> per depth level.</li>
-              <li><strong className="text-gray-900">Org switcher</strong> — lives behind the user profile row (avatar <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">w-8 h-8 rounded-full bg-[#E9EAEB]</code>) as a <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">DropdownMenu</code>, not a separate nav item.</li>
+              <li><strong className="text-gray-900">Org switcher</strong> — lives behind the user profile row (avatar <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">w-8 h-8 rounded-full bg-[var(--gray-200)]</code>) as a <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">DropdownMenu</code>, not a separate nav item.</li>
             </ul>
           </div>
         </section>
@@ -2213,10 +2223,10 @@ import {
             <h3 className="text-sm font-semibold text-gray-900 mb-3">Standards</h3>
             <ul className="space-y-2.5 text-sm text-gray-600 leading-relaxed">
               <li><strong className="text-gray-900">Placement</strong> — always directly above the page's H1, with <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">mb-6</code> spacing. Never nested inside a card or tab panel.</li>
-              <li><strong className="text-gray-900">First crumb</strong> — always <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">&lt;BreadcrumbHome /&gt;</code> (Home icon, <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">text-[#A4A7AE]</code>) linking to <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">/</code>. No text label on the home crumb.</li>
-              <li><strong className="text-gray-900">Separator</strong> — default <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">ChevronRight</code>, <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">text-[#A4A7AE]</code>, stroke width 1.33. Don't override unless truncating with an ellipsis.</li>
-              <li><strong className="text-gray-900">Linked crumbs</strong> — <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">text-[#717680]</code>, hover <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">text-[#414651]</code>, Cabin semibold 14px/20px.</li>
-              <li><strong className="text-gray-900">Current page</strong> — <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">BreadcrumbPage</code>, not a link: <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">text-[#107569]</code> (brand dark teal), <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">aria-current="page"</code>.</li>
+              <li><strong className="text-gray-900">First crumb</strong> — always <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">&lt;BreadcrumbHome /&gt;</code> (Home icon, <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">text-[color:var(--gray-400)]</code>) linking to <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">/</code>. No text label on the home crumb.</li>
+              <li><strong className="text-gray-900">Separator</strong> — default <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">ChevronRight</code>, <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">text-[color:var(--gray-400)]</code>, stroke width 1.33. Don't override unless truncating with an ellipsis.</li>
+              <li><strong className="text-gray-900">Linked crumbs</strong> — <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">text-[color:var(--gray-500)]</code>, hover <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">text-[color:var(--gray-700)]</code>, Cabin semibold 14px/20px.</li>
+              <li><strong className="text-gray-900">Current page</strong> — <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">BreadcrumbPage</code>, not a link: <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">text-[color:var(--brand-700)]</code> (brand dark teal), <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">aria-current="page"</code>.</li>
               <li><strong className="text-gray-900">Routing</strong> — use <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">BreadcrumbLink asChild</code> wrapping a react-router <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">Link</code> for SPA navigation, not a raw <code className="font-mono text-xs bg-gray-100 px-1 py-0.5 rounded">&lt;a href&gt;</code>.</li>
             </ul>
           </div>
@@ -2453,8 +2463,8 @@ import {
                 </div>
                 <div className="flex items-center justify-between">
                   <div className="flex gap-1.5">
-                    <Badge className="text-xs bg-green-50 text-green-700 border-green-200">Open</Badge>
-                    <Badge className="text-xs bg-teal-50 text-teal-700 border-teal-200">Community Development</Badge>
+                    <Badge color="success" className="text-xs">Open</Badge>
+                    <Badge color="brand" className="text-xs">Community Development</Badge>
                   </div>
                   <Button variant="outline" size="sm" className="gap-1.5 border-gray-200 hover:border-teal-200 hover:bg-teal-50">
                     <Bookmark className="w-3.5 h-3.5" />
@@ -2507,11 +2517,11 @@ import {
                 </div>
               </div>
               <div className="flex flex-wrap gap-2">
-                <Badge className="gap-1.5 pr-1 py-1.5 text-sm bg-gray-50 text-gray-700 border-gray-200">
+                <Badge color="gray" className="gap-1.5 pr-1 py-1.5 text-sm">
                   Category: Community Development
                   <X className="w-3 h-3" />
                 </Badge>
-                <Badge className="gap-1.5 pr-1 py-1.5 text-sm bg-gray-50 text-gray-700 border-gray-200">
+                <Badge color="gray" className="gap-1.5 pr-1 py-1.5 text-sm">
                   Status: Open
                   <X className="w-3 h-3" />
                 </Badge>
@@ -2556,7 +2566,7 @@ import {
 </div>
 
 // Filter pill — always flat gray, regardless of the filter's category
-<Badge className="gap-1.5 pr-1 py-1.5 text-sm bg-gray-50 text-gray-700 border-gray-200">
+<Badge color="gray" className="gap-1.5 pr-1 py-1.5 text-sm">
   Category: Community Development
   <button className="hover:bg-black/10 rounded-full p-0.5"><X className="w-3 h-3" /></button>
 </Badge>`}

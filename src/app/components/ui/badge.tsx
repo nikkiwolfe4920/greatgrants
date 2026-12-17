@@ -25,22 +25,55 @@ const badgeVariants = cva(
   },
 );
 
+/**
+ * Colour options from the Figma "Badge (consolidated)" set (Type = Badge color):
+ * light fill (-50), 700 text and 200 border, from the --utility-* tokens.
+ * When `color` is set it replaces `variant`; when it is not set nothing changes.
+ */
+const badgeColors = {
+  gray: "bg-[var(--utility-gray-50)] text-[var(--utility-gray-700)] border-[var(--utility-gray-200)]",
+  brand: "bg-[var(--utility-brand-50)] text-[var(--utility-brand-700)] border-[var(--utility-brand-200)]",
+  error: "bg-[var(--utility-error-50)] text-[var(--utility-error-700)] border-[var(--utility-error-200)]",
+  warning: "bg-[var(--utility-warning-50)] text-[var(--utility-warning-700)] border-[var(--utility-warning-200)]",
+  success: "bg-[var(--utility-success-50)] text-[var(--utility-success-700)] border-[var(--utility-success-200)]",
+  "blue-light": "bg-[var(--utility-blue-light-50)] text-[var(--utility-blue-light-700)] border-[var(--utility-blue-light-200)]",
+  blue: "bg-[var(--utility-blue-50)] text-[var(--utility-blue-700)] border-[var(--utility-blue-200)]",
+  indigo: "bg-[var(--utility-indigo-50)] text-[var(--utility-indigo-700)] border-[var(--utility-indigo-200)]",
+  purple: "bg-[var(--utility-purple-50)] text-[var(--utility-purple-700)] border-[var(--utility-purple-200)]",
+  pink: "bg-[var(--utility-pink-50)] text-[var(--utility-pink-700)] border-[var(--utility-pink-200)]",
+  orange: "bg-[var(--utility-orange-50)] text-[var(--utility-orange-700)] border-[var(--utility-orange-200)]",
+  "gray-blue": "bg-[var(--utility-gray-blue-50)] text-[var(--utility-gray-blue-700)] border-[var(--utility-gray-blue-200)]",
+  // Figma Type = Badge modern, Color = Gray: white fill, 1px --border-primary border, gray-700 text.
+  "gray-modern": "bg-white text-[var(--utility-gray-700)] border-[var(--border-primary)]",
+} as const;
+
+type BadgeColor = keyof typeof badgeColors;
+
 function Badge({
   className,
   variant,
+  color,
   asChild = false,
   ...props
-}: React.ComponentProps<"span"> &
-  VariantProps<typeof badgeVariants> & { asChild?: boolean }) {
+}: Omit<React.ComponentProps<"span">, "color"> &
+  VariantProps<typeof badgeVariants> & {
+    asChild?: boolean;
+    color?: BadgeColor;
+  }) {
   const Comp = asChild ? Slot : "span";
 
   return (
     <Comp
       data-slot="badge"
-      className={cn(badgeVariants({ variant }), className)}
+      className={cn(
+        badgeVariants({ variant: color ? null : variant }),
+        color && badgeColors[color],
+        className,
+      )}
       {...props}
     />
   );
 }
 
-export { Badge, badgeVariants };
+export { Badge, badgeVariants, badgeColors };
+export type { BadgeColor };
