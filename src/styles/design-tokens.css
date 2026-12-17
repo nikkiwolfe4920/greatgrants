@@ -37,6 +37,17 @@
   --brand-900: #134e48;
   --brand-950: #0a2926;
 
+  /* AI purple (Figma _Primitives: Colors/AI purple) */
+  --ai-purple-100: #ecdff4;
+  --ai-purple-200: #e4c4fb;
+  --ai-purple-300: #ce96f9;
+  --ai-purple-400: #b452fa;
+  --ai-purple-500: #9810fa;
+  --ai-purple-600: #8006d8;
+  --ai-purple-700: #6a06b4;
+  --ai-purple-800: #54088e;
+  --ai-purple-900: #440a70;
+
   /* ========================================
      COLORS - Semantic Colors
      ======================================== */
@@ -226,6 +237,10 @@
   --fg-secondary: var(--gray-700);
   --fg-brand-primary: var(--brand-600);
   --fg-disabled: #a4a7ae;
+  --fg-ai: var(--ai-purple-500);
+  --bg-ai-solid: var(--ai-purple-500);
+  --bg-ai-solid-hover: var(--ai-purple-600);
+  --border-ai: #6938ef; /* Figma border-ai = utility-purple-600 */
 
   /* ========================================
      COMPONENT COLOR UTILITIES

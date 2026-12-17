@@ -242,7 +242,7 @@ function CheckYourEligibilityCard({
             ) : outcome === "nogo" ? (
               <XCircle className="size-6 text-red-600" />
             ) : (
-              <ShieldCheck className="size-6 text-[#9810fa]" />
+              <ShieldCheck className="size-6 text-[color:var(--fg-ai)]" />
             )}
           </div>
           <div>
@@ -294,7 +294,7 @@ function CheckYourEligibilityCard({
               className={`gap-2 ${
                 isChecked
                   ? "border-gray-300 bg-white text-gray-900 hover:bg-gray-50"
-                  : "bg-[#9810fa] text-white hover:bg-[#8710e0]"
+                  : "bg-[var(--bg-ai-solid)] text-white hover:bg-[var(--bg-ai-solid-hover)]"
               } ${startLocked ? "cursor-not-allowed" : ""}`}
             >
               <Sparkles className="size-4" />

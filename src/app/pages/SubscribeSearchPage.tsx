@@ -154,7 +154,7 @@ function UpgradeModal({ onClose }: { onClose: () => void }) {
         {/* Cards */}
         <div className="grid grid-cols-2 gap-5 px-6 py-6">
           {/* Unlimited Search & Discovery */}
-          <div className="flex flex-col rounded-xl border-2 border-[#8200db] bg-white p-6 shadow-sm">
+          <div className="flex flex-col rounded-xl border-2 border-[color:var(--ai-purple-600)] bg-white p-6 shadow-sm">
             <div className="text-center mb-5">
               <h3
                 className="text-2xl font-normal text-gray-900 mb-3 leading-tight"

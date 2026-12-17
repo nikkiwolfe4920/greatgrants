@@ -1032,7 +1032,7 @@ export function GrantSearch({ demoLocked = false, pinnedPrivate = false }: Grant
               <button
                 key={idx}
                 onClick={() => setSearchQuery(example)}
-                className="px-2.5 py-1 bg-white text-[#9810FA] rounded-md text-xs font-medium hover:bg-purple-50 border border-[#9810FA] transition-all hover:shadow-sm"
+                className="px-2.5 py-1 bg-white text-[color:var(--fg-ai)] rounded-md text-xs font-medium hover:bg-purple-50 border border-[color:var(--fg-ai)] transition-all hover:shadow-sm"
               >
                 {example.split(' ').slice(0, 3).join(' ')}...
               </button>
@@ -1116,7 +1116,7 @@ export function GrantSearch({ demoLocked = false, pinnedPrivate = false }: Grant
             <div className="flex-1 relative">
               <div className="absolute left-4 top-1/2 transform -translate-y-1/2 flex items-center gap-2">
                 <Search className={`w-5 h-5 transition-colors ${searchQuery ? 'text-teal-600' : 'text-gray-400'}`} />
-                <Sparkles className="w-4 h-4" style={{ color: '#9810FA' }} />
+                <Sparkles className="w-4 h-4" style={{ color: 'var(--fg-ai)' }} />
               </div>
               <input
                 type="text"

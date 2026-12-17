@@ -94,7 +94,7 @@ export function CreateProgramFromDocumentModal({
           <DialogTitle className="flex items-center gap-2 flex-wrap text-lg text-gray-900">
             <Upload className="w-5 h-5 text-blue-600" />
             Create Program from Document
-            <span className="px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wide bg-[#f3e8ff] text-[#8200db]">
+            <span className="px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wide bg-[#f3e8ff] text-[color:var(--ai-purple-600)]">
               Fast Track
             </span>
           </DialogTitle>

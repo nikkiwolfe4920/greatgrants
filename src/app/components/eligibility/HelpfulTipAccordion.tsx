@@ -22,7 +22,7 @@ export function HelpfulTipAccordion({ children }: HelpfulTipAccordionProps) {
         className="w-full flex items-center justify-between gap-2 px-4 py-3"
       >
         <span className="inline-flex items-center gap-2 text-sm font-semibold text-gray-900" style={{ fontFamily: "Cabin, sans-serif" }}>
-          <Sparkles className="size-4 text-[#9810fa]" />
+          <Sparkles className="size-4 text-[color:var(--fg-ai)]" />
           Helpful Tip
         </span>
         {open ? <ChevronUp className="size-4 text-gray-500" /> : <ChevronDown className="size-4 text-gray-500" />}
