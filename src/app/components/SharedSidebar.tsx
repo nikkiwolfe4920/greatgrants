@@ -632,8 +632,8 @@ export function SharedSidebar() {
         <div className="px-3 pb-3 shrink-0">
           <div className="bg-[var(--warning-25)] rounded-lg p-3 w-full">
             <div className="flex items-center gap-1.5 mb-2">
-              <FileText className="w-3.5 h-3.5 text-[#101828] shrink-0" />
-              <span className="text-[12px] font-semibold text-[#101828] leading-4 truncate" style={{ fontFamily: 'Cabin, sans-serif' }}>
+              <FileText className="w-3.5 h-3.5 text-[color:var(--gray-900)] shrink-0" />
+              <span className="text-[12px] font-semibold text-[color:var(--gray-900)] leading-4 truncate" style={{ fontFamily: 'Cabin, sans-serif' }}>
                 {applicationCredits.used} Application{applicationCredits.used === 1 ? '' : 's'} Generated
               </span>
             </div>
@@ -647,8 +647,8 @@ export function SharedSidebar() {
             </p>
             <div className="border-t border-[#feee95] pt-2 flex items-center justify-between">
               <div className="flex items-center gap-1">
-                <Clock className="w-3 h-3 text-[#4a5565] shrink-0" />
-                <span className="text-[12px] text-[#4a5565] leading-4" style={{ fontFamily: 'Cabin, sans-serif' }}>
+                <Clock className="w-3 h-3 text-[color:var(--gray-600)] shrink-0" />
+                <span className="text-[12px] text-[color:var(--gray-600)] leading-4" style={{ fontFamily: 'Cabin, sans-serif' }}>
                   Resets {resetDate}
                 </span>
               </div>

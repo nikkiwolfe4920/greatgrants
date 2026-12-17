@@ -43,7 +43,7 @@ export function CreateProgramDialog({ open, onOpenChange, onContinue }: CreatePr
         </div>
 
         <div className="flex flex-col gap-3 p-6">
-          <Button onClick={onContinue} className="w-full bg-[var(--brand-600)] hover:bg-[#0c7d70] text-white">
+          <Button onClick={onContinue} className="w-full bg-[var(--brand-600)] hover:bg-[var(--brand-700)] text-white">
             Continue to My Programs
           </Button>
           <Button variant="ghost" onClick={() => onOpenChange(false)} className="w-full text-gray-500">

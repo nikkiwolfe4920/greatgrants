@@ -104,7 +104,7 @@ export function DemoBanner() {
           </span>
 
           <div className="min-w-0">
-            <p className="truncate text-[14px] leading-[20px] font-semibold text-[#101828]">
+            <p className="truncate text-[14px] leading-[20px] font-semibold text-[color:var(--gray-900)]">
               {stop ? (
                 <>
                   Stop {stop.order} of {totalStops} — {stop.title}
@@ -166,7 +166,7 @@ export function DemoBanner() {
             <button
               onClick={() => openStopPath(rejoinStop.path)}
               title={`Rejoin at ${rejoinStop.title}`}
-              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[color:var(--gray-300)] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[#101828] transition-colors hover:bg-[var(--gray-50)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1"
+              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[color:var(--gray-300)] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[color:var(--gray-900)] transition-colors hover:bg-[var(--gray-50)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1"
             >
               Rejoin the tour
               <ArrowRight size={14} strokeWidth={2} />
@@ -174,7 +174,7 @@ export function DemoBanner() {
           ) : next ? (
             <button
               onClick={() => openStopPath(next.path)}
-              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[color:var(--gray-300)] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[#101828] transition-colors hover:bg-[var(--gray-50)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1"
+              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[color:var(--gray-300)] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[color:var(--gray-900)] transition-colors hover:bg-[var(--gray-50)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1"
             >
               Next: {next.navLabel}
               <ArrowRight size={14} strokeWidth={2} />
@@ -182,7 +182,7 @@ export function DemoBanner() {
           ) : (
             <button
               onClick={() => navigate("/marketing")}
-              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[color:var(--gray-300)] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[#101828] transition-colors hover:bg-[var(--gray-50)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1"
+              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[color:var(--gray-300)] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[color:var(--gray-900)] transition-colors hover:bg-[var(--gray-50)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1"
             >
               Back to the tour
               <ArrowRight size={14} strokeWidth={2} />

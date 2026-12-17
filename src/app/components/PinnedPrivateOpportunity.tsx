@@ -130,7 +130,7 @@ export function PinnedPrivateOpportunity() {
               <div className="min-w-0 flex-1">
                 <h3 className="truncate text-lg font-semibold leading-[24.75px] text-gray-900">{PINNED.title}</h3>
                 <Collapsible open={!stuck}>
-                  <p className="pt-2 text-sm leading-[22.75px] text-[#4a5565] line-clamp-2">{PINNED.description}</p>
+                  <p className="pt-2 text-sm leading-[22.75px] text-[color:var(--gray-600)] line-clamp-2">{PINNED.description}</p>
                 </Collapsible>
               </div>
 

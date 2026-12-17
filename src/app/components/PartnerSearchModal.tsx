@@ -183,7 +183,7 @@ export function PartnerSearchModal({ open, onOpenChange, defaultNeedId = partner
                 <Button
                   type="button"
                   variant="outline"
-                  className="h-9 gap-2 rounded-md border-[color:var(--gray-300)] bg-white px-[13px] font-semibold text-[#364153]"
+                  className="h-9 gap-2 rounded-md border-[color:var(--gray-300)] bg-white px-[13px] font-semibold text-[color:var(--gray-700)]"
                 >
                   <Plus className="size-4" />
                   Add Filters

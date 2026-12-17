@@ -131,7 +131,7 @@ export function LockedTourDock() {
                   <StepIcon size={18} strokeWidth={1.75} className="text-white" />
                 </div>
                 <div className="min-w-0">
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.5px] text-[#cdf0e8]">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.5px] text-[color:var(--brand-100)]">
                     Step {currentStep.stepNumber} of {currentStep.totalSteps}
                   </span>
                   <h3 className="mt-0.5 text-[16px] leading-[20px] text-white" style={LUSTRIA}>
@@ -140,13 +140,13 @@ export function LockedTourDock() {
                 </div>
               </div>
 
-              <p className="mt-3 text-[13px] leading-[19px] text-[#e3f6f1]">
+              <p className="mt-3 text-[13px] leading-[19px] text-[color:var(--success-50)]">
                 {currentStep.description}
               </p>
 
               <button
                 onClick={() => setExpanded(false)}
-                className="mt-3.5 flex w-full items-center justify-center gap-1 rounded-lg py-1.5 text-[12px] font-semibold text-[#cdf0e8] transition-colors hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
+                className="mt-3.5 flex w-full items-center justify-center gap-1 rounded-lg py-1.5 text-[12px] font-semibold text-[color:var(--brand-100)] transition-colors hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
               >
                 Collapse
                 <ChevronDown size={14} strokeWidth={2.5} />
@@ -177,7 +177,7 @@ export function LockedTourDock() {
               <StepIcon size={16} strokeWidth={1.75} className="text-white" />
             </div>
             <div className="flex min-w-0 flex-col items-start leading-tight">
-              <span className="text-[10px] font-semibold uppercase tracking-[0.5px] text-[#cdf0e8]">
+              <span className="text-[10px] font-semibold uppercase tracking-[0.5px] text-[color:var(--brand-100)]">
                 Step {currentStep.stepNumber} of {currentStep.totalSteps}
               </span>
               <span className="max-w-[180px] truncate text-[14px] leading-[18px] text-white" style={LUSTRIA}>
@@ -187,7 +187,7 @@ export function LockedTourDock() {
             <motion.span
               animate={{ rotate: expanded ? 180 : 0 }}
               transition={{ duration: 0.2 }}
-              className="ml-0.5 flex shrink-0 items-center text-[#cdf0e8]"
+              className="ml-0.5 flex shrink-0 items-center text-[color:var(--brand-100)]"
             >
               <ChevronUp size={14} strokeWidth={2.5} />
             </motion.span>

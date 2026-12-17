@@ -41,7 +41,7 @@ function MeterRow({ label, icon: Icon, meter, noun, plural }: MeterRowProps) {
             {label}
           </span>
         </span>
-        <span className="text-xs font-semibold text-[#4a5565] tabular-nums shrink-0" style={CABIN}>
+        <span className="text-xs font-semibold text-[color:var(--gray-600)] tabular-nums shrink-0" style={CABIN}>
           {meter.isUnlimited ? (
             <span className="inline-flex items-center gap-1 text-[color:var(--brand-700)]">
               <InfinityIcon className="w-3.5 h-3.5" />
@@ -60,7 +60,7 @@ function MeterRow({ label, icon: Icon, meter, noun, plural }: MeterRowProps) {
           transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
         />
       </div>
-      <p className="mt-1 text-[11px] text-[#4a5565]" style={CABIN}>
+      <p className="mt-1 text-[11px] text-[color:var(--gray-600)]" style={CABIN}>
         {meter.isUnlimited
           ? `Included with your plan — use as many ${plural} as you need.`
           : meter.remaining === 0
@@ -88,7 +88,7 @@ export function PlanCreditsCard() {
             <h2 id="plan-heading" className="text-base text-gray-900" style={LUSTRIA}>
               Plan &amp; credits
             </h2>
-            <p className="mt-0.5 text-xs text-[#4a5565]" style={CABIN}>
+            <p className="mt-0.5 text-xs text-[color:var(--gray-600)]" style={CABIN}>
               You're on the{" "}
               <span className="font-semibold text-[color:var(--gray-900)]">{plan.name}</span> plan.
             </p>
@@ -109,7 +109,7 @@ export function PlanCreditsCard() {
             <span className="block text-2xl font-semibold text-[color:var(--gray-900)] tabular-nums leading-none" style={CABIN}>
               {applications.used}
             </span>
-            <span className="block mt-1 text-[11px] text-[#4a5565] leading-snug" style={CABIN}>
+            <span className="block mt-1 text-[11px] text-[color:var(--gray-600)] leading-snug" style={CABIN}>
               Applications generated
             </span>
           </div>
@@ -122,7 +122,7 @@ export function PlanCreditsCard() {
             >
               {applications.isUnlimited ? "∞" : applications.remaining}
             </span>
-            <span className="block mt-1 text-[11px] text-[#4a5565] leading-snug" style={CABIN}>
+            <span className="block mt-1 text-[11px] text-[color:var(--gray-600)] leading-snug" style={CABIN}>
               Credits remaining
             </span>
           </div>
@@ -157,12 +157,12 @@ export function PlanCreditsCard() {
       <div className="border-t border-[#feee95] px-5 py-3">
         {outOfApplications && nextPlan ? (
           <div>
-            <p className="text-xs text-[#4a5565] leading-relaxed mb-2.5" style={CABIN}>
+            <p className="text-xs text-[color:var(--gray-600)] leading-relaxed mb-2.5" style={CABIN}>
               <span className="font-semibold text-[color:var(--gray-900)]">Ready for the next one?</span>{" "}
               {nextPlan.tagline}
             </p>
             <div className="flex items-center justify-between gap-3">
-              <span className="inline-flex items-center gap-1 text-[11px] text-[#4a5565]" style={CABIN}>
+              <span className="inline-flex items-center gap-1 text-[11px] text-[color:var(--gray-600)]" style={CABIN}>
                 <Clock className="w-3 h-3 shrink-0" />
                 Resets {resetDate}
               </span>
@@ -178,7 +178,7 @@ export function PlanCreditsCard() {
           </div>
         ) : (
           <div className="flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-1 text-xs text-[#4a5565]" style={CABIN}>
+            <span className="inline-flex items-center gap-1 text-xs text-[color:var(--gray-600)]" style={CABIN}>
               <Clock className="w-3 h-3 shrink-0" />
               Resets {resetDate}
             </span>
