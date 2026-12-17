@@ -370,7 +370,7 @@ export function AllApplications() {
                               <FolderOpen className="w-4 h-4 text-teal-600" />
                               <span className="text-gray-700">Add Programs</span>
                               {selectedPrograms[app.id]?.length > 0 && (
-                                <Badge className="ml-1 bg-teal-600 hover:bg-teal-700 text-white">
+                                <Badge color="brand" className="ml-1">
                                   {selectedPrograms[app.id].length}
                                 </Badge>
                               )}

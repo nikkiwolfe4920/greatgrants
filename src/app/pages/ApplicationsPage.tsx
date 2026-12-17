@@ -438,7 +438,7 @@ export function ApplicationsPage({
             >
               Active
               {activeApplications.length > 0 && (
-                <Badge className="ml-2 bg-teal-600 text-white">
+                <Badge color="brand" className="ml-2">
                   {activeApplications.length}
                 </Badge>
               )}
@@ -453,7 +453,7 @@ export function ApplicationsPage({
             >
               Submitted
               {submittedApplications.length > 0 && (
-                <Badge className="ml-2 bg-gray-600 text-white">
+                <Badge color="gray" className="ml-2">
                   {submittedApplications.length}
                 </Badge>
               )}
@@ -469,7 +469,7 @@ export function ApplicationsPage({
               <Archive className="w-4 h-4 inline mr-1.5" />
               Archive
               {archivedApplications.length > 0 && (
-                <Badge className="ml-2 bg-gray-600 text-white">
+                <Badge color="gray" className="ml-2">
                   {archivedApplications.length}
                 </Badge>
               )}
