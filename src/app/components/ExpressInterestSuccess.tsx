@@ -53,7 +53,7 @@ export function ExpressInterestSuccess({
         >
           {bodyText}
         </p>
-        <div className="flex w-full flex-col gap-1 rounded-lg bg-[#f9fafb] px-4 py-3.5 text-left">
+        <div className="flex w-full flex-col gap-1 rounded-lg bg-[var(--gray-50)] px-4 py-3.5 text-left">
           <p className="text-xs text-[color:var(--gray-600)]" style={{ fontFamily: "Cabin, sans-serif" }}>
             {summaryLabel}
           </p>
@@ -74,7 +74,7 @@ export function ExpressInterestSuccess({
       </div>
 
       {upsell && (
-        <div className="flex w-full flex-col items-center gap-5 rounded-xl border border-[#b2e9d6] bg-[#f0fdfa] px-7 py-8 text-center">
+        <div className="flex w-full flex-col items-center gap-5 rounded-xl border border-[#b2e9d6] bg-[var(--brand-50)] px-7 py-8 text-center">
           <div className="flex flex-col items-center gap-1.5">
             <h2
               className="max-w-[460px] text-xl leading-7 text-[#0d3a33]"

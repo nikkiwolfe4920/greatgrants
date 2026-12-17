@@ -118,7 +118,7 @@ function MemberInterestHeader() {
         <Logo />
       </Link>
       <div className="flex-1" />
-      <div className="flex size-8 shrink-0 items-center justify-center rounded-2xl bg-[#f2f4f7] text-xs font-medium text-[#475467]">
+      <div className="flex size-8 shrink-0 items-center justify-center rounded-2xl bg-[var(--gray-100)] text-xs font-medium text-[#475467]">
         {MEMBER_PROFILE.initials}
       </div>
       <div className="flex flex-col" style={{ fontFamily: "Cabin, sans-serif" }}>
@@ -166,7 +166,7 @@ function RespondingAsBand({
 
   if (editing) {
     return (
-      <div className="flex w-full flex-col gap-3 rounded-lg bg-[#f9fafb] p-4">
+      <div className="flex w-full flex-col gap-3 rounded-lg bg-[var(--gray-50)] p-4">
         <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
           <Field id="editContactName" label="Contact name" required error={errors.contactName}>
             <Input
@@ -214,7 +214,7 @@ function RespondingAsBand({
   }
 
   return (
-    <div className="flex w-full flex-col gap-2 rounded-lg bg-[#f9fafb] px-4 py-3 sm:flex-row sm:items-center sm:gap-3">
+    <div className="flex w-full flex-col gap-2 rounded-lg bg-[var(--gray-50)] px-4 py-3 sm:flex-row sm:items-center sm:gap-3">
       <div className="flex min-w-0 flex-1 flex-col gap-0.5" style={{ fontFamily: "Cabin, sans-serif" }}>
         <p className="truncate text-sm font-semibold text-[color:var(--gray-900)]">
           Responding as {MEMBER_PROFILE.orgName}
@@ -277,7 +277,7 @@ function ProgramSelect({
           <button
             type="button"
             className={`flex h-11 w-full items-center gap-2.5 rounded-lg border bg-white px-3 py-2.5 text-left transition-colors ${
-              isBestMatchSelected ? "border-[#00786f]" : "border-[color:var(--gray-300)] hover:border-[#98a2b3]"
+              isBestMatchSelected ? "border-[color:var(--brand-700)]" : "border-[color:var(--gray-300)] hover:border-[#98a2b3]"
             }`}
           >
             <span
@@ -302,7 +302,7 @@ function ProgramSelect({
                 key={program.id}
                 onSelect={() => onSelectProgram(program)}
                 className={`flex cursor-pointer flex-col items-stretch gap-0.5 rounded-md px-3 py-2.5 ${
-                  selected ? "bg-[#f0fdfa]" : ""
+                  selected ? "bg-[var(--brand-50)]" : ""
                 }`}
               >
                 <div className="flex w-full items-center gap-2">
@@ -327,7 +327,7 @@ function ProgramSelect({
                 description: "This would normally open your organization's program builder.",
               })
             }
-            className="cursor-pointer gap-1.5 rounded-md px-3 py-2.5 font-semibold text-[#00786f]"
+            className="cursor-pointer gap-1.5 rounded-md px-3 py-2.5 font-semibold text-[color:var(--brand-700)]"
             style={{ fontFamily: "Cabin, sans-serif" }}
           >
             <Plus className="size-4" />
@@ -430,7 +430,7 @@ export function PublicPartnerMemberInterestPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f9fafb]" style={{ fontFamily: "Cabin, sans-serif" }}>
+    <div className="min-h-screen bg-[var(--gray-50)]" style={{ fontFamily: "Cabin, sans-serif" }}>
       <MemberInterestHeader />
       <main className="flex w-full flex-col items-center px-6 py-8 sm:px-10 sm:py-10">
         <div className="w-full max-w-[680px]">

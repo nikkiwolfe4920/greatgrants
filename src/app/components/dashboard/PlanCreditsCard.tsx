@@ -43,7 +43,7 @@ function MeterRow({ label, icon: Icon, meter, noun, plural }: MeterRowProps) {
         </span>
         <span className="text-xs font-semibold text-[#4a5565] tabular-nums shrink-0" style={CABIN}>
           {meter.isUnlimited ? (
-            <span className="inline-flex items-center gap-1 text-[#00786f]">
+            <span className="inline-flex items-center gap-1 text-[color:var(--brand-700)]">
               <InfinityIcon className="w-3.5 h-3.5" />
               Unlimited
             </span>
@@ -54,7 +54,7 @@ function MeterRow({ label, icon: Icon, meter, noun, plural }: MeterRowProps) {
       </div>
       <div className="w-full h-1.5 rounded-full bg-[#fef7c3] overflow-hidden">
         <motion.div
-          className={`h-full rounded-full ${meter.isUnlimited ? "bg-[#00786f]" : "bg-[#ca8504]"}`}
+          className={`h-full rounded-full ${meter.isUnlimited ? "bg-[var(--brand-700)]" : "bg-[#ca8504]"}`}
           initial={{ width: 0 }}
           animate={{ width: `${meter.percentUsed}%` }}
           transition={{ duration: 0.7, ease: [0.4, 0, 0.2, 1] }}
@@ -79,7 +79,7 @@ export function PlanCreditsCard() {
 
   return (
     <section
-      className="rounded-xl border border-[#feee95] bg-[#fffefa] overflow-hidden"
+      className="rounded-xl border border-[#feee95] bg-[var(--warning-25)] overflow-hidden"
       aria-labelledby="plan-heading"
     >
       <div className="px-5 pt-5 pb-4">
@@ -95,7 +95,7 @@ export function PlanCreditsCard() {
           </div>
           <button
             onClick={() => navigate("/settings")}
-            className="text-xs font-semibold text-[#00786f] hover:underline shrink-0 inline-flex items-center gap-0.5"
+            className="text-xs font-semibold text-[color:var(--brand-700)] hover:underline shrink-0 inline-flex items-center gap-0.5"
             style={CABIN}
           >
             Manage Plan
@@ -184,7 +184,7 @@ export function PlanCreditsCard() {
             </span>
             <button
               onClick={() => navigate("/settings")}
-              className="text-xs font-semibold text-[#00786f] hover:underline shrink-0"
+              className="text-xs font-semibold text-[color:var(--brand-700)] hover:underline shrink-0"
               style={CABIN}
             >
               Manage Plan

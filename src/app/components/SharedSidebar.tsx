@@ -630,7 +630,7 @@ export function SharedSidebar() {
           consumption isn't part of the story being walked through. */}
       {!isLockedNav && (
         <div className="px-3 pb-3 shrink-0">
-          <div className="bg-[#fffefa] rounded-lg p-3 w-full">
+          <div className="bg-[var(--warning-25)] rounded-lg p-3 w-full">
             <div className="flex items-center gap-1.5 mb-2">
               <FileText className="w-3.5 h-3.5 text-[#101828] shrink-0" />
               <span className="text-[12px] font-semibold text-[#101828] leading-4 truncate" style={{ fontFamily: 'Cabin, sans-serif' }}>
@@ -654,7 +654,7 @@ export function SharedSidebar() {
               </div>
               <button
                 onClick={withLock(() => navigate("/settings"))}
-                className={`text-[12px] font-semibold text-[#00786f] leading-4 hover:underline shrink-0 ${lockedCursor}`}
+                className={`text-[12px] font-semibold text-[color:var(--brand-700)] leading-4 hover:underline shrink-0 ${lockedCursor}`}
                 style={{ fontFamily: 'Cabin, sans-serif' }}
                 {...lockedAria}
               >

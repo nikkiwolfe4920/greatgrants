@@ -73,7 +73,7 @@ export function DemoOnlyBar() {
         <div className="flex shrink-0 items-center justify-end gap-2">
           <a
             href={LOGIN_URL}
-            className="hidden items-center rounded-[8px] px-4 py-[11px] text-[16px] leading-[19.2px] tracking-[0.5px] text-[#475467] transition-colors hover:bg-[#f9fafb] hover:text-[#101828] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-1 sm:flex"
+            className="hidden items-center rounded-[8px] px-4 py-[11px] text-[16px] leading-[19.2px] tracking-[0.5px] text-[#475467] transition-colors hover:bg-[var(--gray-50)] hover:text-[#101828] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-1 sm:flex"
           >
             Login
           </a>

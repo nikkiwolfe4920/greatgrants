@@ -145,7 +145,7 @@ export function TierModuleConceptRows({
             {label}
           </span>
           {isUnlimited ? (
-            <InfinityIcon className="w-3.5 h-3.5 text-[#00786f] shrink-0" aria-label="Unlimited" />
+            <InfinityIcon className="w-3.5 h-3.5 text-[color:var(--brand-700)] shrink-0" aria-label="Unlimited" />
           ) : (
             <span className="text-[11px] font-semibold text-[#4a5565] shrink-0" style={CABIN}>
               {used}/{limit}
@@ -166,11 +166,11 @@ export function TierModuleConceptRows({
 
   return (
     <div className="w-full">
-      <div className="bg-[#fffefa] rounded-lg p-3 w-full border border-[#feee95]/60">
+      <div className="bg-[var(--warning-25)] rounded-lg p-3 w-full border border-[#feee95]/60">
         <div className="flex items-center justify-between mb-2.5">
           <span
             className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide ${
-              isUnlimited ? "bg-[#e6f7f5] text-[#00786f]" : "bg-gray-100 text-gray-600"
+              isUnlimited ? "bg-[var(--brand-50)] text-[color:var(--brand-700)]" : "bg-gray-100 text-gray-600"
             }`}
             style={CABIN}
           >
@@ -214,7 +214,7 @@ export function TierModuleConceptRows({
               </div>
               <button
                 onClick={onManagePlan}
-                className="text-[12px] font-semibold text-[#00786f] leading-4 hover:underline shrink-0"
+                className="text-[12px] font-semibold text-[color:var(--brand-700)] leading-4 hover:underline shrink-0"
                 style={CABIN}
               >
                 Manage Plan
@@ -224,7 +224,7 @@ export function TierModuleConceptRows({
             <>
               <button
                 onClick={onUpgrade}
-                className="w-full flex items-center justify-center gap-1.5 bg-[#00786f] hover:bg-[#00655e] text-white text-[13px] font-semibold rounded-md py-2 transition-colors"
+                className="w-full flex items-center justify-center gap-1.5 bg-[var(--brand-700)] hover:bg-[#00655e] text-white text-[13px] font-semibold rounded-md py-2 transition-colors"
                 style={CABIN}
               >
                 Upgrade to Unlimited
@@ -290,12 +290,12 @@ export function TierModuleConceptHero({
 
   return (
     <div className="w-full">
-      <div className="bg-[#fffefa] rounded-lg overflow-hidden w-full border border-[#feee95]/60">
+      <div className="bg-[var(--warning-25)] rounded-lg overflow-hidden w-full border border-[#feee95]/60">
         <div className="p-3 pb-2.5">
           <div className="flex items-center justify-between mb-2">
             <span
               className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide ${
-                isUnlimited ? "bg-[#e6f7f5] text-[#00786f]" : "bg-gray-100 text-gray-600"
+                isUnlimited ? "bg-[var(--brand-50)] text-[color:var(--brand-700)]" : "bg-gray-100 text-gray-600"
               }`}
               style={CABIN}
             >
@@ -303,7 +303,7 @@ export function TierModuleConceptHero({
               {isUnlimited ? "Unlimited Plan" : "Free Plan"}
             </span>
             {application.status === "used" ? (
-              <CheckCircle2 className="w-4 h-4 text-[#00786f]" />
+              <CheckCircle2 className="w-4 h-4 text-[color:var(--brand-700)]" />
             ) : (
               <Circle className="w-4 h-4 text-gray-300" />
             )}
@@ -338,18 +338,18 @@ export function TierModuleConceptHero({
         </div>
 
         {isUnlimited ? (
-          <div className="px-3 py-2 bg-[#e6f7f5] border-t border-[#c7ede9] flex items-center justify-between">
-            <span className="text-[11.5px] font-medium text-[#00786f]" style={CABIN}>
+          <div className="px-3 py-2 bg-[var(--brand-50)] border-t border-[#c7ede9] flex items-center justify-between">
+            <span className="text-[11.5px] font-medium text-[color:var(--brand-700)]" style={CABIN}>
               Renews {resetDate}
             </span>
-            <button onClick={onManagePlan} className="text-[12px] font-semibold text-[#00786f] hover:underline" style={CABIN}>
+            <button onClick={onManagePlan} className="text-[12px] font-semibold text-[color:var(--brand-700)] hover:underline" style={CABIN}>
               Manage Plan
             </button>
           </div>
         ) : (
           <button
             onClick={onUpgrade}
-            className="w-full flex items-center justify-center gap-1.5 bg-gradient-to-r from-[#00786f] to-[#00a396] text-white text-[13px] font-semibold py-2.5 transition-opacity hover:opacity-95"
+            className="w-full flex items-center justify-center gap-1.5 bg-gradient-to-r from-[var(--brand-700)] to-[#00a396] text-white text-[13px] font-semibold py-2.5 transition-opacity hover:opacity-95"
             style={CABIN}
           >
             <Sparkles className="w-3.5 h-3.5" />
@@ -400,13 +400,13 @@ export function TierModuleConceptBlocks({
           {label}
         </span>
         {isUnlimited ? (
-          <span className="flex-1 flex items-center gap-1 text-[11px] font-semibold text-[#00786f]" style={CABIN}>
+          <span className="flex-1 flex items-center gap-1 text-[11px] font-semibold text-[color:var(--brand-700)]" style={CABIN}>
             <InfinityIcon className="w-3 h-3" /> Unlimited
           </span>
         ) : (
           <>
             <div className="flex-1 h-1.5 rounded-full bg-gray-200">
-              <div className="h-1.5 rounded-full bg-[#00786f]" style={{ width: `${pct}%` }} />
+              <div className="h-1.5 rounded-full bg-[var(--brand-700)]" style={{ width: `${pct}%` }} />
             </div>
             <span className="text-[11px] font-semibold text-[#4a5565] w-9 text-right shrink-0" style={CABIN}>
               {Math.max(limit - used, 0)} left
@@ -456,7 +456,7 @@ export function TierModuleConceptBlocks({
         {!isUnlimited && (
           <button
             onClick={onManagePlan}
-            className="mt-2 text-[11px] font-semibold text-[#00786f] hover:underline"
+            className="mt-2 text-[11px] font-semibold text-[color:var(--brand-700)] hover:underline"
             style={CABIN}
           >
             Manage Plan
@@ -465,17 +465,17 @@ export function TierModuleConceptBlocks({
       </div>
 
       {isUnlimited ? (
-        <div className="flex items-center gap-1.5 bg-[#e6f7f5] border border-[#c7ede9] rounded-lg px-3 py-2">
-          <Crown className="w-3.5 h-3.5 text-[#00786f] shrink-0" />
-          <span className="text-[11.5px] font-medium text-[#00786f]" style={CABIN}>
+        <div className="flex items-center gap-1.5 bg-[var(--brand-50)] border border-[#c7ede9] rounded-lg px-3 py-2">
+          <Crown className="w-3.5 h-3.5 text-[color:var(--brand-700)] shrink-0" />
+          <span className="text-[11.5px] font-medium text-[color:var(--brand-700)]" style={CABIN}>
             You're on Unlimited — enjoy the full toolkit.
           </span>
-          <button onClick={onManagePlan} className="ml-auto text-[11px] font-semibold text-[#00786f] hover:underline shrink-0" style={CABIN}>
+          <button onClick={onManagePlan} className="ml-auto text-[11px] font-semibold text-[color:var(--brand-700)] hover:underline shrink-0" style={CABIN}>
             Manage
           </button>
         </div>
       ) : (
-        <div className="rounded-lg p-3 w-full bg-gradient-to-br from-[#00786f] to-[#00554e] text-white">
+        <div className="rounded-lg p-3 w-full bg-gradient-to-br from-[var(--brand-700)] to-[#00554e] text-white">
           <p className="text-[12.5px] font-bold mb-1.5" style={CABIN}>
             Go Unlimited
           </p>
@@ -489,7 +489,7 @@ export function TierModuleConceptBlocks({
           </ul>
           <button
             onClick={onUpgrade}
-            className="w-full bg-white text-[#00786f] text-[12.5px] font-bold rounded-md py-2 hover:bg-teal-50 transition-colors"
+            className="w-full bg-white text-[color:var(--brand-700)] text-[12.5px] font-bold rounded-md py-2 hover:bg-teal-50 transition-colors"
             style={CABIN}
           >
             Upgrade Now

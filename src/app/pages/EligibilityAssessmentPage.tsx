@@ -301,7 +301,7 @@ function CheckYourEligibilityCard({
               {assessmentCtaLabel(hasStarted, isChecked)}
             </Button>
             {outcome === "nogo" && (
-              <Button onClick={onDownloadReport} className="gap-2 bg-[#009689] text-white hover:bg-teal-700">
+              <Button onClick={onDownloadReport} className="gap-2 bg-[var(--brand-600)] text-white hover:bg-teal-700">
                 <Download className="size-4" />
                 Download Report
               </Button>
@@ -983,7 +983,7 @@ export function EligibilityAssessmentPage({
                               demoLocked ? "cursor-not-allowed" : "hover:border-gray-300 hover:bg-gray-50 cursor-pointer"
                             }`}
                           >
-                            <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: "#fef2f2" }}>
+                            <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: "var(--error-50)" }}>
                               <FileText className="w-5 h-5 text-red-500" />
                             </div>
                             <div className="flex-1 min-w-0">

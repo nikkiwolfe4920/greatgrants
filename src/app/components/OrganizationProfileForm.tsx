@@ -2445,7 +2445,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
         initial={{ width: 0, opacity: 0 }}
         animate={{ width: 320, opacity: 1 }}
         transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-        className="bg-[#F9FAFB] border-l border-gray-200 overflow-hidden flex-shrink-0 relative"
+        className="bg-[var(--gray-50)] border-l border-gray-200 overflow-hidden flex-shrink-0 relative"
       >
             <div className="overflow-y-auto h-full">
               <div className="p-6">
@@ -2526,7 +2526,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                   onMouseLeave={() => setActiveRequirement(null)}
                   className={`w-full text-left group p-3 border rounded-[10px] transition-colors ${
                     checklistItems.find(item => item.id === 'ein')?.completed
-                      ? 'border-[#aaf0c4] bg-[#edfcf2]'
+                      ? 'border-[color:var(--success-200)] bg-[var(--success-50)]'
                       : activeRequirement === 'ein' ? 'border-teal-600 bg-white' : 'border-gray-200 hover:border-teal-400 bg-white'
                   }`}
                 >
@@ -2557,7 +2557,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                   onMouseLeave={() => setActiveRequirement(null)}
                   className={`w-full text-left group p-3 border rounded-[10px] transition-colors ${
                     checklistItems.find(item => item.id === 'uei')?.completed
-                      ? 'border-[#aaf0c4] bg-[#edfcf2]'
+                      ? 'border-[color:var(--success-200)] bg-[var(--success-50)]'
                       : activeRequirement === 'uei' ? 'border-teal-600 bg-white' : 'border-gray-200 hover:border-teal-400 bg-white'
                   }`}
                 >
@@ -2598,7 +2598,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                   onMouseLeave={() => setActiveRequirement(null)}
                   className={`w-full text-left group p-3 border rounded-[10px] transition-colors ${
                     checklistItems.find(item => item.id === 'org-name')?.completed
-                      ? 'border-[#aaf0c4] bg-[#edfcf2]'
+                      ? 'border-[color:var(--success-200)] bg-[var(--success-50)]'
                       : activeRequirement === 'org-name' ? 'border-teal-600 bg-white' : 'border-gray-200 hover:border-teal-400 bg-white'
                   }`}
                 >
@@ -2629,7 +2629,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                   onMouseLeave={() => setActiveRequirement(null)}
                   className={`w-full text-left group p-3 border rounded-[10px] transition-colors ${
                     checklistItems.find(item => item.id === 'org-address')?.completed
-                      ? 'border-[#aaf0c4] bg-[#edfcf2]'
+                      ? 'border-[color:var(--success-200)] bg-[var(--success-50)]'
                       : activeRequirement === 'org-address' ? 'border-teal-600 bg-white' : 'border-gray-200 hover:border-teal-400 bg-white'
                   }`}
                 >
@@ -2660,7 +2660,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                   onMouseLeave={() => setActiveRequirement(null)}
                   className={`w-full text-left group p-3 border rounded-[10px] transition-colors ${
                     checklistItems.find(item => item.id === 'org-website')?.completed
-                      ? 'border-[#aaf0c4] bg-[#edfcf2]'
+                      ? 'border-[color:var(--success-200)] bg-[var(--success-50)]'
                       : activeRequirement === 'org-website' ? 'border-teal-600 bg-white' : 'border-gray-200 hover:border-teal-400 bg-white'
                   }`}
                 >
@@ -2692,7 +2692,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                   onMouseLeave={() => setActiveRequirement(null)}
                   className={`w-full text-left group p-3 border rounded-[10px] transition-colors ${
                     checklistItems.find(item => item.id === 'focus-areas')?.completed
-                      ? 'border-[#aaf0c4] bg-[#edfcf2]'
+                      ? 'border-[color:var(--success-200)] bg-[var(--success-50)]'
                       : activeRequirement === 'focus-areas' ? 'border-teal-600 bg-white' : 'border-gray-200 hover:border-teal-400 bg-white'
                   }`}
                 >
@@ -2737,7 +2737,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                   onMouseLeave={() => setActiveRequirement(null)}
                   className={`w-full text-left group p-3 border rounded-[10px] transition-colors ${
                     checklistItems.find(item => item.id === 'annual-budget')?.completed
-                      ? 'border-[#aaf0c4] bg-[#edfcf2]'
+                      ? 'border-[color:var(--success-200)] bg-[var(--success-50)]'
                       : activeRequirement === 'annual-budget' ? 'border-teal-600 bg-white' : 'border-gray-200 hover:border-teal-400 bg-white'
                   }`}
                 >
@@ -2768,7 +2768,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                   onMouseLeave={() => setActiveRequirement(null)}
                   className={`w-full text-left group p-3 border rounded-[10px] transition-colors ${
                     checklistItems.find(item => item.id === 'mission-statement')?.completed
-                      ? 'border-[#aaf0c4] bg-[#edfcf2]'
+                      ? 'border-[color:var(--success-200)] bg-[var(--success-50)]'
                       : activeRequirement === 'mission-statement' ? 'border-teal-600 bg-white' : 'border-gray-200 hover:border-teal-400 bg-white'
                   }`}
                 >
@@ -2799,7 +2799,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                   onMouseLeave={() => setActiveRequirement(null)}
                   className={`w-full text-left group p-3 border rounded-[10px] transition-colors ${
                     checklistItems.find(item => item.id === 'vision-statement')?.completed
-                      ? 'border-[#aaf0c4] bg-[#edfcf2]'
+                      ? 'border-[color:var(--success-200)] bg-[var(--success-50)]'
                       : activeRequirement === 'vision-statement' ? 'border-teal-600 bg-white' : 'border-gray-200 hover:border-teal-400 bg-white'
                   }`}
                 >
@@ -2842,7 +2842,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                   onMouseLeave={() => setActiveRequirement(null)}
                   className={`w-full text-left group p-3 border rounded-[10px] transition-colors ${
                     checklistItems.find(item => item.id === 'financial-readiness')?.completed
-                      ? 'border-[#aaf0c4] bg-[#edfcf2]'
+                      ? 'border-[color:var(--success-200)] bg-[var(--success-50)]'
                       : activeRequirement === 'financial-readiness' ? 'border-teal-600 bg-white' : 'border-gray-200 hover:border-teal-400 bg-white'
                   }`}
                 >
@@ -2895,7 +2895,7 @@ export function OrganizationProfileForm({ onBack, onNavigate, demoLocked = false
                   onMouseLeave={() => setActiveRequirement(null)}
                   className={`w-full text-left group p-3 border rounded-[10px] transition-colors ${
                     checklistItems.find(item => item.id === 'policies-compliance')?.completed
-                      ? 'border-[#aaf0c4] bg-[#edfcf2]'
+                      ? 'border-[color:var(--success-200)] bg-[var(--success-50)]'
                       : activeRequirement === 'policies-compliance' ? 'border-teal-600 bg-white' : 'border-gray-200 hover:border-teal-400 bg-white'
                   }`}
                 >

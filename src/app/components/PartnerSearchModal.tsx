@@ -183,7 +183,7 @@ export function PartnerSearchModal({ open, onOpenChange, defaultNeedId = partner
                 <Button
                   type="button"
                   variant="outline"
-                  className="h-9 gap-2 rounded-md border-[#d1d5dc] bg-white px-[13px] font-semibold text-[#364153]"
+                  className="h-9 gap-2 rounded-md border-[color:var(--gray-300)] bg-white px-[13px] font-semibold text-[#364153]"
                 >
                   <Plus className="size-4" />
                   Add Filters
@@ -260,7 +260,7 @@ export function PartnerSearchModal({ open, onOpenChange, defaultNeedId = partner
           </section>
 
           {/* Invite by email */}
-          <section className="flex flex-col gap-2.5 rounded-lg bg-[#f9fafb] px-4 py-3.5" aria-labelledby="partner-email-heading">
+          <section className="flex flex-col gap-2.5 rounded-lg bg-[var(--gray-50)] px-4 py-3.5" aria-labelledby="partner-email-heading">
             <h3 id="partner-email-heading" className="text-sm font-semibold text-[color:var(--gray-900)]">
               Not on Great Grants yet?
             </h3>

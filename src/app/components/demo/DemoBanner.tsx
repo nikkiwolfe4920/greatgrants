@@ -153,7 +153,7 @@ export function DemoBanner() {
             <button
               onClick={() => openStopPath(previous.path)}
               title={`Back to ${previous.title}`}
-              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#d0d5dd] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[#475467] transition-colors hover:bg-[#f9fafb] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1"
+              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[color:var(--gray-300)] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[#475467] transition-colors hover:bg-[var(--gray-50)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1"
             >
               <ArrowLeft size={14} strokeWidth={2} />
               <span className="hidden sm:inline">{previous.navLabel}</span>
@@ -166,7 +166,7 @@ export function DemoBanner() {
             <button
               onClick={() => openStopPath(rejoinStop.path)}
               title={`Rejoin at ${rejoinStop.title}`}
-              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#d0d5dd] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[#101828] transition-colors hover:bg-[#f9fafb] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1"
+              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[color:var(--gray-300)] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[#101828] transition-colors hover:bg-[var(--gray-50)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1"
             >
               Rejoin the tour
               <ArrowRight size={14} strokeWidth={2} />
@@ -174,7 +174,7 @@ export function DemoBanner() {
           ) : next ? (
             <button
               onClick={() => openStopPath(next.path)}
-              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#d0d5dd] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[#101828] transition-colors hover:bg-[#f9fafb] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1"
+              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[color:var(--gray-300)] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[#101828] transition-colors hover:bg-[var(--gray-50)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1"
             >
               Next: {next.navLabel}
               <ArrowRight size={14} strokeWidth={2} />
@@ -182,7 +182,7 @@ export function DemoBanner() {
           ) : (
             <button
               onClick={() => navigate("/marketing")}
-              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[#d0d5dd] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[#101828] transition-colors hover:bg-[#f9fafb] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1"
+              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[color:var(--gray-300)] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[#101828] transition-colors hover:bg-[var(--gray-50)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1"
             >
               Back to the tour
               <ArrowRight size={14} strokeWidth={2} />
@@ -234,7 +234,7 @@ export function DemoBanner() {
                 {stop.whatToLookFor.map((tip) => (
                   <li
                     key={tip}
-                    className="flex items-start gap-2 rounded-[8px] border border-[#e4e7ec] bg-[#f9fafb] px-3 py-2.5"
+                    className="flex items-start gap-2 rounded-[8px] border border-[color:var(--gray-200)] bg-[var(--gray-50)] px-3 py-2.5"
                   >
                     <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--brand-600)]" />
                     <span className="text-[12px] leading-[18px] text-[#475467]">{tip}</span>

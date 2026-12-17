@@ -117,7 +117,7 @@ function GuestInterestHeader({ step, onBackToStep1 }: { step: Step; onBackToStep
   return (
     <header className="flex w-full flex-col bg-white">
       {step === "proposal" && (
-        <div className="flex w-full justify-end border-b border-[#f2f4f7] bg-[var(--gray-50)] px-6 py-2 sm:px-10">
+        <div className="flex w-full justify-end border-b border-[color:var(--gray-100)] bg-[var(--gray-50)] px-6 py-2 sm:px-10">
           <p className="text-xs text-[color:var(--gray-600)]" style={{ fontFamily: "Cabin, sans-serif" }}>
             Already have a Great Grants account?{" "}
             <Link
@@ -155,7 +155,7 @@ function GuestInterestHeader({ step, onBackToStep1 }: { step: Step; onBackToStep
         )}
       </div>
       {step !== "success" && (
-        <div className="h-1 w-full bg-[#f2f4f7]" aria-hidden>
+        <div className="h-1 w-full bg-[var(--gray-100)]" aria-hidden>
           <div
             className="h-1 bg-[var(--brand-600)] transition-all duration-300 ease-out"
             style={{ width: step === "proposal" ? "50%" : "100%" }}
@@ -453,7 +453,7 @@ export function PublicPartnerGuestInterestPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f9fafb]" style={{ fontFamily: "Cabin, sans-serif" }}>
+    <div className="min-h-screen bg-[var(--gray-50)]" style={{ fontFamily: "Cabin, sans-serif" }}>
       <GuestInterestHeader step={step} onBackToStep1={() => setStep("proposal")} />
       <main className="flex w-full flex-col items-center px-6 py-8 sm:px-10 sm:py-10">
         <div className="w-full max-w-[680px]">

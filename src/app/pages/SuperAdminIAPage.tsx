@@ -317,7 +317,7 @@ function WFCompletionRing({ pct, label }: { pct: number; label: string }) {
       <div
         className="relative size-9 rounded-full shrink-0"
         style={{
-          background: `conic-gradient(#0d9488 ${pct * 3.6}deg, #e5e7eb 0deg)`,
+          background: `conic-gradient(var(--brand-600) ${pct * 3.6}deg, var(--gray-200) 0deg)`,
         }}
       >
         <div className="absolute inset-[3px] rounded-full bg-white flex items-center justify-center text-[8.5px] font-bold text-gray-700">

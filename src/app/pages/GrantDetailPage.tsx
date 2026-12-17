@@ -177,7 +177,7 @@ export function GrantDetailPage() {
   }
 
   return (
-    <div className="min-h-screen" style={{ backgroundColor: '#F9FAFB' }}>
+    <div className="min-h-screen" style={{ backgroundColor: 'var(--gray-50)' }}>
       {/* Sticky Header */}
       <AnimatePresence>
         {isSticky && (
@@ -466,7 +466,7 @@ export function GrantDetailPage() {
                         <div className="border-t border-gray-100 px-3 py-3 space-y-2">
                           {grant.documents.map((doc, idx) => (
                             <div key={idx} className="flex items-center gap-3 p-3 rounded-lg border border-gray-200 hover:border-gray-300 hover:bg-gray-50 transition-colors cursor-pointer">
-                              <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: '#fef2f2' }}>
+                              <div className="w-10 h-10 rounded-lg flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'var(--error-50)' }}>
                                 <FileText className="w-5 h-5 text-red-500" />
                               </div>
                               <div className="flex-1 min-w-0">
@@ -604,7 +604,7 @@ export function GrantDetailPage() {
                       key={idx}
                       className="flex items-start gap-4 p-4 rounded-lg border border-gray-200 bg-gradient-to-r from-gray-50 to-white"
                     >
-                      <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" style={{ backgroundColor: '#cbfbf1' }}>
+                      <div className="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 mt-0.5" style={{ backgroundColor: 'var(--brand-100)' }}>
                         <Award className="w-4 h-4 text-teal-600" />
                       </div>
                       <span className="text-gray-900 leading-relaxed text-base font-medium" style={{ fontFamily: 'Cabin, sans-serif' }}>

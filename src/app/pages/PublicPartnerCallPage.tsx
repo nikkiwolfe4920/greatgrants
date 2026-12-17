@@ -69,7 +69,7 @@ function InfoCard({ title, children }: { title: string; children: React.ReactNod
 function StatRow({ label, value }: { label: string; value: string }) {
   return (
     <div
-      className="flex items-start justify-between gap-3 border-t border-[#f2f4f7] py-2.5 text-sm first:border-t-0 first:pt-0"
+      className="flex items-start justify-between gap-3 border-t border-[color:var(--gray-100)] py-2.5 text-sm first:border-t-0 first:pt-0"
       style={{ fontFamily: "Cabin, sans-serif" }}
     >
       <span className="text-[color:var(--gray-600)]">{label}</span>
@@ -121,7 +121,7 @@ function DocumentsCard({ documents }: { documents: PartnerCallDocument[] }) {
               key={doc.name}
               type="button"
               onClick={() => handleDownload(doc)}
-              className="flex w-full items-center gap-3 rounded-lg border border-[color:var(--gray-200)] p-3 text-left transition-colors hover:border-[#d0d5dd] hover:bg-[var(--gray-50)]"
+              className="flex w-full items-center gap-3 rounded-lg border border-[color:var(--gray-200)] p-3 text-left transition-colors hover:border-[color:var(--gray-300)] hover:bg-[var(--gray-50)]"
             >
               <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-[var(--error-50)]">
                 <FileText className="size-6 text-[color:var(--error-500)]" strokeWidth={1.75} />
@@ -190,7 +190,7 @@ function ExpressInterestCard({ onExpressInterest }: { onExpressInterest: () => v
       <div className="flex flex-col gap-4">
         {WHAT_HAPPENS_NEXT.map((step, i) => (
           <div key={step} className="flex items-start gap-2.5">
-            <span className="flex size-6 shrink-0 items-center justify-center rounded-xl bg-[#f0fdfa] text-xs font-medium text-[color:var(--brand-700)]">
+            <span className="flex size-6 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-50)] text-xs font-medium text-[color:var(--brand-700)]">
               {i + 1}
             </span>
             <p className="text-sm leading-5 text-[color:var(--gray-700)]" style={{ fontFamily: "Cabin, sans-serif" }}>
@@ -339,7 +339,7 @@ function PublicPartnerCallPage({ open }: { open: boolean }) {
       </section>
 
       {/* Footer */}
-      <footer className="border-t border-[#f2f4f7]">
+      <footer className="border-t border-[color:var(--gray-100)]">
         <div className="mx-auto max-w-[1440px] px-6 py-5 sm:px-10 lg:px-[120px]">
           <p className="text-xs leading-[18px] text-[color:var(--gray-500)]">
             Shared through Great Grants · Report this page

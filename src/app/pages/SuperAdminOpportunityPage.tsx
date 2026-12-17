@@ -484,7 +484,7 @@ function OpportunityEditor({ seed }: { seed: PrivateOpportunityDetail }) {
             </div>
           )}
 
-          <main ref={scrollRef} className="h-full overflow-y-auto" style={{ backgroundColor: "#F9FAFB" }}>
+          <main ref={scrollRef} className="h-full overflow-y-auto" style={{ backgroundColor: "var(--gray-50)" }}>
             {/* White header */}
             <div className="bg-white" ref={headerRef}>
               <div className="px-6 pt-5 pb-6">
@@ -928,7 +928,7 @@ export function SuperAdminOpportunityPage() {
     return (
       <div className="flex h-screen bg-white">
         <AdminSidebar />
-        <main className="flex-1 flex items-center justify-center p-6" style={{ backgroundColor: "#F9FAFB" }}>
+        <main className="flex-1 flex items-center justify-center p-6" style={{ backgroundColor: "var(--gray-50)" }}>
           <div className="text-center">
             <AlertCircle className="w-12 h-12 text-gray-400 mx-auto mb-4" />
             <h1 className="text-2xl font-semibold text-gray-900 mb-2" style={{ fontFamily: "Lustria, serif" }}>

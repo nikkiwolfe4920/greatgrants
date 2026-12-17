@@ -636,7 +636,7 @@ function ApplicationResourcesPanel({ onOpenExport }: { onOpenExport: () => void 
   }
 
   return (
-    <aside className="w-full lg:w-[320px] shrink-0 relative lg:sticky lg:top-0 lg:h-screen bg-[#F9FAFB] border-l border-gray-200 overflow-hidden">
+    <aside className="w-full lg:w-[320px] shrink-0 relative lg:sticky lg:top-0 lg:h-screen bg-[var(--gray-50)] border-l border-gray-200 overflow-hidden">
       <button
         onClick={() => setExpanded(false)}
         className="hidden lg:flex absolute top-6 -left-4 z-10 w-8 h-8 bg-white rounded-full border-2 border-gray-200 shadow-lg items-center justify-center hover:border-gray-300 transition-colors"

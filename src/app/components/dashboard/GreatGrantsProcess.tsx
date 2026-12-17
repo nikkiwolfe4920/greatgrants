@@ -159,7 +159,7 @@ export function GreatGrantsProcess({ statusByStep, currentStepId }: GreatGrantsP
       aria-labelledby="process-heading"
     >
       {/* Header */}
-      <div className="px-5 sm:px-6 pt-6 pb-5 border-b border-gray-100 bg-gradient-to-br from-[#f6fefb] via-white to-white">
+      <div className="px-5 sm:px-6 pt-6 pb-5 border-b border-gray-100 bg-gradient-to-br from-[var(--brand-25)] via-white to-white">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
             <div className="flex items-center gap-2 mb-2">

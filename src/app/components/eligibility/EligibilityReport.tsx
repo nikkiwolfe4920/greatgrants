@@ -127,7 +127,7 @@ export function DownloadReportModule({ onDownload, onRetake }: { onDownload?: ()
           <p className="text-lg font-semibold leading-tight" style={{ fontFamily: "Cabin, sans-serif" }}>
             Download your eligibility report
           </p>
-          <p className="mt-1 text-sm text-[#eff6ff]" style={{ fontFamily: "Cabin, sans-serif" }}>
+          <p className="mt-1 text-sm text-[color:var(--utility-indigo-50)]" style={{ fontFamily: "Cabin, sans-serif" }}>
             Take this outcome to your team — it&apos;s the fastest way to decide what to do next.
           </p>
         </div>

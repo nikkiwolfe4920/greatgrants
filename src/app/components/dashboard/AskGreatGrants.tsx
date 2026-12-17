@@ -105,7 +105,7 @@ export function AskGreatGrants({ onAsk }: AskGreatGrantsProps) {
       className="rounded-xl border border-gray-200 bg-white flex flex-col overflow-hidden"
       aria-labelledby="ask-heading"
     >
-      <div className="px-5 pt-5 pb-4 border-b border-gray-100 bg-gradient-to-br from-[#f6fefb] to-white">
+      <div className="px-5 pt-5 pb-4 border-b border-gray-100 bg-gradient-to-br from-[var(--brand-25)] to-white">
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2 min-w-0">
             <span className="w-7 h-7 rounded-full bg-teal-600 flex items-center justify-center shrink-0">

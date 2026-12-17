@@ -38,7 +38,7 @@ function DockArrowButton({
             ? "Previous step"
             : "Next step"
       }
-      className={`flex size-9 shrink-0 items-center justify-center rounded-full border transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#0b5c53] ${
+      className={`flex size-9 shrink-0 items-center justify-center rounded-full border transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--brand-800)] ${
         disabled
           ? "cursor-not-allowed border-white/10 text-white/25"
           : "cursor-pointer border-white/25 text-white hover:scale-105 hover:border-white/50 hover:bg-white/10 active:scale-95"
@@ -106,7 +106,7 @@ export function LockedTourDock() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 10, scale: 0.98 }}
               transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-              className="mb-3 w-[min(90vw,380px)] rounded-2xl border border-white/10 bg-gradient-to-br from-[#0e8f81] to-[#0b5c53] p-5 shadow-[0_20px_44px_-12px_rgba(6,42,38,0.55)]"
+              className="mb-3 w-[min(90vw,380px)] rounded-2xl border border-white/10 bg-gradient-to-br from-[var(--brand-600)] to-[var(--brand-800)] p-5 shadow-[0_20px_44px_-12px_rgba(6,42,38,0.55)]"
             >
               {/* Progress dots — filled for the current and completed
                   steps, dim for what's ahead, so the panel itself carries
@@ -158,7 +158,7 @@ export function LockedTourDock() {
         <motion.div
           layout
           transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          className="flex items-center gap-1.5 rounded-full border border-white/10 bg-gradient-to-r from-[var(--brand-700)] to-[#0b5c53] py-1.5 pr-2 pl-1.5 shadow-[0_16px_36px_-10px_rgba(6,42,38,0.55)]"
+          className="flex items-center gap-1.5 rounded-full border border-white/10 bg-gradient-to-r from-[var(--brand-700)] to-[var(--brand-800)] py-1.5 pr-2 pl-1.5 shadow-[0_16px_36px_-10px_rgba(6,42,38,0.55)]"
         >
           <DockArrowButton
             direction="prev"

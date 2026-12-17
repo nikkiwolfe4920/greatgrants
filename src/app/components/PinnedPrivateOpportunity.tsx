@@ -106,12 +106,12 @@ export function PinnedPrivateOpportunity() {
       >
         <article
           className={`flex overflow-hidden rounded-xl border bg-white transition-[box-shadow,border-color] duration-200 motion-reduce:transition-none ${
-            stuck ? "border-teal-200 shadow-md" : "border-[#e5e7eb] shadow-sm"
+            stuck ? "border-teal-200 shadow-md" : "border-[color:var(--gray-200)] shadow-sm"
           }`}
         >
           {/* Image */}
           <div
-            className={`relative shrink-0 self-stretch overflow-hidden bg-[#f3f4f6] transition-[width] duration-200 ease-out motion-reduce:transition-none ${
+            className={`relative shrink-0 self-stretch overflow-hidden bg-[var(--gray-100)] transition-[width] duration-200 ease-out motion-reduce:transition-none ${
               stuck ? "w-14" : "w-32"
             }`}
           >

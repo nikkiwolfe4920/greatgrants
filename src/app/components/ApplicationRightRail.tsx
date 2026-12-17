@@ -300,7 +300,7 @@ export function ApplicationRightRail({
           animate={{ width: 320, opacity: 1 }}
           exit={{ width: 0, opacity: 0 }}
           transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-          className="bg-[#F9FAFB] border-l border-gray-200 overflow-hidden flex-shrink-0 relative sticky top-0 h-[calc(100vh-var(--demo-bar-h,0px))] self-start"
+          className="bg-[var(--gray-50)] border-l border-gray-200 overflow-hidden flex-shrink-0 relative sticky top-0 h-[calc(100vh-var(--demo-bar-h,0px))] self-start"
         >
           {/* Collapse Button */}
           <motion.button
@@ -311,14 +311,14 @@ export function ApplicationRightRail({
             onClick={() => setShowRightRail(false)}
             className="absolute top-6 -left-4 z-10 w-8 h-8 bg-white rounded-full border-2 border-gray-200 shadow-lg flex items-center justify-center transition-all group"
             style={{
-              borderColor: '#e5e7eb'
+              borderColor: 'var(--gray-200)'
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.borderColor = '#717BBC';
-              e.currentTarget.style.backgroundColor = '#f0f1f9';
+              e.currentTarget.style.backgroundColor = 'var(--utility-purple-50)';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.borderColor = '#e5e7eb';
+              e.currentTarget.style.borderColor = 'var(--gray-200)';
               e.currentTarget.style.backgroundColor = 'var(--bg-primary)';
             }}
             title="Hide application progress"
@@ -396,7 +396,7 @@ export function ApplicationRightRail({
         animate={{ width: 320, opacity: 1 }}
         exit={{ width: 0, opacity: 0 }}
         transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-        className="bg-[#F9FAFB] border-l border-gray-200 overflow-hidden flex-shrink-0 relative sticky top-0 h-[calc(100vh-var(--demo-bar-h,0px))] self-start"
+        className="bg-[var(--gray-50)] border-l border-gray-200 overflow-hidden flex-shrink-0 relative sticky top-0 h-[calc(100vh-var(--demo-bar-h,0px))] self-start"
       >
         {/* Collapse Button */}
         <motion.button
@@ -407,14 +407,14 @@ export function ApplicationRightRail({
           onClick={() => setShowRightRail(false)}
           className="absolute top-6 -left-4 z-10 w-8 h-8 bg-white rounded-full border-2 border-gray-200 shadow-lg flex items-center justify-center transition-all group"
           style={{
-            borderColor: '#e5e7eb'
+            borderColor: 'var(--gray-200)'
           }}
           onMouseEnter={(e) => {
             e.currentTarget.style.borderColor = '#717BBC';
-            e.currentTarget.style.backgroundColor = '#f0f1f9';
+            e.currentTarget.style.backgroundColor = 'var(--utility-purple-50)';
           }}
           onMouseLeave={(e) => {
-            e.currentTarget.style.borderColor = '#e5e7eb';
+            e.currentTarget.style.borderColor = 'var(--gray-200)';
             e.currentTarget.style.backgroundColor = 'var(--bg-primary)';
           }}
           title="Hide application progress"
