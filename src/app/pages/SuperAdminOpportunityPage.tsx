@@ -524,7 +524,7 @@ function OpportunityEditor({ seed }: { seed: PrivateOpportunityDetail }) {
                       <Badge className={`text-xs px-2.5 py-1 ${statusBadgeClass(draft.status)}`}>
                         {isClosed ? "Applications Closed" : "Applications Open"}
                       </Badge>
-                      <Badge variant="outline" className="text-xs px-2.5 py-1 gap-1.5 text-gray-700 border-gray-200">
+                      <Badge color="gray-modern" className="text-xs px-2.5 py-1 gap-1.5">
                         <Lock className="w-3 h-3" />
                         Private Opportunity
                       </Badge>

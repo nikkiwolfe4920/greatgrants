@@ -270,7 +270,7 @@ export function SuperAdminSearchPage() {
                           <p className="text-sm font-semibold text-gray-800 truncate">{r.name}</p>
                           <p className="text-xs text-gray-400 truncate">{r.sub}</p>
                         </div>
-                        <Badge variant="outline" className="shrink-0 text-gray-500 border-gray-200">
+                        <Badge color="gray-modern" className="shrink-0">
                           {r.type === "org" ? "Org" : "User"}
                         </Badge>
                         <ChevronRight className="size-4 text-gray-300 shrink-0" />

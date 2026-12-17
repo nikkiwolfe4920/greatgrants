@@ -1083,6 +1083,7 @@ export function DesignSystemPage() {
                   <Badge color="pink">Pink</Badge>
                   <Badge color="orange">Orange</Badge>
                   <Badge color="gray-blue">Gray blue</Badge>
+                  <Badge color="gray-modern">Gray modern</Badge>
                 </div>
               </div>
               <div>
@@ -1109,7 +1110,7 @@ export function DesignSystemPage() {
 <Badge color="gray">Neutral</Badge>
 
 // All colors: gray, brand, error, warning, success, blue-light, blue,
-// indigo, purple, pink, orange, gray-blue
+// indigo, purple, pink, orange, gray-blue, gray-modern (Badge modern: white fill)
 <Badge color="indigo">Indigo</Badge>
 
 // Filled (not in the Figma Badge set yet)

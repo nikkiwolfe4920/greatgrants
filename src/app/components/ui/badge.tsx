@@ -43,6 +43,8 @@ const badgeColors = {
   pink: "bg-[var(--utility-pink-50)] text-[var(--utility-pink-700)] border-[var(--utility-pink-200)]",
   orange: "bg-[var(--utility-orange-50)] text-[var(--utility-orange-700)] border-[var(--utility-orange-200)]",
   "gray-blue": "bg-[var(--utility-gray-blue-50)] text-[var(--utility-gray-blue-700)] border-[var(--utility-gray-blue-200)]",
+  // Figma Type = Badge modern, Color = Gray: white fill, 1px --border-primary border, gray-700 text.
+  "gray-modern": "bg-white text-[var(--utility-gray-700)] border-[var(--border-primary)]",
 } as const;
 
 type BadgeColor = keyof typeof badgeColors;

@@ -86,7 +86,7 @@ function RoleBadge({ role }: { role: Role }) {
         <Badge color="brand" className="gap-1">
           <ShieldCheck className="size-3" /> Super Admin
         </Badge>
-        <Badge variant="outline" className="text-gray-600 border-gray-300 gap-1">
+        <Badge color="gray-modern" className="gap-1">
           <Eye className="size-3" /> Support Admin
         </Badge>
       </div>
@@ -100,7 +100,7 @@ function RoleBadge({ role }: { role: Role }) {
     );
   }
   return (
-    <Badge variant="outline" className="text-gray-600 border-gray-300 gap-1">
+    <Badge color="gray-modern" className="gap-1">
       <Eye className="size-3" /> Support Admin (read-only)
     </Badge>
   );
@@ -1433,7 +1433,7 @@ export function SuperAdminIAPage() {
         {/* Header */}
         <header id="overview" className="scroll-mt-8 mb-10">
           <div className="flex items-center gap-2 mb-3">
-            <Badge variant="outline" className="text-gray-500 border-gray-300">
+            <Badge color="gray-modern">
               TP-1176
             </Badge>
             <Badge color="warning">
@@ -1458,7 +1458,7 @@ export function SuperAdminIAPage() {
               <span className="text-gray-500">full access, incl. destructive actions</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <Badge variant="outline" className="text-gray-600 border-gray-300 gap-1">
+              <Badge color="gray-modern" className="gap-1">
                 <Eye className="size-3" /> Support Admin
               </Badge>
               <span className="text-gray-500">read-only, escalates to Super Admin</span>
@@ -2681,7 +2681,7 @@ export function SuperAdminIAPage() {
         <section id="newest-updates" className="scroll-mt-8 mb-20">
           <div className="flex items-center gap-2 mb-1">
             <Badge color="gray">Aug 26, 2026</Badge>
-            <Badge variant="outline" className="text-gray-500 border-gray-300">
+            <Badge color="gray-modern">
               Figma node 11994:11265
             </Badge>
           </div>
