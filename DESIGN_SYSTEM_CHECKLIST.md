@@ -151,6 +151,27 @@ Present-mode click-to-focus; Select Open transitions; Select Error and Disabled;
 hover states (originals have none); how darker success and warning solids render beyond the 6 of 59
 bound nodes screenshotted (light mode only); library publishing.
 
+Frontend (code) side, as of 17 December 2026:
+
+- **States that need a click or data:** modals, hover and focus colours, and the out-of-credits state were not
+  rendered. This covers the three SVG-fill modals (`MarkApplicationSubmittedModal`, `ProgramFieldsRequiredModal`,
+  `CreateProgramDialog`), the `PlanCreditsCard` number and button, the `SidebarTierModuleConcepts` credits bar, the
+  workflow-rail statuses in `OrganizationProfileForm`, the green gradients (right rail and organisation profile),
+  the Add Programs chip and the Archive tab count, the `gray-modern` badges on the Search and Opportunity pages, the
+  `/design-system` "Gray modern" demo, and the `GrantSearch`, `EligibilityAssessmentPage` and `HomePage` AI purple uses.
+- **Comparisons:** every before and after check compared computed styles (and some screenshots) in headless Chromium at
+  1440px, light mode only, on static routes. Remote images (images.unsplash.com) are blocked in all builds. The
+  Applications and Marketing pages show 0.15% and 1.2% pixel noise even when compared with themselves.
+- **Not run:** a TypeScript type check (the Vite build passes, but it does not type-check), unit tests, and any
+  mobile or tablet width.
+- **Dark mode:** never applied in the app (deferred). New tokens were added for light mode only; the `.dark` block is
+  unchanged.
+- **Buttons:** Loading and Focused states, and the heights of the Figma hierarchies other than Primary and the Icon
+  only variants (only Primary sizes were read).
+- **Hex clean-up:** dynamic imports of the deleted `src/imports/` files were not searched for (static imports were);
+  the 74 unmatched app-file values (brand logos, avatar palettes, `#8b5cf6`, mints and Tailwind defaults) were
+  listed but not changed, and marketing files, emails and `DesignSystemPage.tsx` were excluded on purpose.
+
 ## Figma MCP limits learned
 
 - `use_figma` runs about 60 seconds; an error rolls back the whole call, so split large scans by page.
