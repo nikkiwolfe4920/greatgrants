@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
+import { Loader2 } from "lucide-react";
 
 import { cn } from "./utils";
 
@@ -73,19 +74,52 @@ const Button = React.forwardRef<
   React.ComponentProps<"button"> &
     VariantProps<typeof buttonVariants> & {
       asChild?: boolean;
+      /**
+       * Figma "State=Loading". Shows a spinner in place of the content (the button keeps
+       * its width), sets aria-busy and blocks clicks, but keeps the normal colours (the
+       * `disabled` attribute would grey it out). With `asChild` only aria-busy and the
+       * click guard apply, because a Slot needs a single child.
+       */
+      loading?: boolean;
     }
->(({ className, variant, size, asChild = false, ...props }, ref) => {
-  const Comp = asChild ? Slot : "button";
+>(
+  (
+    { className, variant, size, intent, asChild = false, loading = false, onClick, children, ...props },
+    ref,
+  ) => {
+    const Comp = asChild ? Slot : "button";
 
-  return (
-    <Comp
-      data-slot="button"
-      className={cn(buttonVariants({ variant, size, className }))}
-      ref={ref}
-      {...props}
-    />
-  );
-});
+    return (
+      <Comp
+        data-slot="button"
+        data-loading={loading ? "true" : undefined}
+        aria-busy={loading || undefined}
+        className={cn(
+          buttonVariants({ variant, size, intent, className }),
+          loading && "relative pointer-events-none",
+        )}
+        ref={ref}
+        onClick={
+          loading
+            ? (event: React.MouseEvent<HTMLButtonElement>) => event.preventDefault()
+            : onClick
+        }
+        {...props}
+      >
+        {loading && !asChild ? (
+          <>
+            <span className="invisible inline-flex items-center gap-[inherit]">{children}</span>
+            <span className="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+              <Loader2 className="size-4 animate-spin" />
+            </span>
+          </>
+        ) : (
+          children
+        )}
+      </Comp>
+    );
+  },
+);
 
 Button.displayName = "Button";
 
