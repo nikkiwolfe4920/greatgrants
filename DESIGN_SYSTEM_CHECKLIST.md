@@ -124,7 +124,7 @@ Nothing below has been changed in Figma. Each item lists the current state and w
 - [x] Old Badge Pill color instances migrated (351; Addendum 42).
 - [x] Badge modern type added and its 214 instances migrated (Addendum 43). Screenshots of migrated badges in context not taken.
 - [x] Temporary frame `__badge_modern_test` deleted after approval; Badge (consolidated) intact with 216 variants.
-- [ ] Audit navigation and data display (step 7), read-only first: duplicates, gaps, hardcoded values.
+- [x] Audits done read-only: navigation and data display (Addenda 39, 40, 44), feedback and overlays (46), layout (47), Great Grants domain components (48), frontend comparison (49). Nothing in steps 7 to 10 has been consolidated yet.
 - [ ] Slide out menu Type.
 - [ ] Radius and Typography primitive tier; duplicate primitive merges.
 - [ ] Scan MVP Research and archived pages.
@@ -132,7 +132,12 @@ Nothing below has been changed in Figma. Each item lists the current state and w
 - [ ] Compact Credits widget.
 - [ ] Decide what to do with Domain components, Governance and ramp items missing from the original library file.
 - [ ] Solve the library publish path so the MVP can consume consolidated components (manual action; not possible via MCP).
-- [ ] Finalise the QA report.
+- [x] Frontend alignment done in code (step 11, 16 to 17 December 2026; details in Frontend alignment below): Badge `color` prop and `gray-modern`, Button hierarchies, intent and md/xl sizes, theme mapping for the inert shadcn classes, `--primary` and `--muted-foreground`, 13 colour primitives, AI purple, Green, Gray blue and Blue light ramps, 42 unused Figma-export files deleted, about 520 hex values moved to tokens.
+- [ ] Frontend follow-ups: Button Loading and Focused states; migrate existing Button usages to the new variants; the code size for Figma `lg` (44px) when a screen needs it; the other 11 Badge modern colours when a screen needs them; `--border-ai` is added but unused; remaining `DesignSystemPage.tsx` Filled and Outline badge demos.
+- [ ] Frontend values left on purpose, to revisit only if wanted: 74 unmatched hex values in app files (brand logos, avatar palettes, `#8b5cf6` violet, mints and Tailwind defaults), marketing files (they keep their own values), emails (no CSS variable support), JS data and constants, and dark mode.
+- [ ] Click-only states of the frontend changes (see Not verified).
+- [ ] Update the Decisions list entry on hardcoded colours (it still quotes 9,805 values and a scope decision that has since been carried out).
+- [ ] Finalise the QA report (Addendum 50 and the `__badge_modern_test` line are up to date; the rest remains a draft).
 
 ## Frontend alignment (step 11)
 
