@@ -637,7 +637,7 @@ export function SharedSidebar() {
                 {applicationCredits.used} Application{applicationCredits.used === 1 ? '' : 's'} Generated
               </span>
             </div>
-            <div className="w-full h-1.5 rounded-full bg-[#fef7c3] mb-2">
+            <div className="w-full h-1.5 rounded-full bg-[var(--warning-100)] mb-2">
               <div className="h-1.5 rounded-full bg-[#ca8504] transition-all duration-500" style={{ width: `${applicationCredits.percentUsed}%` }} />
             </div>
             <p className="text-[12px] font-semibold text-[color:var(--gray-900)] leading-4 mb-2" style={{ fontFamily: 'Cabin, sans-serif' }}>
@@ -645,7 +645,7 @@ export function SharedSidebar() {
                 ? 'Unlimited credits'
                 : `${applicationCredits.remaining} remaining credit${applicationCredits.remaining === 1 ? '' : 's'}`}
             </p>
-            <div className="border-t border-[#feee95] pt-2 flex items-center justify-between">
+            <div className="border-t border-[color:var(--warning-200)] pt-2 flex items-center justify-between">
               <div className="flex items-center gap-1">
                 <Clock className="w-3 h-3 text-[color:var(--gray-600)] shrink-0" />
                 <span className="text-[12px] text-[color:var(--gray-600)] leading-4" style={{ fontFamily: 'Cabin, sans-serif' }}>

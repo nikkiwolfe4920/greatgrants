@@ -113,7 +113,7 @@ export function DemoBanner() {
                 <>You're exploring beyond the guided tour</>
               )}
             </p>
-            <p className="mt-0.5 text-[12px] leading-[18px] text-[#475467]">
+            <p className="mt-0.5 text-[12px] leading-[18px] text-[color:var(--gray-600)]">
               Sample organization, sample data. Nothing you click here is saved or sent
               anywhere.
             </p>
@@ -125,7 +125,7 @@ export function DemoBanner() {
             onClick={handleExit}
             title="Exit the demo"
             aria-label="Exit the demo"
-            className="ml-auto shrink-0 rounded-[8px] p-2 text-[#94979c] transition-colors hover:bg-white hover:text-[#475467] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1 lg:hidden"
+            className="ml-auto shrink-0 rounded-[8px] p-2 text-[color:var(--gray-400)] transition-colors hover:bg-white hover:text-[color:var(--gray-600)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1 lg:hidden"
           >
             <X size={14} strokeWidth={2.5} />
           </button>
@@ -153,7 +153,7 @@ export function DemoBanner() {
             <button
               onClick={() => openStopPath(previous.path)}
               title={`Back to ${previous.title}`}
-              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[color:var(--gray-300)] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[#475467] transition-colors hover:bg-[var(--gray-50)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1"
+              className="inline-flex items-center gap-1.5 rounded-[8px] border border-[color:var(--gray-300)] bg-white px-3 py-2 text-[12px] leading-[18px] font-semibold tracking-[0.5px] text-[color:var(--gray-600)] transition-colors hover:bg-[var(--gray-50)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1"
             >
               <ArrowLeft size={14} strokeWidth={2} />
               <span className="hidden sm:inline">{previous.navLabel}</span>
@@ -200,7 +200,7 @@ export function DemoBanner() {
             onClick={handleExit}
             title="Exit the demo"
             aria-label="Exit the demo"
-            className="hidden rounded-[8px] p-2 text-[#94979c] transition-colors hover:bg-white hover:text-[#475467] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1 lg:block"
+            className="hidden rounded-[8px] p-2 text-[color:var(--gray-400)] transition-colors hover:bg-white hover:text-[color:var(--gray-600)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--brand-600)] focus-visible:ring-offset-1 lg:block"
           >
             <X size={14} strokeWidth={2.5} />
           </button>
@@ -229,7 +229,7 @@ export function DemoBanner() {
             className="overflow-hidden border-t border-[color:var(--brand-50)] bg-white"
           >
             <div className="mx-auto max-w-[1400px] px-4 py-4 sm:px-8">
-              <p className="text-[14px] leading-[20px] text-[#475467]">{stop.promise}</p>
+              <p className="text-[14px] leading-[20px] text-[color:var(--gray-600)]">{stop.promise}</p>
               <ul className="mt-3 grid gap-2 sm:grid-cols-3">
                 {stop.whatToLookFor.map((tip) => (
                   <li
@@ -237,11 +237,11 @@ export function DemoBanner() {
                     className="flex items-start gap-2 rounded-[8px] border border-[color:var(--gray-200)] bg-[var(--gray-50)] px-3 py-2.5"
                   >
                     <span className="mt-1.5 size-1.5 shrink-0 rounded-full bg-[var(--brand-600)]" />
-                    <span className="text-[12px] leading-[18px] text-[#475467]">{tip}</span>
+                    <span className="text-[12px] leading-[18px] text-[color:var(--gray-600)]">{tip}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-3 text-[12px] leading-[18px] text-[#94979c]">
+              <p className="mt-3 text-[12px] leading-[18px] text-[color:var(--gray-400)]">
                 {visitedCount} of {totalStops} screens seen. Click anything you like — the
                 sidebar and every card on the page are the real product.
               </p>

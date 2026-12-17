@@ -118,7 +118,7 @@ function MemberInterestHeader() {
         <Logo />
       </Link>
       <div className="flex-1" />
-      <div className="flex size-8 shrink-0 items-center justify-center rounded-2xl bg-[var(--gray-100)] text-xs font-medium text-[#475467]">
+      <div className="flex size-8 shrink-0 items-center justify-center rounded-2xl bg-[var(--gray-100)] text-xs font-medium text-[color:var(--gray-600)]">
         {MEMBER_PROFILE.initials}
       </div>
       <div className="flex flex-col" style={{ fontFamily: "Cabin, sans-serif" }}>
@@ -277,7 +277,7 @@ function ProgramSelect({
           <button
             type="button"
             className={`flex h-11 w-full items-center gap-2.5 rounded-lg border bg-white px-3 py-2.5 text-left transition-colors ${
-              isBestMatchSelected ? "border-[color:var(--brand-700)]" : "border-[color:var(--gray-300)] hover:border-[#98a2b3]"
+              isBestMatchSelected ? "border-[color:var(--brand-700)]" : "border-[color:var(--gray-300)] hover:border-[color:var(--gray-400)]"
             }`}
           >
             <span
@@ -335,7 +335,7 @@ function ProgramSelect({
           </DropdownMenuItem>
           <DropdownMenuItem
             onSelect={onRespondWithoutProgram}
-            className="cursor-pointer rounded-md px-3 py-2.5 font-semibold text-[#475467]"
+            className="cursor-pointer rounded-md px-3 py-2.5 font-semibold text-[color:var(--gray-600)]"
             style={{ fontFamily: "Cabin, sans-serif" }}
           >
             Respond without a program

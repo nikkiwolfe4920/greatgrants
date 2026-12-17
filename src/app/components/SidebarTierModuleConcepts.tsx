@@ -153,7 +153,7 @@ export function TierModuleConceptRows({
           )}
         </div>
         {!isUnlimited && (
-          <div className="w-full h-1.5 rounded-full bg-[#fef7c3] mb-1">
+          <div className="w-full h-1.5 rounded-full bg-[var(--warning-100)] mb-1">
             <div className="h-1.5 rounded-full bg-[#ca8504] transition-all" style={{ width: `${pct}%` }} />
           </div>
         )}
@@ -166,7 +166,7 @@ export function TierModuleConceptRows({
 
   return (
     <div className="w-full">
-      <div className="bg-[var(--warning-25)] rounded-lg p-3 w-full border border-[#feee95]/60">
+      <div className="bg-[var(--warning-25)] rounded-lg p-3 w-full border border-[color:var(--warning-200)]/60">
         <div className="flex items-center justify-between mb-2.5">
           <span
             className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-bold uppercase tracking-wide ${
@@ -186,7 +186,7 @@ export function TierModuleConceptRows({
           limit={application.limit}
           caption={applicationLine(application, isUnlimited)}
         />
-        <div className="border-t border-[#feee95] my-2.5" />
+        <div className="border-t border-[color:var(--warning-200)] my-2.5" />
         <Row
           icon={ClipboardCheck}
           label="Eligibility Assessments"
@@ -194,7 +194,7 @@ export function TierModuleConceptRows({
           limit={eligibility.limit}
           caption={eligibilityLine(eligibility, isUnlimited)}
         />
-        <div className="border-t border-[#feee95] my-2.5" />
+        <div className="border-t border-[color:var(--warning-200)] my-2.5" />
         <Row
           icon={MessageSquare}
           label="Coaching Passes"
@@ -203,7 +203,7 @@ export function TierModuleConceptRows({
           caption={coachingLine(coaching, isUnlimited)}
         />
 
-        <div className="border-t border-[#feee95] mt-2.5 pt-2.5">
+        <div className="border-t border-[color:var(--warning-200)] mt-2.5 pt-2.5">
           {isUnlimited ? (
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-1">
@@ -290,7 +290,7 @@ export function TierModuleConceptHero({
 
   return (
     <div className="w-full">
-      <div className="bg-[var(--warning-25)] rounded-lg overflow-hidden w-full border border-[#feee95]/60">
+      <div className="bg-[var(--warning-25)] rounded-lg overflow-hidden w-full border border-[color:var(--warning-200)]/60">
         <div className="p-3 pb-2.5">
           <div className="flex items-center justify-between mb-2">
             <span

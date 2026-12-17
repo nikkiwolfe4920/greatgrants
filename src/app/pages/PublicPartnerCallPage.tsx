@@ -140,7 +140,7 @@ function DocumentsCard({ documents }: { documents: PartnerCallDocument[] }) {
                   {doc.type} · {doc.size}
                 </span>
               </span>
-              <Download className="size-6 shrink-0 text-[#98a2b3]" strokeWidth={1.75} />
+              <Download className="size-6 shrink-0 text-[color:var(--gray-400)]" strokeWidth={1.75} />
             </button>
           ))}
         </div>

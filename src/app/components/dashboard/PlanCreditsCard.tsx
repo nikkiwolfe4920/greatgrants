@@ -52,7 +52,7 @@ function MeterRow({ label, icon: Icon, meter, noun, plural }: MeterRowProps) {
           )}
         </span>
       </div>
-      <div className="w-full h-1.5 rounded-full bg-[#fef7c3] overflow-hidden">
+      <div className="w-full h-1.5 rounded-full bg-[var(--warning-100)] overflow-hidden">
         <motion.div
           className={`h-full rounded-full ${meter.isUnlimited ? "bg-[var(--brand-700)]" : "bg-[#ca8504]"}`}
           initial={{ width: 0 }}
@@ -79,7 +79,7 @@ export function PlanCreditsCard() {
 
   return (
     <section
-      className="rounded-xl border border-[#feee95] bg-[var(--warning-25)] overflow-hidden"
+      className="rounded-xl border border-[color:var(--warning-200)] bg-[var(--warning-25)] overflow-hidden"
       aria-labelledby="plan-heading"
     >
       <div className="px-5 pt-5 pb-4">
@@ -105,7 +105,7 @@ export function PlanCreditsCard() {
 
         {/* Headline: the two numbers the nav module shows, at full size */}
         <div className="grid grid-cols-2 gap-3 mb-4">
-          <div className="rounded-lg bg-white border border-[#feee95] px-3 py-2.5">
+          <div className="rounded-lg bg-white border border-[color:var(--warning-200)] px-3 py-2.5">
             <span className="block text-2xl font-semibold text-[color:var(--gray-900)] tabular-nums leading-none" style={CABIN}>
               {applications.used}
             </span>
@@ -113,7 +113,7 @@ export function PlanCreditsCard() {
               Applications generated
             </span>
           </div>
-          <div className="rounded-lg bg-white border border-[#feee95] px-3 py-2.5">
+          <div className="rounded-lg bg-white border border-[color:var(--warning-200)] px-3 py-2.5">
             <span
               className={`block text-2xl font-semibold tabular-nums leading-none ${
                 outOfApplications ? "text-[#ca8504]" : "text-[color:var(--gray-900)]"
@@ -154,7 +154,7 @@ export function PlanCreditsCard() {
       </div>
 
       {/* Footer — renewal, plus the upgrade path when the allowance is spent */}
-      <div className="border-t border-[#feee95] px-5 py-3">
+      <div className="border-t border-[color:var(--warning-200)] px-5 py-3">
         {outOfApplications && nextPlan ? (
           <div>
             <p className="text-xs text-[color:var(--gray-600)] leading-relaxed mb-2.5" style={CABIN}>

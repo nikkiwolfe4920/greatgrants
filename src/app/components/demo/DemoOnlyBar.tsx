@@ -56,8 +56,8 @@ export function DemoOnlyBar() {
             Back
           </a>
 
-          <div className="hidden min-w-0 items-center gap-2 text-[#475467] lg:flex">
-            <Eye size={16} strokeWidth={2} className="shrink-0 text-[#94979c]" />
+          <div className="hidden min-w-0 items-center gap-2 text-[color:var(--gray-600)] lg:flex">
+            <Eye size={16} strokeWidth={2} className="shrink-0 text-[color:var(--gray-400)]" />
             {/* flex-1 + min-w-0 are what let this actually truncate instead
                 of overflowing its cluster — a flex item's min-width
                 defaults to auto (content size), so without this
@@ -73,7 +73,7 @@ export function DemoOnlyBar() {
         <div className="flex shrink-0 items-center justify-end gap-2">
           <a
             href={LOGIN_URL}
-            className="hidden items-center rounded-[8px] px-4 py-[11px] text-[16px] leading-[19.2px] tracking-[0.5px] text-[#475467] transition-colors hover:bg-[var(--gray-50)] hover:text-[color:var(--gray-900)] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-1 sm:flex"
+            className="hidden items-center rounded-[8px] px-4 py-[11px] text-[16px] leading-[19.2px] tracking-[0.5px] text-[color:var(--gray-600)] transition-colors hover:bg-[var(--gray-50)] hover:text-[color:var(--gray-900)] focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-1 sm:flex"
           >
             Login
           </a>
